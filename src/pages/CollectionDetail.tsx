@@ -1027,6 +1027,15 @@ export const CollectionDetail = () => {
                                     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color: var(--color-brand-coral); text-decoration: underline; text-underline-offset: 3px; font-weight: 500;">$1</a>')
                             }}
                         />
+                        {collection.sections && collection.sections.length > 0 && (
+                            <div style={{
+                                width: '42px',
+                                height: '1px',
+                                backgroundColor: 'var(--color-brand-forrest)',
+                                margin: '1.5rem auto 0 auto',
+                                opacity: 0.55
+                            }} />
+                        )}
                     </section>
                 )}
 
@@ -1048,7 +1057,8 @@ export const CollectionDetail = () => {
                                         <h2 style={{
                                             fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
                                             fontSize: 'clamp(1.75rem, 3vw, 2.35rem)',
-                                            fontWeight: 500,
+                                            fontStyle: 'italic',
+                                            fontWeight: 400,
                                             color: 'var(--color-brand-forrest)',
                                             margin: '0 0 0.75rem 0',
                                             lineHeight: 1.2,
