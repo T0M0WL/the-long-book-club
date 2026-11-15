@@ -266,7 +266,7 @@ export const collections: Collection[] = [
         cardOverview: 'Gothic campuses, intellectual obsessions, ancient languages, and dark collegiate secrets. The moodiest, most atmospheric long listens in modern audio, perfect for rainy afternoons.',
         heroSubtitle: 'Immerse yourself in brooding collegiate gothic mysteries, scholarly obsessions, and shadowy campus secrets where intellectual ambition sparks dangerous consequences.',
         editorialHeading: 'The Purist vs. Expansionist Divide',
-        editorialIntro: 'Dark academia readers often split into two camps: **Purists**, who favour grounded psychological realism where human hubris drives the tragedy, and **Expansionists**, who blend Gothic campuses with rule-based magic and occult power. Explore both sides below—where a title opens a wider series, we feature Book 1 as your starting point.',
+        editorialIntro: 'Dark academia readers often split into two camps: **Purists**, who favour grounded psychological realism where human hubris drives the tragedy, and **Expansionists**, who blend Gothic campuses with rule-based magic and occult power. Explore both sides below.',
         description: 'Gothic campuses, intellectual obsessions, ancient languages, and dark collegiate secrets. The moodiest, most atmospheric long listens in modern audio, perfect for rainy afternoons.',
         bookIds: ['509', '108', '512', '163', '109', '510', '511', '126', '56', '492', '23', '38', '110'],
         sections: [
