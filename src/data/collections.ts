@@ -266,18 +266,18 @@ export const collections: Collection[] = [
         cardOverview: 'Gothic campuses, intellectual obsessions, ancient languages, and dark collegiate secrets. The moodiest, most atmospheric long listens in modern audio, perfect for rainy afternoons.',
         heroSubtitle: 'Immerse yourself in brooding collegiate gothic mysteries, scholarly obsessions, and shadowy campus secrets where intellectual ambition sparks dangerous consequences.',
         editorialHeading: 'The Purist vs. Expansionist Divide',
-        editorialIntro: 'Dark academia fans famously split into two camps: **Purists**, who insist on grounded psychological realism where human hubris drives the tragedy (like Donna Tartt’s [The Secret History](/book/the-secret-history-donna-tartt/), M. L. Rio’s [If We Were Villains](/book/if-we-were-villains-ml-rio/), and Carlos Ruiz Zafón’s [The Shadow of the Wind](/book/the-shadow-of-the-wind-carlos-ruiz-zafon/), which opens *The Cemetery of Forgotten Books* quartet), and **Expansionists**, who fuse Gothic campuses with rule-based magic and occult power (from standalones like [Babel](/book/babel-rf-kuang/) to series openers including [Ninth House](/book/ninth-house-leigh-bardugo/) in *Alex Stern*, [The Atlas Six](/book/the-atlas-six-olivie-blake/) in *The Atlas* trilogy, [The Will of the Many](/book/the-will-of-the-many-james-islington/) in *Hierarchy*, [The Name of the Wind](/book/the-name-of-the-wind-patrick-rothfuss/) in *The Kingkiller Chronicle*, and [A Discovery of Witches](/book/a-discovery-of-witches-deborah-harkness/) in *All Souls*). Where a story belongs to a wider saga, we feature the first book below to give you the cleanest entry point.',
+        editorialIntro: 'Dark academia readers often split into two camps: **Purists**, who favour grounded psychological realism where human hubris drives the tragedy, and **Expansionists**, who blend Gothic campuses with rule-based magic and occult power. Explore both sides below—where a title opens a wider series, we feature Book 1 as your starting point.',
         description: 'Gothic campuses, intellectual obsessions, ancient languages, and dark collegiate secrets. The moodiest, most atmospheric long listens in modern audio, perfect for rainy afternoons.',
         bookIds: ['509', '108', '512', '163', '109', '510', '511', '126', '56', '492', '23', '38', '110'],
         sections: [
             {
                 heading: 'The Purist Camp: Strict & Grounded Dark Academia',
-                description: 'Grounded in reality without magic systems as an escape hatch—where intellectual hubris, toxic privilege, and human obsession drive the tragedy. Includes standalone classics alongside The Shadow of the Wind, the opening volume of The Cemetery of Forgotten Books series.',
+                description: 'Grounded in reality with no supernatural escape hatch—where intellectual obsession, toxic privilege, and human morality drive the story.',
                 bookIds: ['509', '108', '512', '163', '109'],
             },
             {
                 heading: 'The Expansionist Camp: Magical & Fantasy Dark Academia',
-                description: 'Where brooding Gothic campuses collide with rule-based magic systems, occult secret societies, and expansive speculative world-building. For multi-book sagas—Alex Stern, The Atlas trilogy, Hierarchy, The Kingkiller Chronicle, and All Souls—only Book 1 is featured here as your starting point.',
+                description: 'Brooding Gothic campuses fused with rule-based magic systems, occult secret societies, and expansive world-building.',
                 bookIds: ['510', '511', '126', '56', '492', '23', '38', '110'],
             },
         ],

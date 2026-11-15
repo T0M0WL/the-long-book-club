@@ -1042,7 +1042,8 @@ export const CollectionDetail = () => {
                                     <div style={{
                                         marginBottom: '3rem',
                                         paddingBottom: '1.5rem',
-                                        borderBottom: '1px solid rgba(44, 81, 67, 0.15)'
+                                        borderBottom: '1px solid rgba(44, 81, 67, 0.15)',
+                                        textAlign: 'center'
                                     }}>
                                         <h2 style={{
                                             fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
@@ -1061,8 +1062,8 @@ export const CollectionDetail = () => {
                                                 fontSize: '1.05rem',
                                                 lineHeight: 1.65,
                                                 color: 'var(--color-brand-slate)',
-                                                margin: 0,
-                                                maxWidth: '780px'
+                                                margin: '0 auto',
+                                                maxWidth: '720px'
                                             }}>
                                                 {section.description}
                                             </p>
