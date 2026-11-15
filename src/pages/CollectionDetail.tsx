@@ -77,6 +77,216 @@ export const CollectionDetail = () => {
     };
     const currentThemeColor = brandColors[themeColor] || '#2c5143';
 
+    const renderBookCard = (book: NonNullable<typeof collectionBooks[number]>) => (
+        <div key={book.id} style={{ display: 'flex', flexDirection: 'column' }}>
+            {/* Book Card Container */}
+            <div style={{
+                display: 'flex',
+                flexDirection: 'column', // Always vertical
+                gap: '2rem',
+                height: '100%' // Full height for alignment
+            }}>
+                {/* Top: Cover Image (Clickable) */}
+                <Link
+                    to={`/book/${book.slug}/`}
+                    state={{ from: { label: collection.title, path: `/collections/${collection.slug}` } }}
+                    style={{ display: 'block', position: 'relative', textDecoration: 'none', color: 'inherit' }}
+                >
+                    <div style={{ position: 'relative' }}>
+                        <img
+                            src={book.coverUrl}
+                            alt={`Cover of ${book.title}`}
+                            loading="lazy"
+                            style={{
+                                width: '100%',
+                                aspectRatio: '1 / 1', // Ensure distinct square/rect shape consistency
+                                objectFit: 'cover',
+                                borderRadius: '0',
+                                border: '1px solid rgba(0,0,0,0.05)',
+                                transition: 'transform 0.2s',
+                                display: 'block'
+                            }}
+                            onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.02)'}
+                            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                        />
+
+                        {/* Length Badge - Centered on Cover for that 'Poster' look */}
+                        <div style={{
+                            position: 'absolute',
+                            bottom: '-25px', // Breaking out of the image slightly
+                            left: '50%',      // Center align
+                            transform: 'translateX(-50%)', // Center align
+                            width: '90px',
+                            height: '90px',
+                            background: 'var(--color-brand-forrest)',
+                            border: '6px solid var(--color-brand-coral)',
+                            borderRadius: '50%',
+                            color: 'var(--color-brand-cloud)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            zIndex: 10,
+                            lineHeight: 1
+                        }}>
+                            <FaClock size={12} style={{ opacity: 0.9, marginBottom: '4px' }} />
+                            <span style={{
+                                fontSize: '1.8rem',
+                                fontWeight: 400,
+                                fontFamily: 'var(--font-serif-accent)',
+                                letterSpacing: '-0.03em',
+                                lineHeight: '0.9',
+                                marginTop: '0'
+                            }}>{getRoundedHours(book.length)}</span>
+                            <span style={{
+                                fontSize: '0.75rem',
+                                fontWeight: 500,
+                                fontFamily: 'Inter, sans-serif',
+                                opacity: 0.9,
+                                marginTop: '2px'
+                            }}>hours</span>
+                        </div>
+                    </div>
+                </Link>
+
+                {/* Bottom: Content */}
+                <div style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start', // Left aligned
+                    textAlign: 'left',
+                    paddingTop: '0.5rem', // Space for the badge overlap
+                    flex: 1, // Ensure it fills remaining height
+                }}>
+                    {/* Titles */}
+                    {collection.slug === 'hard-magic-systems' && book.id === '107' && (
+                        <span style={{
+                            display: 'inline-block',
+                            backgroundColor: 'var(--color-brand-coral)',
+                            color: 'white',
+                            fontSize: '0.75rem',
+                            fontWeight: 600,
+                            padding: '0.25rem 0.75rem',
+                            borderRadius: '1rem',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.05em',
+                            marginBottom: '0.75rem'
+                        }}>
+                            Collection Wildcard
+                        </span>
+                    )}
+                    <h2 style={{
+                        fontSize: 'clamp(2rem, 2.5vw, 2.8rem)', // Slightly smaller for 2-col
+                        marginBottom: '0.75rem',
+                        lineHeight: 1.1,
+                        fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
+                        fontStyle: 'italic',
+                        fontWeight: 400,
+                        letterSpacing: '-0.03em',
+                        color: 'var(--color-brand-forrest)'
+                    }}>
+                        <Link
+                            to={`/book/${book.slug}/`}
+                            state={{ from: { label: collection.title, path: `/collections/${collection.slug}` } }}
+                            style={{ textDecoration: 'none', color: 'inherit' }}
+                        >
+                            {book.title}
+                        </Link>
+                    </h2>
+
+                    <h3 style={{
+                        color: 'var(--color-brand-forrest)',
+                        marginBottom: '2rem',
+                        fontSize: '1.2rem',
+                        opacity: 0.9,
+                        fontFamily: 'var(--font-serif-accent)', // Lora
+                        fontWeight: 400 // Regular
+                    }}>
+                        <Link
+                            to={`/book/${book.slug}/`}
+                            state={{ from: { label: collection.title, path: `/collections/${collection.slug}` } }}
+                            style={{ textDecoration: 'none', color: 'inherit' }}
+                        >
+                            {book.author}
+                        </Link>
+                    </h3>
+
+                    {/* Curator Title / Teaser Title */}
+                    {collection.slug === 'hard-magic-systems' && book.id === '107' ? (
+                        <h4 style={{
+                            fontSize: '1.25rem',
+                            fontWeight: 700,
+                            fontFamily: 'var(--font-serif-accent)',
+                            color: 'var(--color-brand-forrest)',
+                            marginBottom: '0.75rem',
+                            lineHeight: 1.3
+                        }}>
+                            The Dark Alchemical Wildcard: Magic as Brutal Bioengineering
+                        </h4>
+                    ) : (book.teaserTitle || book.curatorTitle) && (
+                        <h4 style={{
+                            fontSize: '1.25rem',
+                            fontWeight: 700,
+                            fontFamily: 'var(--font-serif-accent)',
+                            color: 'var(--color-brand-forrest)', // Updated to Forrest
+                            marginBottom: '0.75rem',
+                            lineHeight: 1.3
+                        }}>
+                            {book.teaserTitle || book.curatorTitle}
+                        </h4>
+                    )}
+
+                    {/* Description / Teaser */}
+                    <p style={{
+                        fontSize: '1rem',
+                        lineHeight: 1.6,
+                        color: 'var(--color-brand-slate)',
+                        marginBottom: '1.5rem',
+                        fontFamily: 'var(--font-body)',
+                        opacity: 0.9
+                    }}>
+                        {collection.slug === 'hard-magic-systems' && book.id === '107'
+                            ? "Our collection wildcard. While rooted in gothic romantasy and wartime survival, SenLinYu strips away wand-waving in favor of forensic medicine, cellular grafting, and systemic toxicity. Here, bodily modifications and alchemical enhancements obey unforgiving physical laws with devastating bodily costs."
+                            : (book.teaser || book.cardOverview || book.description.substring(0, 180) + "...")}
+                    </p>
+
+                    {/* Read More Button */}
+                    <div style={{ marginTop: 'auto', width: '100%' }}> {/* Push to bottom and full width */}
+                        <Link
+                            to={`/book/${book.slug}/`}
+                            state={{ from: { label: collection.title, path: `/collections/${collection.slug}` } }}
+                            style={{
+                                display: 'flex', // Changed to flex for centering
+                                justifyContent: 'center', // Center text horizontally
+                                alignItems: 'center',
+                                width: '100%', // Full width
+                                color: 'white',
+                                fontSize: '1rem',
+                                fontWeight: 400,
+                                fontFamily: 'var(--font-serif-accent)',
+                                textDecoration: 'none',
+                                textAlign: 'center', // Ensure multi-line text is centered
+                                backgroundColor: 'var(--color-brand-coral)',
+                                padding: '0.75rem 2rem',
+                                borderRadius: '2rem',
+                                transition: 'all 0.2s ease',
+                                boxSizing: 'border-box', // Ensure padding doesn't overflow width
+                            }}
+                            onMouseEnter={e => {
+                                e.currentTarget.style.transform = 'translateY(-2px)';
+                            }}
+                            onMouseLeave={e => {
+                                e.currentTarget.style.transform = 'translateY(0)';
+                            }}
+                        >
+                            Read Full Review + Soundcheck <span style={{ fontSize: '1.1em', lineHeight: 1, fontFamily: 'var(--font-body)' }}>&rarr;</span>
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+
     return (
         <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
             <SEO
@@ -820,226 +1030,72 @@ export const CollectionDetail = () => {
                     </section>
                 )}
 
-                <div className="collection-grid" style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(3, 1fr)', // Updated to 3 columns
-                    columnGap: '3rem',
-                    rowGap: '6rem',
-                    width: '100%'
-                }}>
-                    {collectionBooks.map((book) => (
-                        <div key={book!.id} style={{ display: 'flex', flexDirection: 'column' }}>
-                            {/* Book Card Container */}
-                            <div style={{
-                                display: 'flex',
-                                flexDirection: 'column', // Always vertical
-                                gap: '2rem',
-                                height: '100%' // Full height for alignment
-                            }}>
-                                {/* Top: Cover Image (Clickable) */}
-                                <Link
-                                    to={`/book/${book!.slug}/`}
-                                    state={{ from: { label: collection.title, path: `/collections/${collection.slug}` } }}
-                                    style={{ display: 'block', position: 'relative', textDecoration: 'none', color: 'inherit' }}
-                                >
-                                    <div style={{ position: 'relative' }}>
-                                        <img
-                                            src={book!.coverUrl}
-                                            alt={`Cover of ${book!.title}`}
-                                            loading="lazy"
-                                            style={{
-                                                width: '100%',
-                                                aspectRatio: '1 / 1', // Ensure distinct square/rect shape consistency
-                                                objectFit: 'cover',
-                                                borderRadius: '0',
-                                                border: '1px solid rgba(0,0,0,0.05)',
-                                                transition: 'transform 0.2s',
-                                                display: 'block'
-                                            }}
-                                            onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.02)'}
-                                            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
-                                        />
+                {collection.sections && collection.sections.length > 0 ? (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
+                        {collection.sections.map((section, sectionIdx) => {
+                            const sectionBooks = section.bookIds
+                                .map(id => books.find(b => b.id === id))
+                                .filter((b): b is NonNullable<typeof b> => Boolean(b));
 
-                                        {/* Length Badge - Centered on Cover for that 'Poster' look */}
-                                        <div style={{
-                                            position: 'absolute',
-                                            bottom: '-25px', // Breaking out of the image slightly
-                                            left: '50%',      // Center align
-                                            transform: 'translateX(-50%)', // Center align
-                                            width: '90px',
-                                            height: '90px',
-                                            background: 'var(--color-brand-forrest)',
-                                            border: '6px solid var(--color-brand-coral)',
-                                            borderRadius: '50%',
-                                            color: 'var(--color-brand-cloud)',
-                                            display: 'flex',
-                                            flexDirection: 'column',
-                                            justifyContent: 'center',
-                                            alignItems: 'center',
-                                            zIndex: 10,
-                                            lineHeight: 1
-                                        }}>
-                                            <FaClock size={12} style={{ opacity: 0.9, marginBottom: '4px' }} />
-                                            <span style={{
-                                                fontSize: '1.8rem',
-                                                fontWeight: 400,
-                                                fontFamily: 'var(--font-serif-accent)',
-                                                letterSpacing: '-0.03em',
-                                                lineHeight: '0.9',
-                                                marginTop: '0'
-                                            }}>{getRoundedHours(book!.length)}</span>
-                                            <span style={{
-                                                fontSize: '0.75rem',
-                                                fontWeight: 500,
-                                                fontFamily: 'Inter, sans-serif',
-                                                opacity: 0.9,
-                                                marginTop: '2px'
-                                            }}>hours</span>
-                                        </div>
-                                    </div>
-                                </Link>
-
-                                {/* Bottom: Content */}
-                                <div style={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    alignItems: 'flex-start', // Left aligned
-                                    textAlign: 'left',
-                                    paddingTop: '0.5rem', // Space for the badge overlap
-                                    flex: 1, // Ensure it fills remaining height
-                                }}>
-
-
-                                    {/* Titles */}
-                                    {collection.slug === 'hard-magic-systems' && book!.id === '107' && (
-                                        <span style={{
-                                            display: 'inline-block',
-                                            backgroundColor: 'var(--color-brand-coral)',
-                                            color: 'white',
-                                            fontSize: '0.75rem',
-                                            fontWeight: 600,
-                                            padding: '0.25rem 0.75rem',
-                                            borderRadius: '1rem',
-                                            textTransform: 'uppercase',
-                                            letterSpacing: '0.05em',
-                                            marginBottom: '0.75rem'
-                                        }}>
-                                            Collection Wildcard
-                                        </span>
-                                    )}
-                                    <h2 style={{
-                                        fontSize: 'clamp(2rem, 2.5vw, 2.8rem)', // Slightly smaller for 2-col
-                                        marginBottom: '0.75rem',
-                                        lineHeight: 1.1,
-                                        fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
-                                        fontStyle: 'italic',
-                                        fontWeight: 400,
-                                        letterSpacing: '-0.03em',
-                                        color: 'var(--color-brand-forrest)'
+                            return (
+                                <section key={sectionIdx}>
+                                    <div style={{
+                                        marginBottom: '3rem',
+                                        paddingBottom: '1.5rem',
+                                        borderBottom: '1px solid rgba(44, 81, 67, 0.15)'
                                     }}>
-                                        <Link
-                                            to={`/book/${book!.slug}/`}
-                                            state={{ from: { label: collection.title, path: `/collections/${collection.slug}` } }}
-                                            style={{ textDecoration: 'none', color: 'inherit' }}
-                                        >
-                                            {book!.title}
-                                        </Link>
-                                    </h2>
-
-                                    <h3 style={{
-                                        color: 'var(--color-brand-forrest)',
-                                        marginBottom: '2rem',
-                                        fontSize: '1.2rem',
-                                        opacity: 0.9,
-                                        fontFamily: 'var(--font-serif-accent)', // Lora
-                                        fontWeight: 400 // Regular
-                                    }}>
-                                        <Link
-                                            to={`/book/${book!.slug}/`}
-                                            state={{ from: { label: collection.title, path: `/collections/${collection.slug}` } }}
-                                            style={{ textDecoration: 'none', color: 'inherit' }}
-                                        >
-                                            {book!.author}
-                                        </Link>
-                                    </h3>
-
-                                    {/* Curator Title / Teaser Title */}
-                                    {collection.slug === 'hard-magic-systems' && book!.id === '107' ? (
-                                        <h4 style={{
-                                            fontSize: '1.25rem',
-                                            fontWeight: 700,
-                                            fontFamily: 'var(--font-serif-accent)',
+                                        <h2 style={{
+                                            fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
+                                            fontSize: 'clamp(1.75rem, 3vw, 2.35rem)',
+                                            fontWeight: 500,
                                             color: 'var(--color-brand-forrest)',
-                                            marginBottom: '0.75rem',
-                                            lineHeight: 1.3
+                                            margin: '0 0 0.75rem 0',
+                                            lineHeight: 1.2,
+                                            letterSpacing: '-0.02em'
                                         }}>
-                                            The Dark Alchemical Wildcard: Magic as Brutal Bioengineering
-                                        </h4>
-                                    ) : (book!.teaserTitle || book!.curatorTitle) && (
-                                        <h4 style={{
-                                            fontSize: '1.25rem',
-                                            fontWeight: 700,
-                                            fontFamily: 'var(--font-serif-accent)',
-                                            color: 'var(--color-brand-forrest)', // Updated to Forrest
-                                            marginBottom: '0.75rem',
-                                            lineHeight: 1.3
-                                        }}>
-                                            {book!.teaserTitle || book!.curatorTitle}
-                                        </h4>
-                                    )}
-
-                                    {/* Description / Teaser */}
-                                    <p style={{
-                                        fontSize: '1rem',
-                                        lineHeight: 1.6,
-                                        color: 'var(--color-brand-slate)',
-                                        marginBottom: '1.5rem',
-                                        fontFamily: 'var(--font-body)',
-                                        opacity: 0.9
-                                    }}>
-                                        {collection.slug === 'hard-magic-systems' && book!.id === '107'
-                                            ? "Our collection wildcard. While rooted in gothic romantasy and wartime survival, SenLinYu strips away wand-waving in favor of forensic medicine, cellular grafting, and systemic toxicity. Here, bodily modifications and alchemical enhancements obey unforgiving physical laws with devastating bodily costs."
-                                            : (book!.teaser || book!.cardOverview || book!.description.substring(0, 180) + "...")}
-                                    </p>
-
-                                    {/* Read More Button */}
-                                    <div style={{ marginTop: 'auto', width: '100%' }}> {/* Push to bottom and full width */}
-                                        <Link
-                                            to={`/book/${book!.slug}/`}
-                                            state={{ from: { label: collection.title, path: `/collections/${collection.slug}` } }}
-                                            style={{
-                                                display: 'flex', // Changed to flex for centering
-                                                justifyContent: 'center', // Center text horizontally
-                                                alignItems: 'center',
-                                                width: '100%', // Full width
-                                                color: 'white',
-                                                fontSize: '1rem',
-                                                fontWeight: 400,
-                                                fontFamily: 'var(--font-serif-accent)',
-                                                textDecoration: 'none',
-                                                textAlign: 'center', // Ensure multi-line text is centered
-                                                backgroundColor: 'var(--color-brand-coral)',
-                                                padding: '0.75rem 2rem',
-                                                borderRadius: '2rem',
-                                                transition: 'all 0.2s ease',
-                                                boxSizing: 'border-box', // Ensure padding doesn't overflow width
-                                            }}
-                                            onMouseEnter={e => {
-                                                e.currentTarget.style.transform = 'translateY(-2px)';
-                                            }}
-                                            onMouseLeave={e => {
-                                                e.currentTarget.style.transform = 'translateY(0)';
-                                            }}
-                                        >
-                                            Read Full Review + Soundcheck <span style={{ fontSize: '1.1em', lineHeight: 1, fontFamily: 'var(--font-body)' }}>&rarr;</span>
-                                        </Link>
+                                            {section.heading}
+                                        </h2>
+                                        {section.description && (
+                                            <p style={{
+                                                fontFamily: 'var(--font-body)',
+                                                fontSize: '1.05rem',
+                                                lineHeight: 1.65,
+                                                color: 'var(--color-brand-slate)',
+                                                margin: 0,
+                                                maxWidth: '780px'
+                                            }}>
+                                                {section.description}
+                                            </p>
+                                        )}
                                     </div>
-
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                                    <div
+                                        className="collection-grid"
+                                        style={{
+                                            display: 'grid',
+                                            gridTemplateColumns: 'repeat(3, 1fr)',
+                                            columnGap: '3rem',
+                                            rowGap: '6rem'
+                                        }}
+                                    >
+                                        {sectionBooks.map(renderBookCard)}
+                                    </div>
+                                </section>
+                            );
+                        })}
+                    </div>
+                ) : (
+                    <div
+                        className="collection-grid"
+                        style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(3, 1fr)',
+                            columnGap: '3rem',
+                            rowGap: '6rem'
+                        }}
+                    >
+                        {collectionBooks.map(renderBookCard)}
+                    </div>
+                )}
             </div>
 
             {/* Style for mobile responsiveness */}
