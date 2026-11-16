@@ -12,6 +12,36 @@ export interface LedgerNewsItem {
 
 export const ledgerNewsItems: LedgerNewsItem[] = [
     {
+        id: 'dark-academia-purist-vs-expansionist-2026',
+        categoryTag: 'CURATOR SPOTLIGHT',
+        headline: 'Tweed vs. Tarot: Dark Academia’s Great Schism',
+        dateString: 'MON NOV 16th | 2026',
+        subHeadline: 'Are Purists or Expansionists winning the war for autumn listening?',
+        paragraph: 'Global search interest for Dark Academia has hit its annual November peak, splitting fans between Donna Tartt-style psychological realism and occult campus epics like Babel and Blood Over Bright Haven. We have reorganised our Dark Academia Collection into both camps and added 12 new reviews.',
+        ctaText: 'Read our new Journal feature on Dark Academia’s Great Divide →',
+        ctaLink: '/journal/tweed-vs-tarot-inside-dark-academias-purist-vs-expansionist-divide/'
+    },
+    {
+        id: 'tigest-girma-infernal-vow-2027',
+        categoryTag: 'UPCOMING FINALE',
+        headline: 'Tigest Girma Sets Date for Immortal Dark Finale',
+        dateString: 'MON NOV 16th | 2026',
+        subHeadline: 'Infernal Vow concludes the vampire Dark Academia trilogy on January 7, 2027.',
+        paragraph: 'Following her 17-hour breakout Immortal Dark and the 21-hour five-narrator sequel Eternal Ruin, Tigest Girma’s Ethiopian-inspired vampire saga at Uxlay University reaches its blood-soaked conclusion on 7th January 2027—making now the ideal window to catch up on audio.',
+        ctaText: 'Read our review and Soundcheck of Immortal Dark →',
+        ctaLink: '/book/immortal-dark-tigest-girma/'
+    },
+    {
+        id: 'leigh-bardugo-dead-beat-alex-stern-2026',
+        categoryTag: 'SERIES SPOTLIGHT',
+        headline: 'Yale’s Occult Secret Societies Reach Fever Pitch',
+        dateString: 'MON NOV 16th | 2026',
+        subHeadline: 'Lauren Fortgang and Michael David Axtell return in Leigh Bardugo’s Dead Beat.',
+        paragraph: 'Galaxy "Alex" Stern’s war against New Haven’s wealthiest magical fraternities escalates in Dead Beat. Narrators Lauren Fortgang and Michael David Axtell reunite for over 15 hours of blood divination, archival heists, and infernal debts across the complete Alex Stern trilogy.',
+        ctaText: 'Start at Book 1 with our Ninth House review and Soundcheck →',
+        ctaLink: '/book/ninth-house-leigh-bardugo/'
+    },
+    {
         id: 'peacock-dungeon-crawler-carl-series-2026',
         categoryTag: 'SCREEN ADAPTATION',
         headline: 'Jeff Hays Will Voice Princess Donut in TV Series',

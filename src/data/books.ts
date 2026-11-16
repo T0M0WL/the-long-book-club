@@ -9215,7 +9215,7 @@ export const baseBooks: Book[] = [
         teaserTitle: "Can Audio Balance Arcane Coding With Emotional Fury?",
         teaser: "Does Moira Quirk sustain the razor-sharp tension of magical typewriter programming while delivering the devastating moral collapse of Tiran's academic elite across fifteen hours? Read our full review and Soundcheck to see our verdict.",
         audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/d2/46/4ed2460b-0597-a9fb-5d06-cb48eb2d89ba/mzaf_6318478143222104409.std.aac.p.m4a',
-        affiliateLink: "https://www.amazon.co.uk/dp/B0CVSHRF9M?tag=thelongbookclub-21",
+        affiliateLink: "https://www.amazon.co.uk/dp/B0CW3NB39B?tag=thelongbookclub-21",
         relatedBookIds: ["56", "467", "492", "126"]
     },
     {
@@ -9233,7 +9233,7 @@ export const baseBooks: Book[] = [
         teaserTitle: "Does Enemies-to-Lovers Tension Survive Seventeen Dark Hours?",
         teaser: "How does Jordan Cobb navigate Uxlay University's cutthroat vampire house politics and Kidan's ruthless moral descent across seventeen brooding hours? Read our full review and Soundcheck to see our verdict.",
         audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/44/f9/1a44f96a-081e-8606-c3a5-5e69fdd01cce/mzaf_9751968509048907451.std.aac.p.m4a',
-        affiliateLink: "https://www.amazon.co.uk/dp/B0CSXL722G?tag=thelongbookclub-21",
+        affiliateLink: "https://www.amazon.co.uk/dp/B0D47SFHNX?tag=thelongbookclub-21",
         relatedBookIds: ["519", "510", "110", "511"],
         series: "Immortal Dark"
     },
@@ -9252,7 +9252,7 @@ export const baseBooks: Book[] = [
         teaserTitle: "Does a Five-Voice Ensemble Elevate Book Two's Stakes?",
         teaser: "Expanding to over twenty-one hours with a five-narrator cast led by Jordan Cobb and André Santana, does this sequel deepen the series' dark romance and academic intrigue? Read our full review and Soundcheck to see our verdict.",
         audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/02/47/18/024718ba-6e47-e4a7-e87b-f76d02b28311/mzaf_16989326685074861832.std.aac.p.m4a',
-        affiliateLink: "https://www.amazon.co.uk/dp/B0DXQFCQYG?tag=thelongbookclub-21",
+        affiliateLink: "https://www.amazon.co.uk/dp/B0DXQHZ8P7?tag=thelongbookclub-21",
         relatedBookIds: ["518", "513", "515", "418"],
         series: "Immortal Dark"
     },
@@ -9271,7 +9271,7 @@ export const baseBooks: Book[] = [
         teaserTitle: "What Happens When Dark Academia Is Told by the Faculty?",
         teaser: "Can Zara Ramm balance brisk British boarding-school wit with terrifying demonic summonings across twelve and a half hours of grown-up magical academia? Read our full review and Soundcheck to see our verdict.",
         audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/84/94/90/849490d2-8518-7b37-e282-54a4d7e5483c/mzaf_17180758037442447407.std.aac.p.m4a',
-        affiliateLink: "https://www.amazon.co.uk/dp/B0DFQMHG92?tag=thelongbookclub-21",
+        affiliateLink: "https://www.amazon.co.uk/dp/B0DZD7K6G2?tag=thelongbookclub-21",
         relatedBookIds: ["56", "126", "510", "511"]
     },
 ];
