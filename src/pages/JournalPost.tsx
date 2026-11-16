@@ -19,6 +19,32 @@ export const JournalPost = () => {
     // Find other posts for the sidebar (exclude current)
     const otherPosts = journalPosts.filter(p => (slug ? p.slug !== slug : true)).slice(0, 3);
 
+    // Extract unique books featured/linked in this post
+    const featuredBooks = (() => {
+        if (!post) return [];
+        const slugs: string[] = [];
+        const seen = new Set<string>();
+        // 1. Prioritize explicit [Book: slug] embeds
+        for (const m of post.content.matchAll(/\[Book:\s*([^\]]+)\]/g)) {
+            const s = m[1].trim();
+            if (!seen.has(s)) {
+                seen.add(s);
+                slugs.push(s);
+            }
+        }
+        // 2. Also capture inline /book/slug/ links
+        for (const m of post.content.matchAll(/\/book\/([^/)\s"']+)/g)) {
+            const s = m[1].trim();
+            if (!seen.has(s)) {
+                seen.add(s);
+                slugs.push(s);
+            }
+        }
+        return slugs
+            .map(s => books.find(b => b.slug === s))
+            .filter((b): b is NonNullable<typeof b> => Boolean(b));
+    })();
+
     useEffect(() => {
         setHeaderTheme({
             logoColor: 'var(--color-brand-forrest)',
@@ -123,7 +149,7 @@ export const JournalPost = () => {
 
 
     return (
-        <div style={{ maxWidth: '100vw', overflowX: 'hidden', minHeight: '100vh', backgroundColor: 'transparent' }}>
+        <div style={{ maxWidth: '100vw', overflowX: 'clip', minHeight: '100vh', backgroundColor: 'transparent' }}>
             <Helmet>
                 <title>{post.title} | The Journal</title>
             </Helmet>
@@ -170,7 +196,7 @@ export const JournalPost = () => {
                     display: 'grid',
                     gridTemplateColumns: 'minmax(0, 2fr) minmax(300px, 1fr)', // Content takes 2/3, Sidebar 1/3
                     gap: '6rem',
-                    alignItems: 'start'
+                    alignItems: 'stretch'
                 }}>
 
                     {/* LEFT COLUMN: Main Content */}
@@ -229,9 +255,28 @@ export const JournalPost = () => {
                                         lineHeight: 1.5,
                                         textAlign: 'left'
                                     }} {...props} />,
+                                    h4: ({ ...props }) => <h4 style={{
+                                        fontFamily: 'var(--font-serif-accent)',
+                                        fontSize: '1.2rem',
+                                        marginTop: '2.5rem',
+                                        marginBottom: '0.75rem',
+                                        color: 'var(--color-brand-forrest)',
+                                        fontWeight: 600,
+                                        lineHeight: 1.4,
+                                        textAlign: 'left'
+                                    }} {...props} />,
                                     // USE CUSTOM PARAGRAPH RENDERER
                                     p: renderParagraph,
                                     ul: ({ ...props }) => <ul style={{
+                                        marginBottom: '2rem',
+                                        paddingLeft: '1.5rem',
+                                        fontSize: '1.025rem',
+                                        fontFamily: 'var(--font-body)',
+                                        lineHeight: 1.6,
+                                        color: 'var(--color-brand-slate)',
+                                        textAlign: 'left'
+                                    }} {...props} />,
+                                    ol: ({ ...props }) => <ol style={{
                                         marginBottom: '2rem',
                                         paddingLeft: '1.5rem',
                                         fontSize: '1.025rem',
@@ -301,8 +346,6 @@ export const JournalPost = () => {
 
                     {/* RIGHT COLUMN: Sidebar (The Latest) */}
                     <aside style={{
-                        position: 'sticky',
-                        top: '100px', // Stick below header
                         display: 'flex',
                         flexDirection: 'column',
                         textAlign: 'left'
@@ -331,19 +374,21 @@ export const JournalPost = () => {
                             <AudiblePromoBanner />
                         </div>
 
-                        {/* Top Curve */}
-                        <img
-                            src="/assets/Collections-Cards-Gfx/collectionsCard_bottom-Curve.svg"
-                            alt=""
-                            style={{
-                                width: '100%',
-                                display: 'block',
-                                transform: 'scaleY(-1)',
-                                filter: 'brightness(0) invert(1)',
-                                marginBottom: '-1px', // Seamless connection
-                                pointerEvents: 'none'
-                            }}
-                        />
+                        {/* Sticky Curved Card (Featured Books + The Latest) */}
+                        <div style={{ position: 'sticky', top: '90px' }}>
+                            {/* Top Curve */}
+                            <img
+                                src="/assets/Collections-Cards-Gfx/collectionsCard_bottom-Curve.svg"
+                                alt=""
+                                style={{
+                                    width: '100%',
+                                    display: 'block',
+                                    transform: 'scaleY(-1)',
+                                    filter: 'brightness(0) invert(1)',
+                                    marginBottom: '-1px', // Seamless connection
+                                    pointerEvents: 'none'
+                                }}
+                            />
 
                         {/* Content Container */}
                         <div style={{
@@ -352,6 +397,82 @@ export const JournalPost = () => {
                             paddingTop: '50px',
                             paddingBottom: '50px'
                         }}>
+                            {featuredBooks.length > 0 && (
+                                <div style={{ marginBottom: '3rem' }}>
+                                    <h3 style={{
+                                        fontFamily: 'var(--font-serif-accent)',
+                                        fontSize: '1.85rem',
+                                        color: 'var(--color-brand-forrest)',
+                                        marginBottom: '0.5rem',
+                                        fontWeight: 400,
+                                        letterSpacing: '-0.01em',
+                                        textAlign: 'left',
+                                        lineHeight: 1.2
+                                    }}>
+                                        Featured Books:
+                                    </h3>
+                                    <p style={{
+                                        fontFamily: 'var(--font-body)',
+                                        fontSize: '0.9rem',
+                                        color: 'var(--color-brand-slate)',
+                                        opacity: 0.75,
+                                        margin: '0 0 1.25rem 0',
+                                        textAlign: 'left'
+                                    }}>
+                                        Click any cover for our full review &amp; Soundcheck
+                                    </p>
+                                    <div style={{
+                                        display: 'grid',
+                                        gridTemplateColumns: 'repeat(4, 1fr)',
+                                        gap: '0.5rem'
+                                    }}>
+                                        {featuredBooks.slice(0, 12).map(book => (
+                                            <Link
+                                                key={book.id}
+                                                to={`/book/${book.slug}/`}
+                                                title={`${book.title} — ${book.author} (${book.length})`}
+                                                style={{
+                                                    display: 'block',
+                                                    position: 'relative',
+                                                    borderRadius: '4px',
+                                                    overflow: 'hidden',
+                                                    aspectRatio: '1 / 1',
+                                                    border: '1px solid rgba(0,0,0,0.08)',
+                                                    transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+                                                }}
+                                                onMouseEnter={e => {
+                                                    e.currentTarget.style.transform = 'translateY(-3px) scale(1.03)';
+                                                    e.currentTarget.style.boxShadow = '0 6px 14px rgba(0,0,0,0.14)';
+                                                }}
+                                                onMouseLeave={e => {
+                                                    e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                                                    e.currentTarget.style.boxShadow = 'none';
+                                                }}
+                                            >
+                                                <img
+                                                    src={book.coverUrl}
+                                                    alt={book.title}
+                                                    loading="lazy"
+                                                    style={{
+                                                        width: '100%',
+                                                        height: '100%',
+                                                        objectFit: 'cover',
+                                                        display: 'block'
+                                                    }}
+                                                />
+                                            </Link>
+                                        ))}
+                                    </div>
+                                    <div style={{
+                                        width: '100%',
+                                        height: '1px',
+                                        borderBottom: '1px dashed var(--color-brand-slate)',
+                                        opacity: 0.3,
+                                        marginTop: '2.5rem'
+                                    }} />
+                                </div>
+                            )}
+
                             <h3 style={{
                                 fontFamily: 'var(--font-serif-accent)',
                                 fontSize: '2.2rem',
@@ -415,18 +536,19 @@ export const JournalPost = () => {
                             </div>
                         </div>
 
-                        {/* Bottom Curve */}
-                        <img
-                            src="/assets/Collections-Cards-Gfx/collectionsCard_bottom-Curve.svg"
-                            alt=""
-                            style={{
-                                width: '100%',
-                                display: 'block',
-                                filter: 'brightness(0) invert(1)',
-                                marginTop: '-1px', // Seamless connection
-                                pointerEvents: 'none'
-                            }}
-                        />
+                            {/* Bottom Curve */}
+                            <img
+                                src="/assets/Collections-Cards-Gfx/collectionsCard_bottom-Curve.svg"
+                                alt=""
+                                style={{
+                                    width: '100%',
+                                    display: 'block',
+                                    filter: 'brightness(0) invert(1)',
+                                    marginTop: '-1px', // Seamless connection
+                                    pointerEvents: 'none'
+                                }}
+                            />
+                        </div>
                     </aside>
                 </div>
 

@@ -268,7 +268,7 @@ export const collections: Collection[] = [
         editorialHeading: 'The Purist vs. Expansionist Divide',
         editorialIntro: 'Dark academia readers often split into two camps: **Purists**, who favour grounded psychological realism where human hubris drives the tragedy, and **Expansionists**, who blend Gothic campuses with rule-based magic and occult power. Explore both sides below.',
         description: 'Gothic campuses, intellectual obsessions, ancient languages, and dark collegiate secrets. The moodiest, most atmospheric long listens in modern audio, perfect for rainy afternoons.',
-        bookIds: ['509', '108', '512', '163', '109', '510', '511', '126', '56', '492', '23', '38', '110'],
+        bookIds: ['509', '108', '512', '163', '109', '510', '511', '126', '56', '517', '492', '518', '520', '23', '38', '110'],
         sections: [
             {
                 heading: 'The Purist Camp: Strict & Grounded Dark Academia',
@@ -278,7 +278,7 @@ export const collections: Collection[] = [
             {
                 heading: 'The Expansionist Camp: Magical & Fantasy Dark Academia',
                 description: 'Brooding Gothic campuses fused with rule-based magic systems, occult secret societies, and expansive world-building.',
-                bookIds: ['510', '511', '126', '56', '492', '23', '38', '110'],
+                bookIds: ['510', '511', '126', '56', '517', '492', '518', '520', '23', '38', '110'],
             },
         ],
         topGraphic: '/assets/Collections-Cards-Gfx/cc2-dark-academia-top-gfx.gif'

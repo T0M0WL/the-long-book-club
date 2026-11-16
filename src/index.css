@@ -72,7 +72,7 @@
 
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   overscroll-behavior-x: none;
   position: relative;
   width: 100%;
@@ -99,7 +99,7 @@ body {
   margin: 0;
   padding: 0;
   text-align: center;
-  overflow-x: hidden; /* Global safety for mobile slip */
+  overflow-x: clip; /* Global safety for mobile slip without breaking position: sticky */
 }
 
 .page-container {
