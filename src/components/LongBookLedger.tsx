@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ledgerNewsItems } from '../data/ledgerNews';
+import { GoogleFavoritesLink } from './GoogleFavoritesLink';
+import { LedgerRichParagraph } from './LedgerRichParagraph';
 
 export const LongBookLedger: React.FC = () => {
     const [pageIndex, setPageIndex] = useState(0);
@@ -174,7 +176,8 @@ export const LongBookLedger: React.FC = () => {
                         </h4>
 
                         {/* 5. Paragraph of News */}
-                        <p
+                        <LedgerRichParagraph
+                            text={item.paragraph}
                             style={{
                                 fontFamily: 'Inter, sans-serif',
                                 fontWeight: 400,
@@ -183,7 +186,6 @@ export const LongBookLedger: React.FC = () => {
                                 color: '#44514b',
                                 margin: '0 0 1.35rem 0'
                             }}
-                            dangerouslySetInnerHTML={{ __html: item.paragraph }}
                         />
 
                         {/* 6. Call to Action / Link */}
@@ -340,6 +342,44 @@ export const LongBookLedger: React.FC = () => {
                     </svg>
                 </button>
             </div>
+
+            {/* Direct Archive CTA into /ledger/ */}
+            <div style={{ textAlign: 'center', marginTop: '2.25rem' }}>
+                <Link
+                    to="/ledger/"
+                    style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        backgroundColor: 'var(--color-brand-coral)',
+                        color: '#ffffff',
+                        fontFamily: 'Lora, Georgia, serif',
+                        fontStyle: 'italic',
+                        fontSize: '1.05rem',
+                        padding: '0.68rem 1.65rem',
+                        borderRadius: '9999px',
+                        textDecoration: 'none',
+                        transition: 'background-color 0.2s ease, transform 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = 'var(--color-primary-hover)';
+                        e.currentTarget.style.transform = 'translateY(-1px)';
+                    }}
+                    onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = 'var(--color-brand-coral)';
+                        e.currentTarget.style.transform = 'translateY(0)';
+                    }}
+                >
+                    Browse all Audiobook News in The Ledger →
+                </Link>
+            </div>
+
+            {/* Subtle Google Favorites Text Link */}
+            <GoogleFavoritesLink
+                prefix="See our audiobook news & guides first in Search & Discover — "
+                linkText="Add to favorites on Google"
+                style={{ marginTop: '1.75rem' }}
+            />
         </section>
     );
 };

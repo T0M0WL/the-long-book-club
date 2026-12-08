@@ -4,6 +4,7 @@ import { CollectionCard } from '../components/CollectionCard';
 import { SEO } from '../components/SEO';
 import { Hero } from '../components/Hero';
 import { useSetHeaderTheme } from '../context/HeaderContext';
+import { GoogleFavoritesLink } from '../components/GoogleFavoritesLink';
 
 export const Collections = () => {
     useSetHeaderTheme({
@@ -15,7 +16,7 @@ export const Collections = () => {
         activeLinkText: 'var(--color-brand-coral)'
     });
 
-    const trendingSlugs = ['dark-academia', 'graphic-audio', 'hard-magic-systems', 'grimdark-fantasy'];
+    const trendingSlugs = ['winter-audiobooks', 'best-long-books-2026', 'dark-academia', 'graphic-audio'];
     const trendingCollections = trendingSlugs
         .map(slug => collections.find(c => c.slug === slug))
         .filter((c): c is NonNullable<typeof c> => Boolean(c));
@@ -122,6 +123,13 @@ export const Collections = () => {
                         <CollectionCard key={collection.id} collection={collection} />
                     ))}
                 </div>
+
+                {/* Subtle Google Favorites Text Link */}
+                <GoogleFavoritesLink
+                    prefix="Want our newest curated lists first in Google Search & Discover? "
+                    linkText="Add to favorites on Google"
+                    style={{ marginTop: '4rem', marginBottom: '2rem' }}
+                />
             </div>
 
             <style>{`

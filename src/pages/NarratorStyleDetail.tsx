@@ -13,6 +13,7 @@ import {
 } from '../data/narratorData';
 import { cleanNarrators, getNarratorStats } from '../utils/creatorUtils';
 import { slugify } from '../utils/slugify';
+import { resolveAudibleAffiliateUrl } from '../utils/affiliateLinks';
 import AudioPlayer from '../components/AudioPlayer';
 import { FaClock, FaAudible } from 'react-icons/fa6';
 
@@ -648,7 +649,7 @@ export const NarratorStyleDetail: React.FC = () => {
 
                                     {book.affiliateLink && (
                                         <a
-                                            href={book.affiliateLink}
+                                            href={resolveAudibleAffiliateUrl(book.affiliateLink)}
                                             target="_blank"
                                             rel="noopener noreferrer nofollow"
                                             style={{

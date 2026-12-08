@@ -8,7 +8,7 @@ export const HallOfFameCarousel = () => {
     const cardWidth = 300;
     const gap = 67;
     const containerRef = useRef<HTMLDivElement>(null);
-    const [activeTab, setActiveTab] = useState<TabKey>('titans');
+    const [activeTab, setActiveTab] = useState<TabKey>('newest');
 
     // 1. Calculate dynamic max hours for Titans tab
     const maxHours = useMemo(() => {
@@ -344,6 +344,13 @@ export const HallOfFameCarousel = () => {
                 }}>
                     <button
                         type="button"
+                        onClick={() => handleTabChange('newest')}
+                        className={`hof-tab-btn ${activeTab === 'newest' ? 'active' : ''}`}
+                    >
+                        Newly Inducted
+                    </button>
+                    <button
+                        type="button"
                         onClick={() => handleTabChange('titans')}
                         className={`hof-tab-btn ${activeTab === 'titans' ? 'active' : ''}`}
                     >
@@ -355,13 +362,6 @@ export const HallOfFameCarousel = () => {
                         className={`hof-tab-btn ${activeTab === 'favorites' ? 'active' : ''}`}
                     >
                         Epic Fan Favorites (30h – 55h)
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => handleTabChange('newest')}
-                        className={`hof-tab-btn ${activeTab === 'newest' ? 'active' : ''}`}
-                    >
-                        Newly Inducted
                     </button>
                 </div>
             </div>

@@ -9,6 +9,8 @@ import { journalPosts } from '../data/journal';
 import { books } from '../data/books';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { AudiblePromoBanner } from '../components/AudiblePromoBanner';
+import { SEO } from '../components/SEO';
+import { GoogleFavoritesLink } from '../components/GoogleFavoritesLink';
 
 export const JournalPost = () => {
     const { slug } = useParams();
@@ -77,26 +79,32 @@ export const JournalPost = () => {
             const book = books.find(b => b.slug === bookSlug);
 
             if (book) {
-                // RENDER INLINE BOOK CARD
+                // RENDER INLINE BOOK CARD (Entire card clickable)
                 return (
-                    <div className="inline-book-card" style={{
-                        margin: '3rem 0',
-                        backgroundColor: '#fff',
-                        border: '1px solid #eee',
-                        borderRadius: '8px',
-                        overflow: 'hidden',
-                        filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.05))',
-                        display: 'flex',
-                        flexDirection: 'row',
-                        alignItems: 'stretch',
-                        textDecoration: 'none'
-                    }}>
+                    <Link
+                        to={`/book/${book.slug}/`}
+                        className="inline-book-card"
+                        style={{
+                            margin: '3rem 0',
+                            backgroundColor: '#fff',
+                            border: '1px solid #eee',
+                            borderRadius: '8px',
+                            overflow: 'hidden',
+                            filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.05))',
+                            display: 'flex',
+                            flexDirection: 'row',
+                            alignItems: 'stretch',
+                            textDecoration: 'none',
+                            cursor: 'pointer',
+                            transition: 'transform 0.2s ease, border-color 0.2s ease, filter 0.2s ease'
+                        }}
+                    >
                         {/* Book Cover - Square 1:1 */}
                         <div style={{ width: '150px', height: '150px', flexShrink: 0 }}>
                             <img
                                 src={book.coverUrl}
                                 alt={book.title}
-                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                             />
                         </div>
 
@@ -120,18 +128,21 @@ export const JournalPost = () => {
                                 {book.author} • {book.length}
                             </p>
 
-                            <Link to={`/book/${book.slug}/`} style={{
-                                display: 'inline-block',
-                                color: 'var(--color-brand-coral)',
-                                fontWeight: 'bold',
-                                textDecoration: 'none',
-                                borderBottom: '2px solid var(--color-brand-coral)',
-                                width: 'fit-content'
-                            }}>
+                            <span
+                                className="inline-book-card-cta"
+                                style={{
+                                    display: 'inline-block',
+                                    color: 'var(--color-brand-coral)',
+                                    fontWeight: 'bold',
+                                    textDecoration: 'none',
+                                    borderBottom: '2px solid var(--color-brand-coral)',
+                                    width: 'fit-content'
+                                }}
+                            >
                                 View Book Details &rarr;
-                            </Link>
+                            </span>
                         </div>
-                    </div>
+                    </Link>
                 );
             }
         }
@@ -148,11 +159,52 @@ export const JournalPost = () => {
     };
 
 
+    const baseUrl = 'https://thelongbookclub.com';
+    const postUrl = `${baseUrl}/journal/${post.slug}/`;
+    const postImage = post.coverUrl
+        ? (post.coverUrl.startsWith('http') ? post.coverUrl : `${baseUrl}${post.coverUrl.startsWith('/') ? '' : '/'}${post.coverUrl}`)
+        : `${baseUrl}/assets/social-share-2.jpg`;
+
+    const articleSchema = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post.title,
+        "description": post.excerpt,
+        "image": [postImage],
+        "datePublished": post.date,
+        "dateModified": post.date,
+        "author": {
+            "@type": "Organization",
+            "name": post.author || "The Long Book Club",
+            "url": baseUrl
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "The Long Book Club",
+            "url": baseUrl,
+            "logo": {
+                "@type": "ImageObject",
+                "url": `${baseUrl}/assets/social-share-2.jpg`
+            }
+        },
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": postUrl
+        }
+    });
+
     return (
         <div style={{ maxWidth: '100vw', overflowX: 'clip', minHeight: '100vh', backgroundColor: 'transparent' }}>
-            <Helmet>
-                <title>{post.title} | The Journal</title>
-            </Helmet>
+            <SEO
+                title={post.title}
+                description={post.excerpt}
+                image={postImage}
+                canonical={postUrl}
+                type="article"
+                publishedTime={post.date}
+                schema={articleSchema}
+                themeColor="#eae8da"
+            />
 
             {/* MAIN CONTENT AREA */}
             <div id="post-content" style={{
@@ -160,11 +212,16 @@ export const JournalPost = () => {
                 margin: '0 auto',
                 padding: '4rem 2rem 8rem 2rem',
             }}>
-                {/* Breadcrumbs */}
+                {/* Breadcrumbs & Card Hover Styles */}
                 <style>{`
                     .journal-breadcrumbs .breadcrumbs-nav {
                         padding-top: 8rem !important;
                         padding-bottom: 2rem !important;
+                    }
+                    .inline-book-card:hover {
+                        transform: translateY(-2px);
+                        border-color: var(--color-brand-coral) !important;
+                        filter: drop-shadow(0 8px 16px rgba(44, 81, 67, 0.12)) !important;
                     }
                 `}</style>
                 <div className="journal-breadcrumbs" style={{ marginBottom: '1rem', textAlign: 'left' }}>
@@ -341,6 +398,20 @@ export const JournalPost = () => {
                                 {post.content}
                             </ReactMarkdown>
                         </div>
+
+                        {/* Subtle Google Favorites Text Link */}
+                        <div style={{
+                            marginTop: '3.5rem',
+                            paddingTop: '1.75rem',
+                            borderTop: '1px solid rgba(44, 81, 67, 0.15)'
+                        }}>
+                            <GoogleFavoritesLink
+                                align="left"
+                                prefix="Enjoyed this piece? "
+                                linkText="Add to favorites on Google"
+                                suffix=" to see our reviews and guides first in Search & Discover."
+                            />
+                        </div>
                     </article>
 
 
@@ -426,7 +497,7 @@ export const JournalPost = () => {
                                         gridTemplateColumns: 'repeat(4, 1fr)',
                                         gap: '0.5rem'
                                     }}>
-                                        {featuredBooks.slice(0, 12).map(book => (
+                                        {featuredBooks.map(book => (
                                             <Link
                                                 key={book.id}
                                                 to={`/book/${book.slug}/`}

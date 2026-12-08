@@ -1,0 +1,477 @@
+/* ==========================================================================
+   The Long Book Club — Genre Hub Dashboard & Borderless Filter/Sort Controls
+   Matches the exact 4-column warm paper #eeefeb aesthetic of NarratorDetail
+   and AuthorDetail:
+   - Row 1 (all genres >= 2 books): 4 infographic cards
+   - Row 2 (genres >= 6 books): Top Authors (1 col) + Signature Voices (1 col)
+     styled like Crossover Subgenres (coral pills) + Gateway Listen (2 cols)
+   - Filter/Sort Bar (genres >= 8 books): sits directly on page background
+   ========================================================================== */
+
+.genre-hub-page :where(a, button, select):focus-visible {
+  outline: 2px solid var(--color-brand-forrest);
+  outline-offset: 3px;
+}
+
+.genre-hub-pill {
+  display: inline-block;
+  padding: 0.35rem 1.2rem;
+  background-color: var(--color-brand-forrest);
+  color: var(--color-brand-cloud);
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-family: Inter, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .genre-hub-pill:hover {
+    color: var(--color-brand-coral);
+    transform: translateY(-1px);
+  }
+}
+
+.genre-hub-pill:active {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+/* ---------- 4-Column Genre Dashboard Grid (1 Row or 2 Rows) ---------- */
+.genre-dashboard-grid {
+  margin-bottom: 3rem;
+}
+
+.genre-stat-subnote {
+  margin-top: 0.35rem;
+  font-family: Inter, sans-serif;
+  font-style: normal;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-brand-forrest);
+  opacity: 0.72;
+}
+
+.genre-longest-author {
+  font-size: 0.82rem;
+  opacity: 0.82;
+  margin-top: 0.15rem;
+}
+
+/* Stacked coral pill lists inside Crossover Subgenres, Top Authors & Signature Voices */
+.genre-coral-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+  margin: auto 0;
+  padding: 0.25rem 0.25rem;
+}
+
+.genre-coral-stack-link {
+  padding: 0.44rem 0.85rem;
+  font-size: 0.92rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.genre-coral-stack-muted {
+  padding: 0.44rem 0.85rem;
+  font-size: 0.88rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 2rem;
+  background-color: rgba(44, 81, 67, 0.09);
+  color: var(--color-brand-forrest);
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.genre-coral-stack-book-link {
+  padding: 0.4rem 0.85rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  border-radius: 1.5rem;
+  background-color: rgba(44, 81, 67, 0.06);
+  border: 1px solid rgba(44, 81, 67, 0.24);
+  color: var(--color-brand-forrest);
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.genre-coral-stack-book-link:hover {
+  background-color: rgba(255, 107, 74, 0.1);
+  border-color: var(--color-brand-coral);
+  transform: translateY(-1px);
+}
+
+.genre-book-link-name {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.15;
+  color: var(--color-brand-forrest);
+}
+
+.genre-book-link-sub {
+  font-family: Inter, sans-serif;
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-brand-coral);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.genre-pill-count {
+  font-family: Inter, sans-serif;
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.88;
+  white-space: nowrap;
+}
+
+/* Row 2 Right Card: 2-Column Wide Gateway Listen Card inside the same 4-col grid */
+.genre-gateway-card {
+  grid-column: span 2;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 1.85rem 2rem;
+  gap: 1.1rem;
+}
+
+@media (max-width: 1120px) {
+  .genre-gateway-card {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .genre-gateway-card {
+    grid-column: span 1;
+    padding: 1.65rem 1.35rem;
+  }
+}
+
+.genre-context-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  border-bottom: 1px solid rgba(44, 81, 67, 0.14);
+  padding-bottom: 0.75rem;
+}
+
+.genre-context-title {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--color-brand-forrest);
+  margin: 0;
+}
+
+.genre-context-kicker {
+  font-family: Inter, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-brand-coral);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .genre-context-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .genre-context-kicker {
+    white-space: normal;
+  }
+}
+
+.genre-gateway-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  min-inline-size: 0;
+  margin: auto 0;
+}
+
+@media (max-width: 480px) {
+  .genre-gateway-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.genre-gateway-cover-link {
+  flex-shrink: 0;
+  display: block;
+  border-radius: 0.55rem;
+  overflow: hidden;
+  box-shadow:
+    0 2px 6px rgba(25, 45, 38, 0.14),
+    0 8px 18px rgba(25, 45, 38, 0.12);
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .genre-gateway-cover-link:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.genre-gateway-cover {
+  display: block;
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+}
+
+.genre-gateway-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.genre-gateway-title {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.12rem;
+  line-height: 1.25;
+  color: var(--color-brand-coral);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.genre-gateway-title:hover {
+  color: var(--color-primary-hover);
+}
+
+.genre-gateway-specs {
+  font-family: Inter, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-brand-forrest);
+  opacity: 0.78;
+}
+
+.genre-gateway-pitch {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: var(--color-brand-forrest);
+  opacity: 0.9;
+  margin: 0.15rem 0 0;
+}
+
+.genre-card-footer {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(44, 81, 67, 0.16);
+  font-family: Inter, sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-brand-forrest);
+  opacity: 0.92;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.genre-footer-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.genre-collection-link {
+  color: var(--color-brand-coral);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.genre-collection-link:hover {
+  color: var(--color-primary-hover);
+}
+
+/* ---------- Listed Books Section & Borderless Sort/Filter Controls ---------- */
+.genre-books-section {
+  scroll-margin-top: 6.5rem;
+  text-align: center;
+}
+
+.genre-books-heading {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
+  color: var(--color-brand-forrest);
+  margin-bottom: 0.85rem;
+}
+
+.genre-books-divider {
+  width: 50px;
+  height: 1px;
+  background-color: var(--color-brand-forrest);
+  margin: 0 auto 1.75rem auto;
+  opacity: 0.6;
+}
+
+/* Sits directly on the warm cream paper page background (no housing box) */
+.genre-controls-bar {
+  padding: 0.25rem 0 1.35rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  text-align: left;
+}
+
+.genre-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.genre-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.46rem 1.05rem;
+  min-block-size: 38px;
+  border-radius: 2rem;
+  border: 1px solid rgba(44, 81, 67, 0.24);
+  background-color: transparent;
+  color: var(--color-brand-forrest);
+  font-family: Inter, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .genre-filter-btn:hover {
+    border-color: var(--color-brand-forrest);
+    background-color: rgba(44, 81, 67, 0.08);
+  }
+}
+
+.genre-filter-btn:active {
+  transform: scale(0.98);
+}
+
+.genre-filter-btn.is-active {
+  background-color: var(--color-brand-forrest);
+  border-color: var(--color-brand-forrest);
+  color: var(--color-brand-cloud);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .genre-filter-btn.is-active:hover {
+    background-color: var(--color-brand-coral);
+    border-color: var(--color-brand-coral);
+    color: #ffffff;
+  }
+}
+
+.genre-filter-count {
+  font-size: 0.72rem;
+  opacity: 0.82;
+}
+
+.genre-sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.genre-sort-label {
+  font-family: Inter, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-brand-forrest);
+  opacity: 0.72;
+}
+
+.genre-sort-select {
+  min-block-size: 38px;
+  padding: 0.42rem 0.95rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(44, 81, 67, 0.28);
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--color-brand-forrest);
+  font-family: Inter, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.genre-sort-select:hover {
+  border-color: var(--color-brand-coral);
+  background-color: #ffffff;
+}
+
+.genre-results-status {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--color-brand-forrest);
+  opacity: 0.8;
+  text-align: left;
+  margin: -0.5rem 0 0.85rem 0.15rem;
+}
+
+.genre-empty-reset {
+  margin-top: 1rem;
+  padding: 0.5rem 1.4rem;
+  min-block-size: 40px;
+  font-size: 0.92rem;
+  cursor: pointer;
+}

@@ -1,10 +1,10 @@
-import { useRef, useEffect, useMemo } from 'react';
+import { useRef, useEffect, useMemo, useCallback, useDeferredValue } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { books } from '../data/books';
 import { BookGrid } from '../components/BookGrid';
 import { FilterBar } from '../components/FilterBar';
 import { SEO } from '../components/SEO';
 import { useSetHeaderTheme } from '../context/HeaderContext';
+import { filterAndSortBooks } from '../utils/bookSearch';
 
 export const Finder = () => {
     useSetHeaderTheme({
@@ -24,9 +24,10 @@ export const Finder = () => {
     const minLength = Number(searchParams.get('length')) || 10;
     const sortBy = (searchParams.get('sort') as 'default' | 'length-desc' | 'length-asc') || 'length-desc';
     const searchTerm = searchParams.get('q') || '';
+    const deferredSearchTerm = useDeferredValue(searchTerm);
 
-    // 2. Handlers to Update URL
-    const updateParams = (key: string, value: string | number) => {
+    // 2. Handlers to Update URL (replace: true for search queries to avoid history spam & lag)
+    const updateParams = useCallback((key: string, value: string | number, replace = false) => {
         setSearchParams(prev => {
             const newParams = new URLSearchParams(prev);
             if (value === 'All' || value === 10 || value === 'length-desc' || value === '') {
@@ -35,14 +36,26 @@ export const Finder = () => {
                 newParams.set(key, String(value));
             }
             return newParams;
-        }, { replace: false });
-    };
+        }, { replace });
+    }, [setSearchParams]);
 
-    const handleGenreChange = (genre: string) => {
+    const handleGenreChange = useCallback((genre: string) => {
         updateParams('genre', genre);
-    };
+    }, [updateParams]);
 
-    const handleClearAll = () => {
+    const handleLengthChange = useCallback((len: number) => {
+        updateParams('length', len, true);
+    }, [updateParams]);
+
+    const handleSortChange = useCallback((sort: 'default' | 'length-desc' | 'length-asc') => {
+        updateParams('sort', sort);
+    }, [updateParams]);
+
+    const handleSearchChange = useCallback((term: string) => {
+        updateParams('q', term, true);
+    }, [updateParams]);
+
+    const handleClearAll = useCallback(() => {
         setSearchParams(prev => {
             const newParams = new URLSearchParams(prev);
             newParams.delete('genre');
@@ -51,59 +64,13 @@ export const Finder = () => {
             newParams.delete('q');
             return newParams;
         }, { replace: false });
-    };
+    }, [setSearchParams]);
 
-    // 3. Filtering Logic
-    const filteredBooks = useMemo(() => {
-        const searchLower = searchTerm.toLowerCase().trim();
-
-        const result = books.filter(book => {
-            const matchesGenre = selectedGenre === 'All' ||
-                (Array.isArray(book.genre)
-                    ? book.genre.includes(selectedGenre)
-                    : book.genre === selectedGenre);
-
-            const matchesLength = minLength <= 10 ? true : book.lengthHours >= minLength;
-
-            if (!searchLower) {
-                return matchesGenre && matchesLength;
-            }
-
-            const genreList = Array.isArray(book.genre) ? book.genre : [book.genre];
-            const narratorVal = book.narrator || '';
-            const seriesVal = book.series || '';
-
-            // Convenient series acronym / alias helpers
-            const isLotrAlias = (searchLower === 'lotr' || searchLower.includes('lord of the rings')) &&
-                (seriesVal.toLowerCase().includes('lord of the rings') || book.author.toLowerCase().includes('tolkien'));
-
-            const isAsoiafAlias = (searchLower === 'asoiaf' || searchLower.includes('game of thrones') || searchLower.includes('song of ice and fire')) &&
-                (seriesVal.toLowerCase().includes('song of ice and fire') || book.author.toLowerCase().includes('martin'));
-
-            const isThreeBodyAlias = (searchLower.includes('three-body') || searchLower.includes('three body')) &&
-                (seriesVal.toLowerCase().includes("remembrance of earth's past") || book.title.toLowerCase().includes('three-body'));
-
-            const matchesSearch =
-                book.title.toLowerCase().includes(searchLower) ||
-                book.author.toLowerCase().includes(searchLower) ||
-                narratorVal.toLowerCase().includes(searchLower) ||
-                seriesVal.toLowerCase().includes(searchLower) ||
-                genreList.some(g => g.toLowerCase().includes(searchLower)) ||
-                isLotrAlias ||
-                isAsoiafAlias ||
-                isThreeBodyAlias;
-
-            return matchesGenre && matchesLength && matchesSearch;
-        });
-
-        if (sortBy === 'length-desc') {
-            result.sort((a, b) => b.lengthHours - a.lengthHours);
-        } else if (sortBy === 'length-asc') {
-            result.sort((a, b) => a.lengthHours - b.lengthHours);
-        }
-
-        return result;
-    }, [selectedGenre, minLength, sortBy, searchTerm]);
+    // 3. Typo-Tolerant Filtering & Sorting Logic
+    const { books: filteredBooks, isClosestMatch } = useMemo(
+        () => filterAndSortBooks(selectedGenre, minLength, sortBy, deferredSearchTerm),
+        [selectedGenre, minLength, sortBy, deferredSearchTerm]
+    );
 
     // Scroll Effect for Hero Image
     useEffect(() => {
@@ -321,13 +288,35 @@ export const Finder = () => {
                     selectedGenre={selectedGenre}
                     onGenreChange={handleGenreChange}
                     minLength={minLength}
-                    onLengthChange={(len) => updateParams('length', len)}
+                    onLengthChange={handleLengthChange}
                     sortBy={sortBy}
-                    onSortChange={(sort) => updateParams('sort', sort)}
+                    onSortChange={handleSortChange}
                     searchTerm={searchTerm}
-                    onSearchChange={(term) => updateParams('q', term)}
+                    onSearchChange={handleSearchChange}
                     onClearAll={handleClearAll}
                 />
+
+                {isClosestMatch && deferredSearchTerm.trim() && filteredBooks.length > 0 && (
+                    <div
+                        role="status"
+                        aria-live="polite"
+                        style={{
+                            maxWidth: '720px',
+                            margin: '0 auto 1.5rem auto',
+                            padding: '0.75rem 1.25rem',
+                            borderRadius: '2rem',
+                            backgroundColor: 'rgba(203, 214, 171, 0.35)',
+                            border: '1px solid var(--color-brand-sage)',
+                            color: 'var(--color-brand-forrest)',
+                            fontFamily: 'var(--font-serif-accent)',
+                            fontSize: '0.98rem',
+                            textAlign: 'center'
+                        }}
+                    >
+                        No exact matches for <strong>“{deferredSearchTerm.trim()}”</strong> — showing{' '}
+                        {filteredBooks.length} closest {filteredBooks.length === 1 ? 'match' : 'matches'}.
+                    </div>
+                )}
 
                 <BookGrid
                     books={filteredBooks}

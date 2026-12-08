@@ -102,10 +102,10 @@ export const Header = () => {
                 </Link>
 
                 {/* 2. CENTER: Navigation Links (Desktop Only) */}
-                <nav className="desktop-nav" style={{
+                <nav className="desktop-nav" aria-label="Primary" style={{
                     justifySelf: 'center',
                     display: 'none', // Hidden by default (mobile), shown via media query
-                    gap: '0.75rem',
+                    gap: 'clamp(0.25rem, 0.7vw, 0.65rem)',
                     alignItems: 'center',
                     pointerEvents: isMenuOpen ? 'none' : 'auto', // Disable clicks when menu open
                     opacity: isMenuOpen ? 0 : 1, // Hide when menu open
@@ -115,7 +115,8 @@ export const Header = () => {
                         { id: 'finder', label: 'Long Book Finder', path: '/long-book-finder/' },
                         { id: 'collections', label: 'Collections', path: '/collections/' },
                         { id: 'narrators', label: 'Narrators', path: '/narrators/' },
-                        { id: 'journal', label: 'Journal', path: '/journal/' }
+                        { id: 'journal', label: 'Journal', path: '/journal/' },
+                        { id: 'ledger', label: 'Ledger', path: '/ledger/' }
                     ].map(link => {
                         const isActive = theme.activeLink === link.id;
                         return (
@@ -123,12 +124,13 @@ export const Header = () => {
                                 key={link.id}
                                 to={link.path}
                                 className="nav-text-hover"
+                                aria-current={isActive ? 'page' : undefined}
                                 style={{
                                     fontFamily: 'Lora, serif',
-                                    fontSize: 'clamp(1.1rem, 1.25vw, 1.25rem)',
+                                    fontSize: 'clamp(1rem, 1.15vw, 1.2rem)',
                                     color: isActive ? theme.activeLinkText : theme.textColor,
                                     textDecoration: 'none',
-                                    padding: '0.45rem 1.25rem',
+                                    padding: '0.45rem clamp(0.75rem, 1.1vw, 1.15rem)',
                                     borderRadius: '50px', // Lozenge shape
                                     backgroundColor: isActive ? theme.activeLinkBg : 'transparent',
                                     transition: 'background-color 0.3s ease, color 0.3s ease',
@@ -372,16 +374,34 @@ export const Header = () => {
                             <div style={{ width: '100%', height: '1px', backgroundColor: 'var(--color-brand-coral)', opacity: 0.25, marginTop: '1.25rem', marginBottom: '1.25rem' }} />
 
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                                {[
-                                    { label: `EXPLORE ALL ${totalCollections} COLLECTIONS →`, path: '/collections/', isSpecial: true },
-                                    { label: 'TIME TRAVEL & ALTERNATE HISTORIES', path: '/collections/time-travel/' },
-                                    { label: 'SILKPUNK & ASIAN FANTASY', path: '/collections/silkpunk/' },
-                                    { label: 'BRITISH ESPIONAGE & COLD WAR', path: '/collections/british-espionage/' },
-                                    { label: 'EPIC ROMANTASY LONG LISTENS', path: '/collections/romantasy/' },
-                                    { label: 'GRIMDARK & MORAL AMBIGUITY', path: '/collections/grimdark-fantasy/' },
-                                    { label: 'CINEMATIC FULL-CAST AUDIO', path: '/collections/graphic-audio/' },
-                                    { label: 'THE LONGEST EVER (60+ HOURS)', path: '/collections/longest-ever/' }
-                                ].map(item => (
+                                {(() => {
+                                    const formatMenuCollectionLabel = (title: string) =>
+                                        title
+                                            .replace(/^The\s+/i, '')
+                                            .replace(/^Best\s+Long\s+(?!Audiobooks\s+of\b)/i, '')
+                                            .replace(/\s+Audiobooks?$/i, '')
+                                            .trim()
+                                            .toUpperCase();
+
+                                    const newestThree = collections.slice(0, 3).map(c => ({
+                                        label: formatMenuCollectionLabel(c.cardTitle || c.title),
+                                        path: `/collections/${c.slug}/`,
+                                        slug: c.slug,
+                                    }));
+                                    const newestSlugs = new Set(newestThree.map(c => c.slug));
+                                    const evergreenPillars = [
+                                        { label: 'EPIC ROMANTASY LONG LISTENS', path: '/collections/romantasy/', slug: 'romantasy' },
+                                        { label: 'GRIMDARK & MORAL AMBIGUITY', path: '/collections/grimdark-fantasy/', slug: 'grimdark-fantasy' },
+                                        { label: 'CINEMATIC FULL-CAST AUDIO', path: '/collections/graphic-audio/', slug: 'graphic-audio' },
+                                        { label: 'THE LONGEST EVER (60+ HOURS)', path: '/collections/longest-ever/', slug: 'longest-ever' },
+                                    ].filter(item => !newestSlugs.has(item.slug));
+
+                                    return [
+                                        { label: `EXPLORE ALL ${totalCollections} COLLECTIONS →`, path: '/collections/' },
+                                        ...newestThree,
+                                        ...evergreenPillars,
+                                    ];
+                                })().map(item => (
                                     <Link
                                         key={item.path}
                                         to={item.path}
@@ -399,14 +419,99 @@ export const Header = () => {
                                             lineHeight: 1.4,
                                             display: 'flex',
                                             alignItems: 'center',
-                                            gap: '0.55rem'
+                                            gap: '0.55rem',
+                                            minWidth: 0
                                         }}
                                     >
                                         <span className="menu-bullet" style={{ color: 'var(--color-brand-coral)', fontSize: '0.85rem', flexShrink: 0, opacity: 0.9, transition: 'color 0.2s ease, opacity 0.2s ease' }}>•</span>
-                                        <span>{item.label}</span>
+                                        <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{item.label}</span>
                                     </Link>
                                 ))}
                             </div>
+
+                            {/* The Long Book Ledger */}
+                            <div style={{ width: '100%', height: '1px', backgroundColor: 'var(--color-brand-coral)', opacity: 0.25, marginTop: '1.5rem', marginBottom: '1.25rem' }} />
+                            <div>
+                                <Link
+                                    to="/ledger/"
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="menu-primary-link"
+                                    style={{
+                                        fontFamily: 'var(--font-serif-accent)',
+                                        fontStyle: 'italic',
+                                        fontWeight: 400,
+                                        fontSize: 'clamp(1.65rem, 1.85vw, 2.05rem)',
+                                        color: 'var(--color-brand-coral)',
+                                        textDecoration: 'none',
+                                        lineHeight: 1.1,
+                                        letterSpacing: '-0.035em',
+                                        display: 'inline-block',
+                                        transition: 'color 0.25s ease, transform 0.25s ease'
+                                    }}
+                                >
+                                    <span>The Ledger</span>
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: 'inline-block', verticalAlign: '-1px', marginLeft: '0.45rem', opacity: 0.8, transition: 'transform 0.2s ease, opacity 0.2s ease' }}>
+                                        <line x1="4" y1="12" x2="20" y2="12" />
+                                        <polyline points="14 6 20 12 14 18" />
+                                    </svg>
+                                </Link>
+                                <span style={{
+                                    fontFamily: 'var(--font-serif-accent)',
+                                    fontStyle: 'italic',
+                                    fontWeight: 400,
+                                    fontSize: '0.82rem',
+                                    color: 'var(--color-brand-coral)',
+                                    opacity: 0.85,
+                                    marginTop: '0.35rem',
+                                    display: 'block'
+                                }}>
+                                    Curated audiobook news, adaptations &amp; offers
+                                </span>
+                            </div>
+
+                            {/* The Genre Atlas (Dev Preview Only until UI redesign completes) */}
+                            {import.meta.env.DEV && (
+                            <>
+                            <div style={{ width: '100%', height: '1px', backgroundColor: 'var(--color-brand-coral)', opacity: 0.25, marginTop: '1.5rem', marginBottom: '1.25rem' }} />
+                            <div>
+                                <Link
+                                    to="/genre-atlas/"
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="menu-primary-link"
+                                    style={{
+                                        fontFamily: 'var(--font-serif-accent)',
+                                        fontStyle: 'italic',
+                                        fontWeight: 400,
+                                        fontSize: 'clamp(1.65rem, 1.85vw, 2.05rem)',
+                                        color: 'var(--color-brand-coral)',
+                                        textDecoration: 'none',
+                                        lineHeight: 1.1,
+                                        letterSpacing: '-0.035em',
+                                        display: 'inline-block',
+                                        transition: 'color 0.25s ease, transform 0.25s ease'
+                                    }}
+                                >
+                                    <span>The Genre Atlas</span>
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline-block', verticalAlign: '-1px', marginLeft: '0.45rem', opacity: 0.8, transition: 'transform 0.2s ease, opacity 0.2s ease' }}>
+                                        <line x1="4" y1="12" x2="20" y2="12" />
+                                        <polyline points="14 6 20 12 14 18" />
+                                    </svg>
+                                </Link>
+                                <span style={{
+                                    fontFamily: 'var(--font-serif-accent)',
+                                    fontStyle: 'italic',
+                                    fontWeight: 400,
+                                    fontSize: '0.82rem',
+                                    color: 'var(--color-brand-coral)',
+                                    opacity: 0.85,
+                                    marginTop: '0.35rem',
+                                    display: 'block'
+                                }}>
+                                    Interactive family tree of 32 subgenres &amp; literary DNA
+                                </span>
+                            </div>
+                            </>
+                            )}
                         </div>
 
                         {/* COLUMN 2: LIBRARY & SUBGENRES */}

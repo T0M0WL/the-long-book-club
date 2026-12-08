@@ -1,8 +1,8 @@
 {
-  "lastAudited": "2026-11-09",
-  "totalSitemapUrls": 840,
-  "totalDiscoveredInGSC": 228,
-  "totalUndiscoveredUrls": 646,
+  "lastAudited": "2026-12-01",
+  "totalSitemapUrls": 1156,
+  "totalDiscoveredInGSC": 121,
+  "totalUndiscoveredUrls": 123,
   "submittedLog": [
     {
       "date": "2026-11-03",
@@ -271,9 +271,375 @@
         "https://thelongbookclub.com/book/the-hunchback-of-notre-dame-victor-hugo/",
         "https://thelongbookclub.com/collections/dark-academia/"
       ]
+    },
+    {
+      "date": "2026-11-17",
+      "label": "Dark Academia Journal, 4 New DA Books & Batch 14 Top 5 (2026-11-17)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/journal/tweed-vs-tarot-inside-dark-academias-purist-vs-expansionist-divide/",
+        "https://thelongbookclub.com/book/blood-over-bright-haven-ml-wang/",
+        "https://thelongbookclub.com/book/immortal-dark-tigest-girma/",
+        "https://thelongbookclub.com/book/eternal-ruin-tigest-girma/",
+        "https://thelongbookclub.com/book/the-incandescent-emily-tesh/",
+        "https://thelongbookclub.com/book/the-angels-game-carlos-ruiz-zafon/",
+        "https://thelongbookclub.com/book/the-jane-austen-collection-jane-austen/",
+        "https://thelongbookclub.com/book/the-lies-of-locke-lamora-scott-lynch/",
+        "https://thelongbookclub.com/book/the-magic-mountain-thomas-mann/",
+        "https://thelongbookclub.com/book/the-naked-god-peter-f-hamilton/",
+        "https://thelongbookclub.com/book/the-passage-justin-cronin/"
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "label": "Batch 14 (Day 14 - Verified GSC Unindexed URLs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/the-pillars-of-the-earth-ken-follett/",
+        "https://thelongbookclub.com/book/the-priory-of-the-orange-tree-samantha-shannon/",
+        "https://thelongbookclub.com/book/the-republic-of-thieves-scott-lynch/",
+        "https://thelongbookclub.com/book/the-return-of-the-king-jrr-tolkien/",
+        "https://thelongbookclub.com/book/the-rise-and-fall-of-the-third-reich-william-l-shirer/",
+        "https://thelongbookclub.com/book/the-sandman-neil-gaiman/",
+        "https://thelongbookclub.com/book/the-secret-history-donna-tartt/",
+        "https://thelongbookclub.com/book/the-shadow-rising-robert-jordan/",
+        "https://thelongbookclub.com/book/the-song-of-achilles/",
+        "https://thelongbookclub.com/book/the-spellshop-sarah-beth-durst/",
+        "https://thelongbookclub.com/book/the-stand-stephen-king/",
+        "https://thelongbookclub.com/book/the-sword-of-kaigen-ml-wang/"
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "label": "Batch 15 (Day 15 - Fresh GSC Discovered Unindexed Marquee Books)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/judas-unchained-peter-f-hamilton/",
+        "https://thelongbookclub.com/book/lord-of-chaos-robert-jordan/",
+        "https://thelongbookclub.com/book/middlemarch-george-eliot/",
+        "https://thelongbookclub.com/book/moby-dick-herman-melville/",
+        "https://thelongbookclub.com/book/morning-star-pierce-brown/",
+        "https://thelongbookclub.com/book/nemesis-games-james-sa-corey/",
+        "https://thelongbookclub.com/book/new-spring-robert-jordan/",
+        "https://thelongbookclub.com/book/the-terror-dan-simmons/",
+        "https://thelongbookclub.com/book/the-three-body-problem-cixin-liu/",
+        "https://thelongbookclub.com/book/the-two-towers-jrr-tolkien/",
+        "https://thelongbookclub.com/book/the-wandering-inn-book-1-pirateaba/",
+        "https://thelongbookclub.com/book/the-wandering-inn-book-2-pirateaba/"
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "label": "Batch 16 (Day 16 - Verified GSC Unindexed URLs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/the-way-of-kings-brandon-sanderson/",
+        "https://thelongbookclub.com/book/the-well-of-ascension-brandon-sanderson/",
+        "https://thelongbookclub.com/book/the-wisdom-of-crowds-joe-abercrombie/",
+        "https://thelongbookclub.com/book/the-wise-mans-fear-patrick-rothfuss/",
+        "https://thelongbookclub.com/book/the-witchs-heart/",
+        "https://thelongbookclub.com/book/this-kingdom-will-not-kill-me-maggie-the-undying-ilona-andrews/",
+        "https://thelongbookclub.com/book/titan-ron-chernow/",
+        "https://thelongbookclub.com/book/ulysses-james-joyce/",
+        "https://thelongbookclub.com/book/vanity-fair-william-makepeace-thackeray/",
+        "https://thelongbookclub.com/book/war-and-peace-leo-tolstoy/",
+        "https://thelongbookclub.com/book/when-the-moon-hatched-sarah-a-parker/",
+        "https://thelongbookclub.com/book/wind-and-truth-brandon-sanderson/"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "label": "Batch 17 (Day 17 - Verified GSC Unindexed URLs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/winter-solstice-the-wandering-inn-book-4-pirateaba/",
+        "https://thelongbookclub.com/book/winters-heart-robert-jordan/",
+        "https://thelongbookclub.com/book/words-of-radiance-brandon-sanderson/",
+        "https://thelongbookclub.com/book/world-war-z-max-brooks/",
+        "https://thelongbookclub.com/book/wuthering-heights-emily-bront/",
+        "https://thelongbookclub.com/author/bryce-oconnor-luke-chmilenko/",
+        "https://thelongbookclub.com/author/callie-hart/",
+        "https://thelongbookclub.com/author/diana-gabaldon/",
+        "https://thelongbookclub.com/author/domagoj-kurmaic/",
+        "https://thelongbookclub.com/author/doris-kearns-goodwin/",
+        "https://thelongbookclub.com/author/jay-kristoff/",
+        "https://thelongbookclub.com/author/jk-rowling/"
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "label": "Batch 18 (Day 18 - Verified GSC Unindexed URLs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/author/matt-dinniman/",
+        "https://thelongbookclub.com/author/patrick-rothfuss/",
+        "https://thelongbookclub.com/author/pierce-brown/",
+        "https://thelongbookclub.com/author/rebecca-thorne/",
+        "https://thelongbookclub.com/author/rebecca-yarros/",
+        "https://thelongbookclub.com/author/robert-jordan/",
+        "https://thelongbookclub.com/author/ron-chernow/",
+        "https://thelongbookclub.com/author/sarah-j-maas/",
+        "https://thelongbookclub.com/author/stieg-larsson/",
+        "https://thelongbookclub.com/author/zogarth/",
+        "https://thelongbookclub.com/narrator-styles/dialect-immersion/"
+      ],
+      "note": "11/12 submitted; dual-pov-synergy rolled over to Batch 19 due to GSC daily quota"
+    },
+    {
+      "date": "2026-11-24",
+      "label": "Batch 19 (Day 19 - Verified GSC Unindexed URLs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/narrator-styles/dual-pov-synergy/",
+        "https://thelongbookclub.com/narrator-styles/historical-gravitas/",
+        "https://thelongbookclub.com/narrator-styles/propulsive-momentum/",
+        "https://thelongbookclub.com/narrator/damian-lynch/",
+        "https://thelongbookclub.com/narrator/kate-reading/",
+        "https://thelongbookclub.com/narrator/michael-kramer/",
+        "https://thelongbookclub.com/narrator/neil-gaiman/",
+        "https://thelongbookclub.com/narrator/pavi-proczko/",
+        "https://thelongbookclub.com/narrator/peter-kenny/",
+        "https://thelongbookclub.com/narrator/victor-bevine/",
+        "https://thelongbookclub.com/genre/action-adventure/",
+        "https://thelongbookclub.com/genre/action/"
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "label": "Batch 20 (Day 20 - Verified GSC Unindexed Genre Hubs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/genre/folk-horror/",
+        "https://thelongbookclub.com/genre/classic-sci-fi/",
+        "https://thelongbookclub.com/genre/dark-fantasy/",
+        "https://thelongbookclub.com/genre/dystopian/",
+        "https://thelongbookclub.com/genre/epic/",
+        "https://thelongbookclub.com/genre/fae/",
+        "https://thelongbookclub.com/genre/american-civil-war/",
+        "https://thelongbookclub.com/genre/biopunk/",
+        "https://thelongbookclub.com/genre/cold-war/",
+        "https://thelongbookclub.com/genre/dark-romance/",
+        "https://thelongbookclub.com/genre/dual-timeline/",
+        "https://thelongbookclub.com/genre/family-drama/"
+      ],
+      "note": "Swapped retired /genre/classic/ for newly upgraded 12-book /genre/folk-horror/ hub"
+    },
+    {
+      "date": "2026-11-27",
+      "label": "Batch 21 (Day 21 - Verified GSC Unindexed Genre Hubs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/genre/solarpunk/",
+        "https://thelongbookclub.com/genre/fantasy/",
+        "https://thelongbookclub.com/genre/high-fantasy/",
+        "https://thelongbookclub.com/genre/historical-fantasy/",
+        "https://thelongbookclub.com/genre/hard-sci-fi/",
+        "https://thelongbookclub.com/genre/graphic-audio/",
+        "https://thelongbookclub.com/genre/gothic/",
+        "https://thelongbookclub.com/genre/folklore/",
+        "https://thelongbookclub.com/genre/flintlock-fantasy/",
+        "https://thelongbookclub.com/genre/first-contact/",
+        "https://thelongbookclub.com/genre/heist/",
+        "https://thelongbookclub.com/genre/family-saga/"
+      ],
+      "note": "Swapped retired /genre/fiction/ for newly upgraded 10-book /genre/solarpunk/ hub"
+    },
+    {
+      "date": "2026-11-28",
+      "label": "Batch 22 (Day 22 - 2026 Launch Pages & Verified GSC Unindexed Genre Hubs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/collections/best-long-books-2026/",
+        "https://thelongbookclub.com/journal/the-best-long-audiobooks-of-2026/",
+        "https://thelongbookclub.com/genre/history/",
+        "https://thelongbookclub.com/genre/india/",
+        "https://thelongbookclub.com/genre/industrial-fantasy/",
+        "https://thelongbookclub.com/genre/literary-fiction/",
+        "https://thelongbookclub.com/genre/low-fantasy/",
+        "https://thelongbookclub.com/genre/magic/",
+        "https://thelongbookclub.com/genre/magical-realism/",
+        "https://thelongbookclub.com/genre/metaphysical/",
+        "https://thelongbookclub.com/genre/military-fantasy/",
+        "https://thelongbookclub.com/genre/modernist/"
+      ],
+      "note": "Prioritized new /collections/best-long-books-2026/ & /journal/the-best-long-audiobooks-of-2026/; dropped retired /genre/magic-academy/ and rolled /genre/mythology/ into Batch 25"
+    },
+    {
+      "date": "2026-11-29",
+      "label": "Batch 23 (Day 23 - Verified GSC Unindexed Genre Hubs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/genre/paranormal/",
+        "https://thelongbookclub.com/genre/physics/",
+        "https://thelongbookclub.com/genre/picaresque/",
+        "https://thelongbookclub.com/genre/pirates/",
+        "https://thelongbookclub.com/genre/portal-fantasy/",
+        "https://thelongbookclub.com/genre/post-apocalyptic/",
+        "https://thelongbookclub.com/genre/postmodernism/",
+        "https://thelongbookclub.com/genre/progression-fantasy/",
+        "https://thelongbookclub.com/genre/psychological-thriller/",
+        "https://thelongbookclub.com/genre/religion/",
+        "https://thelongbookclub.com/genre/retelling/",
+        "https://thelongbookclub.com/genre/romance/"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "label": "Batch 24 (Day 24 - Spotify vs Audible Journal Launch & Verified GSC Unindexed Genre Hubs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/journal/spotify-vs-audible-for-40-hour-audiobooks/",
+        "https://thelongbookclub.com/genre/romantasy/",
+        "https://thelongbookclub.com/genre/russian-lit/",
+        "https://thelongbookclub.com/genre/sapphic/",
+        "https://thelongbookclub.com/genre/sci-fi-mystery/",
+        "https://thelongbookclub.com/genre/seafaring-fantasy/",
+        "https://thelongbookclub.com/genre/space-exploration/",
+        "https://thelongbookclub.com/genre/speculative-fiction/",
+        "https://thelongbookclub.com/genre/spy-thriller/",
+        "https://thelongbookclub.com/genre/suspense/",
+        "https://thelongbookclub.com/genre/technothriller/"
+      ],
+      "note": "11/12 submitted; prioritized new /journal/spotify-vs-audible-for-40-hour-audiobooks/ (published 2026-11-29) and rolled /genre/tragedy/ & /genre/urban-fantasy/ into Batch 25 due to GSC daily quota"
+    },
+    {
+      "date": "2026-12-01",
+      "label": "Batch 25 (Day 25 - Final Nov 19 Audit URLs & 5 New William Gibson Releases)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/genre/tragedy/",
+        "https://thelongbookclub.com/genre/urban-fantasy/",
+        "https://thelongbookclub.com/genre/mythology/",
+        "https://thelongbookclub.com/genre/vampires/",
+        "https://thelongbookclub.com/genre/witches/",
+        "https://thelongbookclub.com/genre/world-war-ii/",
+        "https://thelongbookclub.com/privacy/",
+        "https://thelongbookclub.com/book/the-peripheral-william-gibson/",
+        "https://thelongbookclub.com/book/agency-william-gibson/",
+        "https://thelongbookclub.com/book/pattern-recognition-william-gibson/",
+        "https://thelongbookclub.com/book/spook-country-william-gibson/",
+        "https://thelongbookclub.com/book/zero-history-william-gibson/"
+      ],
+      "note": "Completed all remaining Nov 19 GSC audit URLs (7) and topped up with the 5 newly published William Gibson technothrillers"
+    },
+    {
+      "date": "2026-12-02",
+      "label": "Batch 26 (Day 26 - Verified Dec 1 GSC Unindexed Books)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/a-half-built-garden-ruthanna-emrys/",
+        "https://thelongbookclub.com/book/alchemy-and-a-cup-of-tea-rebecca-thorne/",
+        "https://thelongbookclub.com/book/arm-of-the-sphinx-josiah-bancroft/",
+        "https://thelongbookclub.com/book/awaken-online-happy-travis-bagwell/",
+        "https://thelongbookclub.com/book/awaken-online-precipice-travis-bagwell/",
+        "https://thelongbookclub.com/book/awaken-online-retribution-travis-bagwell/",
+        "https://thelongbookclub.com/book/blue-mars-kim-stanley-robinson/",
+        "https://thelongbookclub.com/book/cold-mountain-charles-frazier/",
+        "https://thelongbookclub.com/book/conspiracy-sj-parris/",
+        "https://thelongbookclub.com/book/dark-fire-cj-sansom/",
+        "https://thelongbookclub.com/book/dreams-of-steel-glen-cook/",
+        "https://thelongbookclub.com/book/dust-of-dreams-steven-erikson/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Batch 27 (Day 27 - Discover Journal Recrawls & Verified Dec 1 GSC Unindexed Books)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/journal/spotify-vs-audible-for-40-hour-audiobooks/",
+        "https://thelongbookclub.com/journal/the-best-long-audiobooks-of-2026/",
+        "https://thelongbookclub.com/book/gods-and-generals-jeff-shaara/",
+        "https://thelongbookclub.com/book/guns-of-the-dawn-adrian-tchaikovsky/",
+        "https://thelongbookclub.com/book/lazarus-lars-kepler/",
+        "https://thelongbookclub.com/book/little-heaven-nick-cutter/",
+        "https://thelongbookclub.com/book/memories-of-ice-steven-erikson/",
+        "https://thelongbookclub.com/book/police-jo-nesbo/",
+        "https://thelongbookclub.com/book/red-mars-kim-stanley-robinson/",
+        "https://thelongbookclub.com/book/redemption-jussi-adler-olsen/",
+        "https://thelongbookclub.com/book/sidetracked-henning-mankell/",
+        "https://thelongbookclub.com/book/soldiers-live-glen-cook/"
+      ],
+      "note": "Prioritized recrawls for the 2 newest Journal posts (Discover max-image-preview:large, BlogPosting JSON-LD & 1400x788 hero covers)"
+    },
+    {
+      "date": "2026-12-04",
+      "label": "Batch 28 (Day 28 - Winter Launch Flagship Hubs & Verified Dec 1 GSC Unindexed Books)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/collections/winter-audiobooks/",
+        "https://thelongbookclub.com/journal/hibernation-listening-why-long-winter-books-are-made-for-20-hour-audiobooks/",
+        "https://thelongbookclub.com/genre/winter/",
+        "https://thelongbookclub.com/book/the-crippled-god-steven-erikson/",
+        "https://thelongbookclub.com/book/the-fisherman-john-langan/",
+        "https://thelongbookclub.com/book/the-grief-of-stones-katherine-addison/",
+        "https://thelongbookclub.com/book/the-hanging-girl-jussi-adler-olsen/",
+        "https://thelongbookclub.com/book/the-hod-king-josiah-bancroft/",
+        "https://thelongbookclub.com/book/the-killer-angels-michael-shaara/",
+        "https://thelongbookclub.com/book/the-last-full-measure-jeff-shaara/",
+        "https://thelongbookclub.com/book/the-nightmare-lars-kepler/",
+        "https://thelongbookclub.com/book/the-reddening-adam-nevill/"
+      ],
+      "note": "Prioritized the 3 brand-new Winter Launch flagship hubs (Winter Audiobooks collection, Hibernation Listening journal post, Winter genre hub) alongside 9 verified Dec 1 unindexed books; rolled the 3 bumped books into Batch 31"
+    },
+    {
+      "date": "2026-12-05",
+      "label": "Batch 29 (Day 29 - Verified Dec 1 GSC Unindexed Books & Authors)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/the-witness-for-the-dead-katherine-addison/",
+        "https://thelongbookclub.com/book/toll-the-hounds-steven-erikson/",
+        "https://thelongbookclub.com/book/victim-2117-jussi-adler-olsen/",
+        "https://thelongbookclub.com/author/adam-nevill/",
+        "https://thelongbookclub.com/author/camilla-lackberg/",
+        "https://thelongbookclub.com/author/china-mieville/",
+        "https://thelongbookclub.com/author/connie-willis/",
+        "https://thelongbookclub.com/author/glen-cook/",
+        "https://thelongbookclub.com/author/henning-mankell/",
+        "https://thelongbookclub.com/author/jeff-shaara/",
+        "https://thelongbookclub.com/author/jo-nesbo/",
+        "https://thelongbookclub.com/author/josiah-bancroft/"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "label": "Batch 30 (Day 30 - Verified Dec 1 GSC Unindexed Authors & Narrators)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/author/jussi-adler-olsen/",
+        "https://thelongbookclub.com/author/lars-kepler/",
+        "https://thelongbookclub.com/author/leigh-bardugo/",
+        "https://thelongbookclub.com/author/ml-wang/",
+        "https://thelongbookclub.com/author/olivie-blake/",
+        "https://thelongbookclub.com/author/samuel-bjork/",
+        "https://thelongbookclub.com/author/sj-parris/",
+        "https://thelongbookclub.com/author/tigest-girma/",
+        "https://thelongbookclub.com/author/travis-bagwell/",
+        "https://thelongbookclub.com/narrator/dan-stevens/",
+        "https://thelongbookclub.com/narrator/fajer-al-kaisi/",
+        "https://thelongbookclub.com/narrator/frederick-davidson/"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "label": "Batch 31 (Day 31 - Verified Dec 1 GSC Unindexed Books & Narrators)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/the-sandman-lars-kepler/",
+        "https://thelongbookclub.com/book/the-white-rose-glen-cook/",
+        "https://thelongbookclub.com/book/the-winter-of-the-witch-katherine-arden/",
+        "https://thelongbookclub.com/book/tea-you-at-the-altar-rebecca-thorne/",
+        "https://thelongbookclub.com/book/the-bonehunters-steven-erikson/",
+        "https://thelongbookclub.com/narrator/katherine-kellgren/",
+        "https://thelongbookclub.com/narrator/laura-paton/",
+        "https://thelongbookclub.com/narrator/laurence-kennedy/",
+        "https://thelongbookclub.com/narrator/mark-bramhall/",
+        "https://thelongbookclub.com/narrator/moira-quirk/",
+        "https://thelongbookclub.com/narrator/robin-bowerman/",
+        "https://thelongbookclub.com/narrator/toby-longworth/"
+      ]
     }
   ],
-  "nextUpcomingBatch": "Batch 14 (Day 14 - Verified GSC Unindexed URLs)",
+  "nextUpcomingBatch": "Queue complete — ready for fresh GSC audit or Winter Launch book pages",
   "batches": {
     "Batch 3 (Day 3 - New Editorial, Shelley Hub & Verified Unindexed Marquee Titles)": [
       "https://thelongbookclub.com/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/",
@@ -425,34 +791,35 @@
       "https://thelongbookclub.com/book/the-hunchback-of-notre-dame-victor-hugo/"
     ],
     "Batch 14 (Day 14 - Verified GSC Unindexed URLs)": [
-      "https://thelongbookclub.com/book/the-angels-game-carlos-ruiz-zafon/",
-      "https://thelongbookclub.com/book/the-jane-austen-collection-jane-austen/",
-      "https://thelongbookclub.com/book/the-lies-of-locke-lamora-scott-lynch/",
-      "https://thelongbookclub.com/book/the-magic-mountain-thomas-mann/",
-      "https://thelongbookclub.com/book/the-naked-god-peter-f-hamilton/",
-      "https://thelongbookclub.com/book/the-passage-justin-cronin/",
       "https://thelongbookclub.com/book/the-pillars-of-the-earth-ken-follett/",
       "https://thelongbookclub.com/book/the-priory-of-the-orange-tree-samantha-shannon/",
       "https://thelongbookclub.com/book/the-republic-of-thieves-scott-lynch/",
       "https://thelongbookclub.com/book/the-return-of-the-king-jrr-tolkien/",
       "https://thelongbookclub.com/book/the-rise-and-fall-of-the-third-reich-william-l-shirer/",
-      "https://thelongbookclub.com/book/the-sandman-neil-gaiman/"
-    ],
-    "Batch 15 (Day 15 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/book/the-sandman-neil-gaiman/",
       "https://thelongbookclub.com/book/the-secret-history-donna-tartt/",
       "https://thelongbookclub.com/book/the-shadow-rising-robert-jordan/",
       "https://thelongbookclub.com/book/the-song-of-achilles/",
       "https://thelongbookclub.com/book/the-spellshop-sarah-beth-durst/",
       "https://thelongbookclub.com/book/the-stand-stephen-king/",
-      "https://thelongbookclub.com/book/the-sword-of-kaigen-ml-wang/",
+      "https://thelongbookclub.com/book/the-sword-of-kaigen-ml-wang/"
+    ],
+    "Batch 15 (Day 15 - Fresh GSC Discovered Unindexed Marquee Books)": [
+      "https://thelongbookclub.com/book/judas-unchained-peter-f-hamilton/",
+      "https://thelongbookclub.com/book/lord-of-chaos-robert-jordan/",
+      "https://thelongbookclub.com/book/middlemarch-george-eliot/",
+      "https://thelongbookclub.com/book/moby-dick-herman-melville/",
+      "https://thelongbookclub.com/book/morning-star-pierce-brown/",
+      "https://thelongbookclub.com/book/nemesis-games-james-sa-corey/",
+      "https://thelongbookclub.com/book/new-spring-robert-jordan/",
       "https://thelongbookclub.com/book/the-terror-dan-simmons/",
       "https://thelongbookclub.com/book/the-three-body-problem-cixin-liu/",
       "https://thelongbookclub.com/book/the-two-towers-jrr-tolkien/",
       "https://thelongbookclub.com/book/the-wandering-inn-book-1-pirateaba/",
-      "https://thelongbookclub.com/book/the-wandering-inn-book-2-pirateaba/",
-      "https://thelongbookclub.com/book/the-way-of-kings-brandon-sanderson/"
+      "https://thelongbookclub.com/book/the-wandering-inn-book-2-pirateaba/"
     ],
     "Batch 16 (Day 16 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/book/the-way-of-kings-brandon-sanderson/",
       "https://thelongbookclub.com/book/the-well-of-ascension-brandon-sanderson/",
       "https://thelongbookclub.com/book/the-wisdom-of-crowds-joe-abercrombie/",
       "https://thelongbookclub.com/book/the-wise-mans-fear-patrick-rothfuss/",
@@ -463,24 +830,24 @@
       "https://thelongbookclub.com/book/vanity-fair-william-makepeace-thackeray/",
       "https://thelongbookclub.com/book/war-and-peace-leo-tolstoy/",
       "https://thelongbookclub.com/book/when-the-moon-hatched-sarah-a-parker/",
-      "https://thelongbookclub.com/book/wind-and-truth-brandon-sanderson/",
-      "https://thelongbookclub.com/book/winter-solstice-the-wandering-inn-book-4-pirateaba/"
+      "https://thelongbookclub.com/book/wind-and-truth-brandon-sanderson/"
     ],
     "Batch 17 (Day 17 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/book/winter-solstice-the-wandering-inn-book-4-pirateaba/",
       "https://thelongbookclub.com/book/winters-heart-robert-jordan/",
       "https://thelongbookclub.com/book/words-of-radiance-brandon-sanderson/",
       "https://thelongbookclub.com/book/world-war-z-max-brooks/",
       "https://thelongbookclub.com/book/wuthering-heights-emily-bront/",
-      "https://thelongbookclub.com/author/bryce-o/",
+      "https://thelongbookclub.com/author/bryce-oconnor-luke-chmilenko/",
       "https://thelongbookclub.com/author/callie-hart/",
       "https://thelongbookclub.com/author/diana-gabaldon/",
       "https://thelongbookclub.com/author/domagoj-kurmaic/",
       "https://thelongbookclub.com/author/doris-kearns-goodwin/",
       "https://thelongbookclub.com/author/jay-kristoff/",
-      "https://thelongbookclub.com/author/jk-rowling/",
-      "https://thelongbookclub.com/author/matt-dinniman/"
+      "https://thelongbookclub.com/author/jk-rowling/"
     ],
     "Batch 18 (Day 18 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/author/matt-dinniman/",
       "https://thelongbookclub.com/author/patrick-rothfuss/",
       "https://thelongbookclub.com/author/pierce-brown/",
       "https://thelongbookclub.com/author/rebecca-thorne/",
@@ -490,11 +857,11 @@
       "https://thelongbookclub.com/author/sarah-j-maas/",
       "https://thelongbookclub.com/author/stieg-larsson/",
       "https://thelongbookclub.com/author/zogarth/",
-      "https://thelongbookclub.com/narrator-styles/dialect-immersion/",
-      "https://thelongbookclub.com/narrator-styles/dual-pov-synergy/",
-      "https://thelongbookclub.com/narrator-styles/historical-gravitas/"
+      "https://thelongbookclub.com/narrator-styles/dialect-immersion/"
     ],
     "Batch 19 (Day 19 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/narrator-styles/dual-pov-synergy/",
+      "https://thelongbookclub.com/narrator-styles/historical-gravitas/",
       "https://thelongbookclub.com/narrator-styles/propulsive-momentum/",
       "https://thelongbookclub.com/narrator/damian-lynch/",
       "https://thelongbookclub.com/narrator/kate-reading/",
@@ -504,26 +871,26 @@
       "https://thelongbookclub.com/narrator/peter-kenny/",
       "https://thelongbookclub.com/narrator/victor-bevine/",
       "https://thelongbookclub.com/genre/action-adventure/",
-      "https://thelongbookclub.com/genre/action/",
-      "https://thelongbookclub.com/genre/american-civil-war/",
-      "https://thelongbookclub.com/genre/biopunk/"
+      "https://thelongbookclub.com/genre/action/"
     ],
     "Batch 20 (Day 20 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/genre/american-civil-war/",
+      "https://thelongbookclub.com/genre/biopunk/",
       "https://thelongbookclub.com/genre/classic-sci-fi/",
       "https://thelongbookclub.com/genre/classic/",
       "https://thelongbookclub.com/genre/cold-war/",
       "https://thelongbookclub.com/genre/dark-fantasy/",
       "https://thelongbookclub.com/genre/dark-romance/",
-      "https://thelongbookclub.com/genre/dragons/",
       "https://thelongbookclub.com/genre/dual-timeline/",
       "https://thelongbookclub.com/genre/dystopian/",
       "https://thelongbookclub.com/genre/epic/",
       "https://thelongbookclub.com/genre/fae/",
-      "https://thelongbookclub.com/genre/family-drama/",
-      "https://thelongbookclub.com/genre/family-saga/"
+      "https://thelongbookclub.com/genre/family-drama/"
     ],
     "Batch 21 (Day 21 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/genre/family-saga/",
       "https://thelongbookclub.com/genre/fantasy/",
+      "https://thelongbookclub.com/genre/fiction/",
       "https://thelongbookclub.com/genre/first-contact/",
       "https://thelongbookclub.com/genre/flintlock-fantasy/",
       "https://thelongbookclub.com/genre/folklore/",
@@ -532,11 +899,11 @@
       "https://thelongbookclub.com/genre/hard-sci-fi/",
       "https://thelongbookclub.com/genre/heist/",
       "https://thelongbookclub.com/genre/high-fantasy/",
-      "https://thelongbookclub.com/genre/historical-fantasy/",
-      "https://thelongbookclub.com/genre/history/",
-      "https://thelongbookclub.com/genre/india/"
+      "https://thelongbookclub.com/genre/historical-fantasy/"
     ],
     "Batch 22 (Day 22 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/genre/history/",
+      "https://thelongbookclub.com/genre/india/",
       "https://thelongbookclub.com/genre/industrial-fantasy/",
       "https://thelongbookclub.com/genre/literary-fiction/",
       "https://thelongbookclub.com/genre/low-fantasy/",
@@ -546,11 +913,11 @@
       "https://thelongbookclub.com/genre/metaphysical/",
       "https://thelongbookclub.com/genre/military-fantasy/",
       "https://thelongbookclub.com/genre/modernist/",
-      "https://thelongbookclub.com/genre/mythology/",
-      "https://thelongbookclub.com/genre/paranormal/",
-      "https://thelongbookclub.com/genre/physics/"
+      "https://thelongbookclub.com/genre/mythology/"
     ],
     "Batch 23 (Day 23 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/genre/paranormal/",
+      "https://thelongbookclub.com/genre/physics/",
       "https://thelongbookclub.com/genre/picaresque/",
       "https://thelongbookclub.com/genre/pirates/",
       "https://thelongbookclub.com/genre/portal-fantasy/",
@@ -560,25 +927,116 @@
       "https://thelongbookclub.com/genre/psychological-thriller/",
       "https://thelongbookclub.com/genre/religion/",
       "https://thelongbookclub.com/genre/retelling/",
-      "https://thelongbookclub.com/genre/romance/",
-      "https://thelongbookclub.com/genre/romantasy/",
-      "https://thelongbookclub.com/genre/russian-lit/"
+      "https://thelongbookclub.com/genre/romance/"
     ],
     "Batch 24 (Day 24 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/genre/romantasy/",
+      "https://thelongbookclub.com/genre/russian-lit/",
       "https://thelongbookclub.com/genre/sapphic/",
       "https://thelongbookclub.com/genre/sci-fi-mystery/",
       "https://thelongbookclub.com/genre/seafaring-fantasy/",
       "https://thelongbookclub.com/genre/space-exploration/",
       "https://thelongbookclub.com/genre/speculative-fiction/",
+      "https://thelongbookclub.com/genre/spy-thriller/",
       "https://thelongbookclub.com/genre/suspense/",
       "https://thelongbookclub.com/genre/technothriller/",
       "https://thelongbookclub.com/genre/tragedy/",
+      "https://thelongbookclub.com/genre/urban-fantasy/"
+    ],
+    "Batch 25 (Day 25 - Verified GSC Unindexed URLs)": [
+      "https://thelongbookclub.com/genre/tragedy/",
       "https://thelongbookclub.com/genre/urban-fantasy/",
+      "https://thelongbookclub.com/genre/mythology/",
       "https://thelongbookclub.com/genre/vampires/",
       "https://thelongbookclub.com/genre/witches/",
-      "https://thelongbookclub.com/genre/world-war-ii/"
+      "https://thelongbookclub.com/genre/world-war-ii/",
+      "https://thelongbookclub.com/privacy/"
+    ],
+    "Batch 26 (Day 26 - Verified Dec 1 GSC Unindexed Books)": [
+      "https://thelongbookclub.com/book/a-half-built-garden-ruthanna-emrys/",
+      "https://thelongbookclub.com/book/alchemy-and-a-cup-of-tea-rebecca-thorne/",
+      "https://thelongbookclub.com/book/arm-of-the-sphinx-josiah-bancroft/",
+      "https://thelongbookclub.com/book/awaken-online-happy-travis-bagwell/",
+      "https://thelongbookclub.com/book/awaken-online-precipice-travis-bagwell/",
+      "https://thelongbookclub.com/book/awaken-online-retribution-travis-bagwell/",
+      "https://thelongbookclub.com/book/blue-mars-kim-stanley-robinson/",
+      "https://thelongbookclub.com/book/cold-mountain-charles-frazier/",
+      "https://thelongbookclub.com/book/conspiracy-sj-parris/",
+      "https://thelongbookclub.com/book/dark-fire-cj-sansom/",
+      "https://thelongbookclub.com/book/dreams-of-steel-glen-cook/",
+      "https://thelongbookclub.com/book/dust-of-dreams-steven-erikson/"
+    ],
+    "Batch 27 (Day 27 - Discover Journal Recrawls & Verified Dec 1 GSC Unindexed Books)": [
+      "https://thelongbookclub.com/journal/spotify-vs-audible-for-40-hour-audiobooks/",
+      "https://thelongbookclub.com/journal/the-best-long-audiobooks-of-2026/",
+      "https://thelongbookclub.com/book/gods-and-generals-jeff-shaara/",
+      "https://thelongbookclub.com/book/guns-of-the-dawn-adrian-tchaikovsky/",
+      "https://thelongbookclub.com/book/lazarus-lars-kepler/",
+      "https://thelongbookclub.com/book/little-heaven-nick-cutter/",
+      "https://thelongbookclub.com/book/memories-of-ice-steven-erikson/",
+      "https://thelongbookclub.com/book/police-jo-nesbo/",
+      "https://thelongbookclub.com/book/red-mars-kim-stanley-robinson/",
+      "https://thelongbookclub.com/book/redemption-jussi-adler-olsen/",
+      "https://thelongbookclub.com/book/sidetracked-henning-mankell/",
+      "https://thelongbookclub.com/book/soldiers-live-glen-cook/"
+    ],
+    "Batch 28 (Day 28 - Winter Launch Flagship Hubs & Verified Dec 1 GSC Unindexed Books)": [
+      "https://thelongbookclub.com/collections/winter-audiobooks/",
+      "https://thelongbookclub.com/journal/hibernation-listening-why-long-winter-books-are-made-for-20-hour-audiobooks/",
+      "https://thelongbookclub.com/genre/winter/",
+      "https://thelongbookclub.com/book/the-crippled-god-steven-erikson/",
+      "https://thelongbookclub.com/book/the-fisherman-john-langan/",
+      "https://thelongbookclub.com/book/the-grief-of-stones-katherine-addison/",
+      "https://thelongbookclub.com/book/the-hanging-girl-jussi-adler-olsen/",
+      "https://thelongbookclub.com/book/the-hod-king-josiah-bancroft/",
+      "https://thelongbookclub.com/book/the-killer-angels-michael-shaara/",
+      "https://thelongbookclub.com/book/the-last-full-measure-jeff-shaara/",
+      "https://thelongbookclub.com/book/the-nightmare-lars-kepler/",
+      "https://thelongbookclub.com/book/the-reddening-adam-nevill/"
+    ],
+    "Batch 29 (Day 29 - Verified Dec 1 GSC Unindexed Books & Authors)": [
+      "https://thelongbookclub.com/book/the-witness-for-the-dead-katherine-addison/",
+      "https://thelongbookclub.com/book/toll-the-hounds-steven-erikson/",
+      "https://thelongbookclub.com/book/victim-2117-jussi-adler-olsen/",
+      "https://thelongbookclub.com/author/adam-nevill/",
+      "https://thelongbookclub.com/author/camilla-lackberg/",
+      "https://thelongbookclub.com/author/china-mieville/",
+      "https://thelongbookclub.com/author/connie-willis/",
+      "https://thelongbookclub.com/author/glen-cook/",
+      "https://thelongbookclub.com/author/henning-mankell/",
+      "https://thelongbookclub.com/author/jeff-shaara/",
+      "https://thelongbookclub.com/author/jo-nesbo/",
+      "https://thelongbookclub.com/author/josiah-bancroft/"
+    ],
+    "Batch 30 (Day 30 - Verified Dec 1 GSC Unindexed Authors & Narrators)": [
+      "https://thelongbookclub.com/author/jussi-adler-olsen/",
+      "https://thelongbookclub.com/author/lars-kepler/",
+      "https://thelongbookclub.com/author/leigh-bardugo/",
+      "https://thelongbookclub.com/author/ml-wang/",
+      "https://thelongbookclub.com/author/olivie-blake/",
+      "https://thelongbookclub.com/author/samuel-bjork/",
+      "https://thelongbookclub.com/author/sj-parris/",
+      "https://thelongbookclub.com/author/tigest-girma/",
+      "https://thelongbookclub.com/author/travis-bagwell/",
+      "https://thelongbookclub.com/narrator/dan-stevens/",
+      "https://thelongbookclub.com/narrator/fajer-al-kaisi/",
+      "https://thelongbookclub.com/narrator/frederick-davidson/"
+    ],
+    "Batch 31 (Day 31 - Verified Dec 1 GSC Unindexed Books & Narrators)": [
+      "https://thelongbookclub.com/book/the-sandman-lars-kepler/",
+      "https://thelongbookclub.com/book/the-white-rose-glen-cook/",
+      "https://thelongbookclub.com/book/the-winter-of-the-witch-katherine-arden/",
+      "https://thelongbookclub.com/book/tea-you-at-the-altar-rebecca-thorne/",
+      "https://thelongbookclub.com/book/the-bonehunters-steven-erikson/",
+      "https://thelongbookclub.com/narrator/katherine-kellgren/",
+      "https://thelongbookclub.com/narrator/laura-paton/",
+      "https://thelongbookclub.com/narrator/laurence-kennedy/",
+      "https://thelongbookclub.com/narrator/mark-bramhall/",
+      "https://thelongbookclub.com/narrator/moira-quirk/",
+      "https://thelongbookclub.com/narrator/robin-bowerman/",
+      "https://thelongbookclub.com/narrator/toby-longworth/"
     ]
   },
   "totalIndexedInGSC": 676,
-  "totalRemainingToSubmit": 132
+  "totalRemainingToSubmit": 0
 }

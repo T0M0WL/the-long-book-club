@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { baseBooks } from '../data/books';
+import { GoogleFavoritesLink } from '../components/GoogleFavoritesLink';
 
 export const Links = () => {
   // 9 Books for the 9-Day Campaign (Order them as you like)
@@ -232,6 +233,12 @@ export const Links = () => {
             }} className="nav-interactive links-outline-button">
               Browse All Curated Collections
             </Link>
+
+            <GoogleFavoritesLink
+              prefix=""
+              linkText="Add to favorites on Google"
+              style={{ marginTop: '0.5rem' }}
+            />
 
           </div>
 

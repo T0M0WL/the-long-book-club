@@ -11,9 +11,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-sitemap.cjs && tsc -b && vite build && node scripts/prerender.cjs",
+    "build": "node scripts/audit-encoding.cjs && node scripts/generate-sitemap.cjs && tsc -b && vite build && node scripts/prerender.cjs",
     "deploy": "npm run build && node scripts/deploy-branch.cjs",
     "sync:previews": "python3 scripts/sync-audio-previews.py",
+    "audit:encoding": "node scripts/audit-encoding.cjs",
     "audit:related": "node scripts/audit-related.cjs",
     "lint": "eslint .",
     "preview": "vite preview"

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { Book } from '../data/books';
 import { getRoundedHours } from '../utils/formatLength';
 import { FaClock } from 'react-icons/fa';
@@ -11,7 +12,7 @@ interface BookCardProps {
     rank?: number;
 }
 
-export const BookCard = ({ book, navigationState, rank }: BookCardProps) => {
+export const BookCard = memo(({ book, navigationState, rank }: BookCardProps) => {
     return (
         <article
             className="book-card"
@@ -250,4 +251,4 @@ export const BookCard = ({ book, navigationState, rank }: BookCardProps) => {
             </div>
         </article >
     );
-};
+});

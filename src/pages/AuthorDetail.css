@@ -1,0 +1,369 @@
+/* ==========================================================================
+   The Long Book Club — Author Hub Dashboard & Editorial Companion Strip
+   Matches the visual DNA of NarratorDetail while giving Authors a clean,
+   stripped-down, reader-first identity (no badges; 3 action pills, 4 stat
+   infographic boxes, Voices of [Author] + Where to Start companion row).
+   ========================================================================== */
+
+.author-hub-page :where(a, button):focus-visible {
+  outline: 2px solid var(--color-brand-forrest);
+  outline-offset: 3px;
+}
+
+.author-hub-pill {
+  display: inline-block;
+  padding: 0.35rem 1.2rem;
+  background-color: var(--color-brand-forrest);
+  color: var(--color-brand-cloud);
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-family: Inter, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .author-hub-pill:hover {
+    color: var(--color-brand-coral);
+    transform: translateY(-1px);
+  }
+}
+
+.author-hub-pill:active {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+.author-hero-bio a {
+  color: var(--color-brand-forrest);
+  text-decoration: underline;
+  text-decoration-color: var(--color-brand-forrest);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.author-hero-bio a:hover {
+  color: var(--color-brand-coral);
+  text-decoration-color: var(--color-brand-coral);
+}
+
+/* ---------- Top 3 Coral Action Buttons Row ---------- */
+.author-actions-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+
+.author-action-pill {
+  padding: 0.62rem 1.65rem;
+  font-size: 1rem;
+  min-width: 220px;
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.author-action-pill:active {
+  transform: translateY(0) scale(0.985);
+}
+
+@media (max-width: 600px) {
+  .author-action-pill {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ---------- 4-Box Author Infographic Grid (mirrors Narrator Dashboard) ---------- */
+.author-dashboard-grid {
+  margin-bottom: 2.25rem;
+}
+
+.author-stat-subnote {
+  margin-top: 0.35rem;
+  font-family: Inter, sans-serif;
+  font-style: normal;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-brand-forrest);
+  opacity: 0.72;
+}
+
+/* ---------- Editorial Companion Strip: Voices of [Author] + Where to Start ---------- */
+.author-context-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  width: 100%;
+  margin: 0 auto 4rem auto;
+  text-align: left;
+}
+
+.author-context-strip.is-single {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .author-context-strip {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.author-context-card {
+  background-color: #eeefeb;
+  border-radius: 1.5rem;
+  padding: 1.75rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-inline-size: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .author-context-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(44, 81, 67, 0.08);
+  }
+}
+
+.author-context-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  border-bottom: 1px solid rgba(44, 81, 67, 0.14);
+  padding-bottom: 0.75rem;
+}
+
+.author-context-title {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--color-brand-forrest);
+  margin: 0;
+}
+
+.author-context-kicker {
+  font-family: Inter, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-brand-coral);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .author-context-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .author-context-kicker {
+    white-space: normal;
+  }
+}
+
+/* Voices of [Author] — Narrator Collaborator Chips */
+.author-voices-intro {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: var(--color-brand-forrest);
+  opacity: 0.88;
+  margin: 0;
+}
+
+.author-voices-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.15rem;
+}
+
+.author-voice-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 1rem;
+  border-radius: 2rem;
+  background-color: var(--color-brand-forrest);
+  color: var(--color-brand-cloud) !important;
+  font-family: Inter, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  min-block-size: 36px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .author-voice-link:hover {
+    background-color: var(--color-brand-coral);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+}
+
+.author-voice-link:active {
+  transform: translateY(0);
+}
+
+.author-voice-count {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+.author-voice-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.44rem 0.95rem;
+  border-radius: 2rem;
+  background-color: rgba(44, 81, 67, 0.09);
+  color: var(--color-brand-forrest);
+  font-family: Inter, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  min-block-size: 36px;
+}
+
+.author-series-line {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(44, 81, 67, 0.16);
+  font-family: Inter, sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-brand-forrest);
+  opacity: 0.88;
+}
+
+.author-series-line strong {
+  color: var(--color-brand-forrest);
+  font-weight: 700;
+}
+
+/* Where to Start Gateway Card */
+.author-gateway-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  min-inline-size: 0;
+}
+
+@media (max-width: 480px) {
+  .author-gateway-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.author-gateway-cover-link {
+  flex-shrink: 0;
+  display: block;
+  border-radius: 0.55rem;
+  overflow: hidden;
+  box-shadow:
+    0 2px 6px rgba(25, 45, 38, 0.14),
+    0 8px 18px rgba(25, 45, 38, 0.12);
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .author-gateway-cover-link:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.author-gateway-cover {
+  display: block;
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+}
+
+.author-gateway-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.author-gateway-title {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--color-brand-coral);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.author-gateway-title:hover {
+  color: var(--color-primary-hover);
+}
+
+.author-gateway-specs {
+  font-family: Inter, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-brand-forrest);
+  opacity: 0.78;
+}
+
+.author-gateway-pitch {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--color-brand-forrest);
+  opacity: 0.9;
+  margin: 0.15rem 0 0;
+}
+
+/* ---------- Listed Books Heading ---------- */
+.author-books-section {
+  scroll-margin-top: 6.5rem;
+  text-align: center;
+}
+
+.author-books-heading {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
+  color: var(--color-brand-forrest);
+  margin-bottom: 0.85rem;
+}
+
+.author-books-divider {
+  width: 50px;
+  height: 1px;
+  background-color: var(--color-brand-forrest);
+  margin: 0 auto 2.5rem auto;
+  opacity: 0.6;
+}

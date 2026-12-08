@@ -7,6 +7,9 @@ import { SEO } from '../components/SEO';
 import { Hero } from '../components/Hero';
 import { useSetHeaderTheme } from '../context/HeaderContext';
 import { getRoundedHours } from '../utils/formatLength';
+import { findAtlasNodeForCollection } from '../data/genreAtlas';
+import { GenreDnaStrip } from '../components/GenreDnaStrip';
+import { GoogleFavoritesLink } from '../components/GoogleFavoritesLink';
 
 const BASE_WIDTH = 88;
 const BASE_HEIGHT = 63;
@@ -34,8 +37,8 @@ export const CollectionDetail = () => {
 
     if (['romantasy', 'graphic-audio', 'litrpg-gamelit', 'space-opera', 'post-apocalyptic-survival'].includes(slug || '')) {
         themeColor = 'var(--color-brand-cloud)'; // White for Dark Heros
-    } else if (['bucket-list', 'dark-academia', 'long-life-stories', 'best-long-books-2025', 'nordic-noir', 'grimdark-fantasy', 'mythology-epics', 'british-espionage', 'silkpunk', 'time-travel', 'hard-magic-systems'].includes(slug || '')) {
-        themeColor = 'var(--color-brand-sage)'; // Sage for Bucket List, Dark Academia, Long Life, Best of 2025, Nordic Noir, Grimdark, Mythology, British Espionage, Silkpunk, Time Travel, Hard Magic Systems
+    } else if (['bucket-list', 'dark-academia', 'long-life-stories', 'best-long-books-2025', 'best-long-books-2026', 'nordic-noir', 'grimdark-fantasy', 'mythology-epics', 'british-espionage', 'silkpunk', 'time-travel', 'hard-magic-systems', 'winter-audiobooks'].includes(slug || '')) {
+        themeColor = 'var(--color-brand-sage)'; // Sage for Bucket List, Dark Academia, Long Life, Best of 2025/2026, Nordic Noir, Grimdark, Mythology, British Espionage, Silkpunk, Time Travel, Hard Magic Systems, Winter Audiobooks
     }
 
     // Determine Active Link Text Color based on spec
@@ -43,7 +46,7 @@ export const CollectionDetail = () => {
         if (!s) return 'var(--color-brand-slate)';
         if (['romantasy', 'graphic-audio', 'litrpg-gamelit', 'space-opera', 'post-apocalyptic-survival'].includes(s)) return 'var(--color-brand-coral)';
         if (['longest-ever', 'magical-realism', 'cozy-fantasy', 'cozy-crime'].includes(s)) return 'var(--color-brand-sage)';
-        if (['long-life-stories', 'bucket-list', 'grimdark-fantasy', 'mythology-epics', 'silkpunk', 'time-travel'].includes(s)) return 'var(--color-brand-forrest)';
+        if (['long-life-stories', 'bucket-list', 'grimdark-fantasy', 'mythology-epics', 'silkpunk', 'time-travel', 'winter-audiobooks'].includes(s)) return 'var(--color-brand-forrest)';
         // Default for others (including dark-academia, nordic-noir, post-apocalyptic-survival which use Slate)
         return 'var(--color-brand-slate)';
     };
@@ -247,7 +250,9 @@ export const CollectionDetail = () => {
                     }}>
                         {collection.slug === 'hard-magic-systems' && book.id === '107'
                             ? "Our collection wildcard. While rooted in gothic romantasy and wartime survival, SenLinYu strips away wand-waving in favor of forensic medicine, cellular grafting, and systemic toxicity. Here, bodily modifications and alchemical enhancements obey unforgiving physical laws with devastating bodily costs."
-                            : (book.teaser || book.cardOverview || book.description.substring(0, 180) + "...")}
+                            : collection.slug === 'grimdark-fantasy' && book.id === '415'
+                                ? "The Age of Madness is the sequel trilogy to Joe Abercrombie's First Law (start with The Blade Itself above). Set nearly thirty years after Last Argument of Kings as industrial smoke rises over Adua, a ruthless new generation is swept into rebellion and war—with Steven Pacey returning in explosive form."
+                                : (book.teaser || book.cardOverview || book.description.substring(0, 180) + "...")}
                     </p>
 
                     {/* Read More Button */}
@@ -299,12 +304,14 @@ export const CollectionDetail = () => {
 
             {/* Hero Section - Edge to Edge for specific collections */}
             {
-                collection.slug === 'best-long-books-2025' ? (
+                collection.slug === 'best-long-books-2025' || collection.slug === 'best-long-books-2026' ? (
                     <>
                         <Hero
                             backgroundImage="/assets/collections-hero-images/LongBookClub-Forrest-Hero-Image-01.gif"
-                            topGraphic="/assets/collections-hero-images/Collections Icons SVGs/best-of-2025-icon.svg"
-                            topGraphicDimensions={getBalancedDims('best-long-books-2025')}
+                            topGraphic={collection.slug === 'best-long-books-2026'
+                                ? "/assets/collections-hero-images/Collections Icons SVGs/best-of-2026-icon.svg"
+                                : "/assets/collections-hero-images/Collections Icons SVGs/best-of-2025-icon.svg"}
+                            topGraphicDimensions={getBalancedDims(collection.slug)}
                             title={collection.title}
                             subtitle={collection.heroSubtitle || collection.description}
                             sectionHeight="auto"
@@ -951,6 +958,39 @@ export const CollectionDetail = () => {
                             chevronOpacity={0.5}
                         />
                     </>
+                ) : collection.slug === 'winter-audiobooks' ? (
+                    <>
+                        <Hero
+                            backgroundImage="/assets/collections-hero-images/LongBookClub-Forrest-Hero-Image-01.gif"
+                            topGraphic="/assets/collections-hero-images/Collections Icons SVGs/winter-audiobooks-icon.svg"
+                            topGraphicDimensions={getBalancedDims('winter-audiobooks')}
+                            title={collection.title}
+                            subtitle={collection.heroSubtitle || collection.description}
+                            sectionHeight="auto"
+                            sectionMinHeight="600px"
+                            sectionPadding="11rem 1rem 8rem 1rem"
+                            contentPaddingTop="0"
+                            titleFontSize="4.5rem"
+                            titleLineHeight={1.05}
+                            subtitleFontSize="1.4rem"
+                            subtitleLineHeight={1.6}
+                            useDynamicColor={false}
+                            titleColor="var(--color-brand-sage)"
+                            subtitleColor="var(--color-brand-sage)"
+                            separatorColor="var(--color-brand-sage)"
+                            showCornerGraphics={false}
+                            overlayOpacity={0}
+                            topGraphicColor="var(--color-brand-sage)"
+                            topGraphicBlendMode="normal"
+                            topGraphicFilter="none"
+                            topGraphicOpacity={0.9}
+                            contentBlendMode="normal"
+                            titleBlendMode="normal"
+                            titleOpacity={1}
+                            chevronColor="var(--color-brand-sage)"
+                            chevronOpacity={0.5}
+                        />
+                    </>
                 ) : (
                     <div className="page-container" style={{ paddingTop: '0' }}>
                         <header style={{ marginBottom: '6rem', textAlign: 'center', paddingTop: '120px', paddingLeft: '2rem', paddingRight: '2rem', maxWidth: '1000px', width: '100%', margin: '0 auto' }}>
@@ -1039,6 +1079,11 @@ export const CollectionDetail = () => {
                     </section>
                 )}
 
+                {import.meta.env.DEV && (() => {
+                    const atlasNode = findAtlasNodeForCollection(collection.slug);
+                    return atlasNode ? <GenreDnaStrip node={atlasNode} mode="collection" /> : null;
+                })()}
+
                 {collection.sections && collection.sections.length > 0 ? (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
                         {collection.sections.map((section, sectionIdx) => {
@@ -1107,6 +1152,18 @@ export const CollectionDetail = () => {
                         {collectionBooks.map(renderBookCard)}
                     </div>
                 )}
+
+                {/* Subtle Google Favorites Text Link */}
+                <div style={{
+                    marginTop: '5rem',
+                    paddingTop: '2rem',
+                    borderTop: '1px solid rgba(44, 81, 67, 0.12)'
+                }}>
+                    <GoogleFavoritesLink
+                        prefix="Want our newest curated lists first in Google Search & Discover? "
+                        linkText="Add to favorites on Google"
+                    />
+                </div>
             </div>
 
             {/* Style for mobile responsiveness */}

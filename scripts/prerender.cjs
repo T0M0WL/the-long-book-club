@@ -6,6 +6,8 @@ const DIST_DIR = path.join(__dirname, '../dist');
 const BOOKS_FILE = path.join(__dirname, '../src/data/books.ts');
 const REVIEWS_FILE = path.join(__dirname, '../src/data/reviews.ts');
 const JOURNAL_FILE = path.join(__dirname, '../src/data/journal.ts');
+const LEDGER_FILE = path.join(__dirname, '../src/data/ledgerNews.json');
+const LEDGER_ITEMS_PER_PAGE = 12;
 const GENRE_DATA_FILE = path.join(__dirname, '../src/data/genreData.ts');
 const COLLECTIONS_FILE = path.join(__dirname, '../src/data/collections.ts');
 const TEMPLATE_FILE = path.join(DIST_DIR, 'index.html');
@@ -482,12 +484,44 @@ async function prerender() {
             html = html.replace(/<meta property="og:description" content="[^"]+" \/>/, `<meta property="og:description" content="${escapeHtml(excerpt)}" />`);
             html = html.replace(/<meta property="og:image" content="[^"]+" \/>/, `<meta property="og:image" content="${absoluteCoverUrl}" />`);
             html = html.replace(/<meta property="og:url" content="[^"]+" \/>/, `<meta property="og:url" content="${absoluteUrl}" />`);
+            html = html.replace(/<meta property="og:type" content="[^"]+" \/>/, `<meta property="og:type" content="article" />`);
             html = html.replace(/<link rel="canonical" href="[^"]+" \/>/, `<link rel="canonical" href="${absoluteUrl}" />`);
 
             // Twitter Card tags
             html = html.replace(/<meta name="twitter:title" content="[^"]+" \/>/, `<meta name="twitter:title" content="${escapeHtml(title)}" />`);
             html = html.replace(/<meta name="twitter:description" content="[^"]+" \/>/, `<meta name="twitter:description" content="${escapeHtml(excerpt)}" />`);
             html = html.replace(/<meta name="twitter:image" content="[^"]+" \/>/, `<meta name="twitter:image" content="${absoluteCoverUrl}" />`);
+
+            // Article published time + BlogPosting JSON-LD (Google Discover & Rich Results)
+            const journalJsonLd = {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "headline": title,
+                "description": excerpt,
+                "image": [absoluteCoverUrl],
+                "datePublished": date,
+                "dateModified": date,
+                "author": {
+                    "@type": "Organization",
+                    "name": author,
+                    "url": BASE_URL
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "The Long Book Club",
+                    "url": BASE_URL,
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": `${BASE_URL}/assets/social-share-2.jpg`
+                    }
+                },
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": absoluteUrl
+                }
+            };
+            const articleMetaAndSchema = `${date ? `  <meta property="article:published_time" content="${escapeHtml(date)}" />\n` : ''}  <script type="application/ld+json">${JSON.stringify(journalJsonLd)}</script>\n</head>`;
+            html = html.replace('</head>', articleMetaAndSchema);
 
             html = html.replace('<!-- SEO_CONTENT_HOLDER -->', bodyContent);
             
@@ -510,21 +544,142 @@ async function prerender() {
         }
     }
 
-    const slugify = (text) => text.toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-');
+    const slugify = (text) => text.toString().replace(/[øØ]/g, 'o').replace(/[æÆ]/g, 'ae').replace(/[œŒ]/g, 'oe').replace(/[łŁ]/g, 'l').replace(/ß/g, 'ss').replace(/[ðÐ]/g, 'd').replace(/[þÞ]/g, 'th').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-');
     let gCount = 0;
+    // Precompute qualifying creators & genres for Genre Hub internal cross-links
+    const cleanNarratorsEarly = (raw) => {
+        if (!raw) return [];
+        let text = raw.replace(/\((UK|US|Unabridged|GraphicAudio|Anniversary[^\)]*)\)/gi, '');
+        text = text.replace(/\s*\/\s*/g, ',');
+        text = text.replace(/\s+and\s+/gi, ',');
+        text = text.replace(/\s*&\s*/g, ',');
+        text = text.replace(/Full Cast\s*\(/gi, '').replace(/\)/g, '');
+        const parts = text.split(',');
+        const results = [];
+        for (const part of parts) {
+            const p = part.trim().replace(/\bet al\.?\b/gi, '').replace(/^Full Cast$/i, '').replace(/^[,\s]+|[,\s]+$/g, '');
+            if (p.length > 2 && !p.toLowerCase().includes('full cast') && !p.toLowerCase().includes('graphicaudio')) {
+                if (!results.includes(p)) results.push(p);
+            }
+        }
+        if (results.length >= 4) return [];
+        return results;
+    };
+
+    const UNIFIED_AUTHOR_CREDITS = new Set([
+        'Shirtaloon & Travis Deverell',
+        'TheFirstDefier & JF Brink',
+        "Bryce O'Connor & Luke Chmilenko",
+    ]);
+    const splitAuthorsPrerender = (raw) => {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) return [];
+        if (UNIFIED_AUTHOR_CREDITS.has(trimmed)) return [trimmed];
+        return trimmed.split(/\s*(?:&|,|\band\b)\s*/i).map(s => s.trim()).filter(s => s.length > 1);
+    };
+
+    const earlyAuthorCounts = new Map();
+    const earlyNarratorCounts = new Map();
+    for (const book of allBooks) {
+        for (const a of splitAuthorsPrerender(book.author)) {
+            const aSlug = slugify(a);
+            earlyAuthorCounts.set(aSlug, (earlyAuthorCounts.get(aSlug) || 0) + 1);
+        }
+        for (const n of cleanNarratorsEarly(book.narrator)) {
+            const nSlug = slugify(n);
+            earlyNarratorCounts.set(nSlug, (earlyNarratorCounts.get(nSlug) || 0) + 1);
+        }
+    }
+
     genresMap.forEach((booksInGenre, genreName) => {
         // Only prerender genre pages with at least 2 books to prevent thin doorway pages
         if (booksInGenre.length < 2) return;
 
         const slug = slugify(genreName);
+        const totalHoursRaw = booksInGenre.reduce((acc, b) => acc + (b.lengthHours || 0), 0);
+        const roundedTotalHours = Math.floor(totalHoursRaw);
+        const avgHrsPerCredit = Math.round(totalHoursRaw / Math.max(1, booksInGenre.length));
+        const sortedGenreBooks = [...booksInGenre].sort((a, b) => (b.lengthHours || 0) - (a.lengthHours || 0));
+        const longestGenreBook = sortedGenreBooks[0];
+
         const meta = genreMetaMap.get(genreName) || { 
             metaTitle: `${genreName} Audiobooks Over 20 Hours | The Long Book Club`,
-            intro: `Explore our selection of epic ${genreName} audiobooks.` 
+            intro: `Curated selections for ${genreName}. Explore ${booksInGenre.length} long-form audiobooks totaling over ${roundedTotalHours} hours of immersive listening.` 
         };
+
+        // Top Crossover Subgenres (tie-break by primary genre array position)
+        const coGenreStats = new Map();
+        for (const b of booksInGenre) {
+            (b.genres || []).forEach((g, idx) => {
+                if (!g) return;
+                const gSlug = slugify(g);
+                if (gSlug === slug) return;
+                if ((genresMap.get(g)?.length || 0) < 2) return;
+                const prev = coGenreStats.get(g) || { count: 0, posSum: 0 };
+                coGenreStats.set(g, { count: prev.count + 1, posSum: prev.posSum + idx });
+            });
+        }
+        const crossoverGenres = Array.from(coGenreStats.entries())
+            .sort((a, b) => {
+                if (b[1].count !== a[1].count) return b[1].count - a[1].count;
+                const avgA = a[1].posSum / a[1].count;
+                const avgB = b[1].posSum / b[1].count;
+                if (avgA !== avgB) return avgA - avgB;
+                return a[0].localeCompare(b[0]);
+            })
+            .map(([g]) => g)
+            .slice(0, 4);
+
+        // Top Authors & Signature Voices (for genres with 10+ books)
+        let dashboardSummaryHtml = '';
+        if (booksInGenre.length >= 6) {
+            const crossoverHtml = crossoverGenres.length > 0
+                ? `<p><strong>Crossover Subgenres:</strong> ${crossoverGenres.map(g => `<a href="/genre/${slugify(g)}/">${escapeHtml(g)}</a>`).join(' · ')}</p>`
+                : '';
+            dashboardSummaryHtml += `
+                <p><strong>${booksInGenre.length} Audiobooks • Over ${roundedTotalHours.toLocaleString()} Hours of Listening • Averaging ${avgHrsPerCredit} hrs per Audible credit</strong></p>
+                ${longestGenreBook ? `<p><strong>Longest Audiobook:</strong> <a href="/book/${longestGenreBook.slug}/">${escapeHtml(longestGenreBook.title)}</a> by ${escapeHtml(longestGenreBook.author)} (${escapeHtml(longestGenreBook.length)})</p>` : ''}
+                ${crossoverHtml}
+            `;
+
+            if (booksInGenre.length >= 10) {
+                const gAuthorFreq = new Map();
+                const gNarFreq = new Map();
+                for (const b of booksInGenre) {
+                    if (b.author) gAuthorFreq.set(b.author.trim(), (gAuthorFreq.get(b.author.trim()) || 0) + 1);
+                    for (const n of cleanNarratorsEarly(b.narrator)) {
+                        gNarFreq.set(n, (gNarFreq.get(n) || 0) + 1);
+                    }
+                }
+                const topGenreAuthors = Array.from(gAuthorFreq.entries())
+                    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+                    .slice(0, 4);
+                const topGenreNarrators = Array.from(gNarFreq.entries())
+                    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+                    .slice(0, 4);
+
+                if (topGenreAuthors.length > 0) {
+                    dashboardSummaryHtml += `<p><strong>Top ${escapeHtml(genreName)} Authors:</strong> ${topGenreAuthors.map(([aName]) => {
+                        const aSlug = slugify(aName);
+                        return (earlyAuthorCounts.get(aSlug) || 0) >= 2
+                            ? `<a href="/author/${aSlug}/">${escapeHtml(aName)}</a>`
+                            : escapeHtml(aName);
+                    }).join(' · ')}</p>`;
+                }
+                if (topGenreNarrators.length > 0) {
+                    dashboardSummaryHtml += `<p><strong>Signature Voices:</strong> ${topGenreNarrators.map(([nName]) => {
+                        const nSlug = slugify(nName);
+                        return (earlyNarratorCounts.get(nSlug) || 0) >= 2
+                            ? `<a href="/narrator/${nSlug}/">${escapeHtml(nName)}</a>`
+                            : escapeHtml(nName);
+                    }).join(' · ')}</p>`;
+                }
+            }
+        }
 
         // Build the list of books in this genre
         let booksListHtml = '<ul>';
-        for (const b of booksInGenre) {
+        for (const b of sortedGenreBooks) {
             const overviewText = b.cardOverview || b.teaser || b.description || '';
             const overviewHtml = overviewText ? `<p>${escapeHtml(overviewText)}</p>` : '';
             booksListHtml += `<li>
@@ -539,9 +694,9 @@ async function prerender() {
             <div id="no-js-content" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: sans-serif;">
                 <h1>Best Long ${escapeHtml(genreName)} Audiobooks</h1>
                 <p>${escapeHtml(meta.intro)}</p>
-                <p>Welcome to our curated collection of the best and longest ${escapeHtml(genreName)} audiobooks, all 20+ hours in length.</p>
+                ${dashboardSummaryHtml}
                 <hr />
-                <h2>Epic Audiobooks in this Genre</h2>
+                <h2>All TLBC ${escapeHtml(genreName)} Audiobooks</h2>
                 ${booksListHtml}
             </div>
         `;
@@ -559,6 +714,33 @@ async function prerender() {
         html = html.replace(/<meta property="og:url" content="[^"]+" \/>/, `<meta property="og:url" content="${absoluteUrl}" />`);
         html = html.replace(/<link rel="canonical" href="[^"]+" \/>/, `<link rel="canonical" href="${absoluteUrl}" />`);
 
+        const genreJsonLd = {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: meta.metaTitle,
+            description: meta.intro,
+            url: absoluteUrl,
+            about: {
+                '@type': 'Thing',
+                name: `${genreName} Audiobooks`
+            },
+            mainEntity: {
+                '@type': 'ItemList',
+                numberOfItems: booksInGenre.length,
+                itemListElement: sortedGenreBooks.slice(0, 50).map((b, idx) => ({
+                    '@type': 'ListItem',
+                    position: idx + 1,
+                    item: {
+                        '@type': 'Audiobook',
+                        name: b.title,
+                        author: { '@type': 'Person', name: b.author },
+                        url: `${BASE_URL}/book/${b.slug}/`
+                    }
+                }))
+            }
+        };
+        const ldScript = `<script type="application/ld+json">${JSON.stringify(genreJsonLd)}</script>`;
+        html = html.replace('</head>', `${ldScript}\n</head>`);
         html = html.replace('<!-- SEO_CONTENT_HOLDER -->', bodyContent);
 
         const outDir = path.join(DIST_DIR, 'genre', slug);
@@ -594,10 +776,12 @@ async function prerender() {
     const narratorsMap = new Map();
 
     for (const book of allBooks) {
-        const author = book.author ? book.author.trim() : '';
-        if (author) {
+        for (const author of splitAuthorsPrerender(book.author)) {
             if (!authorsMap.has(author)) authorsMap.set(author, []);
-            authorsMap.get(author).push(book);
+            const list = authorsMap.get(author);
+            if (!list.some(existing => existing.id === book.id)) {
+                list.push(book);
+            }
         }
 
         const names = cleanNarrators(book.narrator);
@@ -642,6 +826,7 @@ async function prerender() {
         { slug: 'about', title: 'About | The Long Book Club', desc: 'About our mission to find the most epic audiobooks over 20 hours long.' },
         { slug: 'privacy', title: 'Privacy Policy | The Long Book Club', desc: 'Privacy policy for The Long Book Club.' },
         { slug: 'long-book-finder', title: 'Long Audiobook Finder | The Long Book Club', desc: 'Filter and discover 20+ hour epic audiobooks by length, author, and genre.' },
+        // { slug: 'genre-atlas', title: 'The Subgenre Atlas & Literary DNA Map | The Long Book Club', desc: '...' }, // Held back until UI redesign is ready
         { slug: 'collections', title: 'Curated Collections | The Long Book Club', desc: 'Explore hand-picked lists of the best long-form audiobooks, from Epic Fantasy to Non-Fiction Titans.' },
         { slug: 'authors', title: 'Audiobook Authors | The Long Book Club', desc: 'Explore our directory of epic audiobook authors with 2 or more 20+ hour audiobooks in our curated catalog.' },
         { slug: 'narrators', title: 'Audiobook Narrators | The Long Book Club', desc: 'Meet the legendary voice artists who bring our longest audiobooks to life. Explore narrators with 2 or more epic performances in our catalog.' },
@@ -704,6 +889,17 @@ async function prerender() {
                 }
             }
             bodyContent += '</ul>';
+        } else if (page.slug === 'genre-atlas') {
+            bodyContent += '<h2>Subgenre Family Trees &amp; Literary Origins</h2><p>Trace 32 core and niche audiobook subgenres across five classic ancestor roots—Myth &amp; Fantasy, 19th-Century Gothic &amp; Dark Academia, Sci-Fi &amp; Punk Futures, Detective/Noir/Espionage, and Literary &amp; Historical Sagas.</p><ul>';
+            const atlasPath = path.join(__dirname, '../src/data/genreAtlas.ts');
+            if (fs.existsSync(atlasPath)) {
+                const atlasContent = fs.readFileSync(atlasPath, 'utf8');
+                const nodeMatches = [...atlasContent.matchAll(/title:\s*'([^']+)'[\s\S]*?originStory:\s*'([^']+)'/g)];
+                for (const m of nodeMatches) {
+                    bodyContent += `<li><strong>${escapeHtml(m[1])}</strong>: ${escapeHtml(m[2])}</li>`;
+                }
+            }
+            bodyContent += '</ul>';
         } else if (page.slug === 'long-book-finder') {
             bodyContent += '<h2>Top Long Audiobooks</h2><p>Our library contains over 130 epic audiobooks. Some of our favorites include:</p><ul>';
             // Just take first 10 for thickening
@@ -742,6 +938,113 @@ async function prerender() {
     }
     console.log(`✅ Prerendered ${staticPages.length} "Thick" hub pages.`);
 
+    // --- Ledger News Archive Prerendering (/ledger/ and /ledger/page/N/) ---
+    if (fs.existsSync(LEDGER_FILE)) {
+        const rawLedger = JSON.parse(fs.readFileSync(LEDGER_FILE, 'utf-8'));
+        const sortedLedger = rawLedger
+            .map((item, idx) => ({ item, idx }))
+            .sort((a, b) => {
+                const cmp = (b.item.publishedDate || '').localeCompare(a.item.publishedDate || '');
+                return cmp !== 0 ? cmp : a.idx - b.idx;
+            })
+            .map(({ item }) => item);
+
+        const totalLedgerPages = Math.max(1, Math.ceil(sortedLedger.length / LEDGER_ITEMS_PER_PAGE));
+        const absoluteCoverUrl = BASE_URL + '/assets/social-share-2.jpg';
+
+        for (let page = 1; page <= totalLedgerPages; page++) {
+            const start = (page - 1) * LEDGER_ITEMS_PER_PAGE;
+            const pageItems = sortedLedger.slice(start, start + LEDGER_ITEMS_PER_PAGE);
+            const routePath = page === 1 ? '/ledger/' : `/ledger/page/${page}/`;
+            const absoluteUrl = BASE_URL + routePath;
+
+            const metaTitle = page === 1
+                ? 'The Long Book Ledger: Audiobook News, Adaptations & Offers | The Long Book Club'
+                : `The Long Book Ledger: Audiobook News Archive (Page ${page}) | The Long Book Club`;
+            const metaDesc = 'Curated audiobook news, industry shifts, screen adaptations, narrator milestones, and Audible credit offers—briefed for fans of long-form listening.';
+
+            const dispatchesHtml = pageItems.map(item => `
+                <article id="${escapeHtml(item.id)}" style="margin-bottom: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #ddd;">
+                    <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.35rem 0;">
+                        <strong>${escapeHtml(item.categoryTag)}</strong> · <time datetime="${escapeHtml(item.publishedDate || '')}">${escapeHtml(item.dateString)}</time>
+                    </p>
+                    <h3 style="margin: 0 0 0.4rem 0;">${escapeHtml(item.headline)}</h3>
+                    <p style="margin: 0 0 0.5rem 0;"><strong>${escapeHtml(item.subHeadline)}</strong></p>
+                    <p style="margin: 0 0 0.6rem 0;">${formatRichTextHtml(item.paragraph)}</p>
+                    <p style="margin: 0;"><a href="${escapeHtml(normalizeInternalUrl(item.ctaLink))}">${escapeHtml(item.ctaText)}</a></p>
+                </article>
+            `).join('');
+
+            const paginationLinks = [];
+            for (let p = 1; p <= totalLedgerPages; p++) {
+                const pUrl = p === 1 ? '/ledger/' : `/ledger/page/${p}/`;
+                paginationLinks.push(p === page
+                    ? `<strong>Page ${p}</strong>`
+                    : `<a href="${pUrl}">Page ${p}</a>`);
+            }
+
+            const bodyContent = `
+                <div id="no-js-content" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: sans-serif;">
+                    <h1>The Long Book Ledger</h1>
+                    <h2>Curated Audiobook News, Industry Shifts, Screen Adaptations &amp; Credit Offers</h2>
+                    <p>${escapeHtml(metaDesc)}</p>
+                    <hr />
+                    ${dispatchesHtml}
+                    ${totalLedgerPages > 1 ? `<nav aria-label="Ledger archive pagination"><p>${paginationLinks.join(' · ')}</p></nav>` : ''}
+                </div>
+            `;
+
+            const ledgerJsonLd = {
+                '@context': 'https://schema.org',
+                '@type': 'CollectionPage',
+                name: metaTitle,
+                description: metaDesc,
+                url: absoluteUrl,
+                publisher: {
+                    '@type': 'Organization',
+                    name: 'The Long Book Club',
+                    url: BASE_URL
+                },
+                mainEntity: {
+                    '@type': 'ItemList',
+                    numberOfItems: pageItems.length,
+                    itemListElement: pageItems.map((item, idx) => ({
+                        '@type': 'ListItem',
+                        position: idx + 1,
+                        item: {
+                            '@type': 'Article',
+                            headline: item.headline,
+                            description: item.subHeadline,
+                            datePublished: item.publishedDate,
+                            url: `${absoluteUrl}#${item.id}`
+                        }
+                    }))
+                }
+            };
+
+            let html = template;
+            html = html.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(metaTitle)}</title>`);
+            html = html.replace(/<meta name="description" content="[^"]+" \/>/, `<meta name="description" content="${escapeHtml(metaDesc)}" />`);
+            html = html.replace(/<meta property="og:title" content="[^"]+" \/>/, `<meta property="og:title" content="${escapeHtml(metaTitle)}" />`);
+            html = html.replace(/<meta property="og:description" content="[^"]+" \/>/, `<meta property="og:description" content="${escapeHtml(metaDesc)}" />`);
+            html = html.replace(/<meta property="og:image" content="[^"]+" \/>/, `<meta property="og:image" content="${absoluteCoverUrl}" />`);
+            html = html.replace(/<meta property="og:url" content="[^"]+" \/>/, `<meta property="og:url" content="${absoluteUrl}" />`);
+            html = html.replace(/<link rel="canonical" href="[^"]+" \/>/, `<link rel="canonical" href="${absoluteUrl}" />`);
+            html = html.replace(/<meta name="twitter:title" content="[^"]+" \/>/, `<meta name="twitter:title" content="${escapeHtml(metaTitle)}" />`);
+            html = html.replace(/<meta name="twitter:description" content="[^"]+" \/>/, `<meta name="twitter:description" content="${escapeHtml(metaDesc)}" />`);
+            html = html.replace(/<meta name="twitter:image" content="[^"]+" \/>/, `<meta name="twitter:image" content="${absoluteCoverUrl}" />`);
+            html = html.replace('<!-- SEO_CONTENT_HOLDER -->', bodyContent);
+            html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ledgerJsonLd)}</script>\n</head>`);
+
+            const outDir = page === 1
+                ? path.join(DIST_DIR, 'ledger')
+                : path.join(DIST_DIR, 'ledger', 'page', String(page));
+            if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
+            fs.writeFileSync(path.join(outDir, 'index.html'), html);
+        }
+        console.log(`✅ Prerendered ${totalLedgerPages} "Thick" Ledger archive pages (${sortedLedger.length} dispatches).`);
+    }
+
     // --- Author Detail Prerendering (Enriched) ---
     const AUTHOR_DATA_FILE = path.join(__dirname, '../src/data/authorData.ts');
     const authorDataContent = fs.existsSync(AUTHOR_DATA_FILE) ? fs.readFileSync(AUTHOR_DATA_FILE, 'utf-8') : '';
@@ -752,11 +1055,24 @@ async function prerender() {
             const aSlug = aBlocks[i];
             const aBody = aBlocks[i + 1] || '';
             const editorialBio = extractField(aBody, 'editorialBio', true);
+            const referenceUrl = extractField(aBody, 'referenceUrl', true);
+            const referenceLabel = extractField(aBody, 'referenceLabel', true);
             const colMatch = aBody.match(/relatedCollectionSlugs:\s*\[([^\]]+)\]/);
             const relatedCollectionSlugs = colMatch ? colMatch[1].replace(/['"\s]/g, '').split(',').filter(Boolean) : [];
             const bookIdsMatch = aBody.match(/recommendedBookIds:\s*\[([^\]]+)\]/);
             const recommendedBookIds = bookIdsMatch ? bookIdsMatch[1].replace(/['"\s]/g, '').split(',').filter(Boolean) : [];
-            authorProfilesMap.set(aSlug, { editorialBio, relatedCollectionSlugs, recommendedBookIds });
+            authorProfilesMap.set(aSlug, { editorialBio, referenceUrl, referenceLabel, relatedCollectionSlugs, recommendedBookIds });
+        }
+    }
+
+    const qualifyingNarratorSlugSet = new Set(sortedNarrators.map(n => n.slug));
+    const catalogGenreCounts = new Map();
+    for (const b of allBooks) {
+        const gList = Array.isArray(b.genres) ? b.genres : [];
+        for (const g of gList) {
+            if (!g) continue;
+            const s = slugify(g);
+            catalogGenreCounts.set(s, (catalogGenreCounts.get(s) || 0) + 1);
         }
     }
 
@@ -781,8 +1097,11 @@ async function prerender() {
         const slug = author.slug;
         const profile = authorProfilesMap.get(slug);
         const metaTitle = `${author.name} Audiobooks Over 20 Hours | The Long Book Club`;
-        const metaDesc = profile?.editorialBio
-            ? `${author.name} in long-form audio. ${profile.editorialBio.slice(0, 150)}...`
+        const plainBio = profile?.editorialBio
+            ? profile.editorialBio.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*/g, '')
+            : '';
+        const metaDesc = plainBio
+            ? `${author.name} in long-form audio. ${plainBio.slice(0, 150)}...`
             : `Discover the best, longest audiobooks by ${author.name}. Explore ${author.books.length} epic listens totaling over ${Math.floor(author.totalHours)} hours of immersive storytelling, complete with narration reviews and soundchecks.`;
 
         let booksListHtml = '<ul>';
@@ -797,8 +1116,11 @@ async function prerender() {
         }
         booksListHtml += '</ul>';
 
-        const bioHtml = profile?.editorialBio
-            ? `<div class="author-bio" style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;"><p>${escapeHtml(profile.editorialBio)}</p></div>`
+        const formattedBioHtml = profile?.editorialBio
+            ? escapeHtml(profile.editorialBio).replace(/\*([^*]+)\*/g, '<em>$1</em>')
+            : '';
+        const bioHtml = formattedBioHtml
+            ? `<div class="author-bio" style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;"><p>${formattedBioHtml}</p></div>`
             : `<p>Every long-listen edition by ${escapeHtml(author.name)} in our collection, curated for expansive storytelling, deep worldbuilding, and maximum credit value.</p>`;
 
         // Build recommendations (manual curated or automated fallback)
@@ -842,13 +1164,70 @@ async function prerender() {
             recHtml += `</ul>`;
         }
 
+        const avgHrsPerCredit = Math.round(author.totalHours / Math.max(1, author.books.length));
+        const longestAuthorBook = author.books[0];
+
+        // Top qualifying genres for this author (tie-break by primary genre array position)
+        const authorGenreStats = new Map();
+        for (const b of author.books) {
+            const gList = Array.isArray(b.genres) ? b.genres : [];
+            gList.forEach((g, idx) => {
+                if (!g) return;
+                if ((catalogGenreCounts.get(slugify(g)) || 0) < 2) return;
+                const prev = authorGenreStats.get(g) || { count: 0, posSum: 0 };
+                authorGenreStats.set(g, { count: prev.count + 1, posSum: prev.posSum + idx });
+            });
+        }
+        const authorTopGenres = Array.from(authorGenreStats.entries())
+            .sort((a, b) => {
+                if (b[1].count !== a[1].count) return b[1].count - a[1].count;
+                const avgA = a[1].posSum / a[1].count;
+                const avgB = b[1].posSum / b[1].count;
+                if (avgA !== avgB) return avgA - avgB;
+                return a[0].localeCompare(b[0]);
+            })
+            .map(([g]) => g)
+            .slice(0, 4);
+
+        // Voices of [Author]
+        const authorNarFreq = new Map();
+        for (const b of author.books) {
+            for (const nName of cleanNarrators(b.narrator)) {
+                authorNarFreq.set(nName, (authorNarFreq.get(nName) || 0) + 1);
+            }
+        }
+        const authorVoices = Array.from(authorNarFreq.entries())
+            .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+            .slice(0, 6);
+
+        const genresHtml = authorTopGenres.length > 0
+            ? `<p><strong>Genres Best Known For:</strong> ${authorTopGenres.map(g => `<a href="/genre/${slugify(g)}/">${escapeHtml(g)}</a>`).join(' · ')}</p>`
+            : '';
+
+        const voicesHtml = authorVoices.length > 0
+            ? `<p><strong>Voices of ${escapeHtml(author.name)}:</strong> ${authorVoices.map(([nName]) => {
+                const nSlug = slugify(nName);
+                return qualifyingNarratorSlugSet.has(nSlug)
+                    ? `<a href="/narrator/${nSlug}/">${escapeHtml(nName)}</a>`
+                    : escapeHtml(nName);
+            }).join(' · ')}</p>`
+            : '';
+
+        const referenceHtml = profile?.referenceUrl
+            ? `<p><a href="${escapeHtml(profile.referenceUrl)}" rel="noopener noreferrer">${escapeHtml(profile.referenceLabel || `${author.name} Website`)}</a></p>`
+            : '';
+
         const bodyContent = `
             <div id="no-js-content" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: sans-serif;">
                 <h1>${escapeHtml(author.name)} Audiobooks Over 20 Hours</h1>
-                <p><strong>${author.books.length} Audiobooks • Over ${Math.floor(author.totalHours)} Hours of Listening</strong></p>
+                <p><strong>${author.books.length} Audiobooks • Over ${Math.floor(author.totalHours)} Hours of Listening • Averaging ${avgHrsPerCredit} hrs per Audible credit</strong></p>
+                ${longestAuthorBook ? `<p><strong>Longest Audiobook:</strong> <a href="/book/${longestAuthorBook.slug}/">${escapeHtml(longestAuthorBook.title)}</a> (${escapeHtml(longestAuthorBook.length)})</p>` : ''}
+                ${genresHtml}
+                ${voicesHtml}
                 ${bioHtml}
+                ${referenceHtml}
                 <hr />
-                <h2>Epic Audiobooks by ${escapeHtml(author.name)}</h2>
+                <h2>All TLBC ${escapeHtml(author.name)} Audiobooks</h2>
                 ${booksListHtml}
                 ${recHtml}
             </div>
@@ -865,7 +1244,10 @@ async function prerender() {
             url: absoluteUrl,
             about: {
                 '@type': 'Person',
-                name: author.name
+                name: author.name,
+                description: (profile?.editorialBio || metaDesc).replace(/\*/g, ''),
+                ...(authorTopGenres.length > 0 ? { knowsAbout: authorTopGenres } : {}),
+                ...(profile?.referenceUrl ? { sameAs: [profile.referenceUrl] } : {})
             },
             mainEntity: {
                 '@type': 'ItemList',
@@ -1068,6 +1450,8 @@ async function prerender() {
                     if (slug === 'hard-magic-systems' && book.id === '107') {
                         snippetTitle = `<h4>[Collection Wildcard] The Dark Alchemical Wildcard: Magic as Brutal Bioengineering</h4>`;
                         snippetText = `Our collection wildcard. While rooted in gothic romantasy and wartime survival, SenLinYu strips away wand-waving in favor of forensic medicine, cellular grafting, and systemic toxicity. Here, bodily modifications and alchemical enhancements obey unforgiving physical laws with devastating bodily costs.`;
+                    } else if (slug === 'grimdark-fantasy' && book.id === '415') {
+                        snippetText = `The Age of Madness is the sequel trilogy to Joe Abercrombie's First Law (start with The Blade Itself above). Set nearly thirty years after Last Argument of Kings as industrial smoke rises over Adua, a ruthless new generation is swept into rebellion and war—with Steven Pacey returning in explosive form.`;
                     }
                     const snippetP = snippetText ? `<p>${escapeHtml(snippetText)}</p>` : '';
                     bookListHtml += `<li>
@@ -1126,7 +1510,11 @@ async function prerender() {
     let notFoundHtml = template;
     notFoundHtml = notFoundHtml.replace(/<title>.*?<\/title>/, `<title>Lost in the Library (404) | The Long Book Club</title>`);
     notFoundHtml = notFoundHtml.replace(/<meta name="description" content="[^"]+" \/>/, `<meta name="description" content="You have stumbled into our secret, uncatalogued collection: epic audiobooks about getting lost and finding your way home." />`);
-    notFoundHtml = notFoundHtml.replace('</head>', '    <meta name="robots" content="noindex, follow" />\n  </head>');
+    if (/<meta name="robots" content="[^"]+" \/>/.test(notFoundHtml)) {
+        notFoundHtml = notFoundHtml.replace(/<meta name="robots" content="[^"]+" \/>/, '<meta name="robots" content="noindex, follow" />');
+    } else {
+        notFoundHtml = notFoundHtml.replace('</head>', '    <meta name="robots" content="noindex, follow" />\n  </head>');
+    }
 
     const notFoundBody = `
         <div id="no-js-content" style="max-width: 800px; margin: 0 auto; padding: 100px 20px; font-family: sans-serif; text-align: center;">
@@ -1214,7 +1602,7 @@ async function prerender() {
   # Force trailing slash on directories for SEO consistency and Prerender discovery
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} !(.*)/$
-  RewriteCond %{REQUEST_URI} ^/(book|genre|collections|journal|links|long-book-finder|about|privacy|authors|author|narrators|narrator|narrator-styles) [NC]
+  RewriteCond %{REQUEST_URI} ^/(book|genre|collections|journal|ledger|links|long-book-finder|about|privacy|authors|author|narrators|narrator|narrator-styles) [NC]
   RewriteRule ^(.*)$ $1/ [L,R=301]
 
   ${redirectRules}
@@ -1236,6 +1624,24 @@ async function prerender() {
   Redirect 301 /genre/technology/ /genre/science-fiction/
   Redirect 301 /genre/fiction /genre/literary-fiction/
   Redirect 301 /genre/fiction/ /genre/literary-fiction/
+  Redirect 301 /genre/techno-thriller /genre/technothriller/
+  Redirect 301 /genre/techno-thriller/ /genre/technothriller/
+  Redirect 301 /genre/russian-literature /genre/russian-lit/
+  Redirect 301 /genre/russian-literature/ /genre/russian-lit/
+  Redirect 301 /genre/classic /genre/classics/
+  Redirect 301 /genre/classic/ /genre/classics/
+  Redirect 301 /genre/magic-academy /genre/magic-school/
+  Redirect 301 /genre/magic-academy/ /genre/magic-school/
+  Redirect 301 /genre/grimdark-fantasy /genre/grimdark/
+  Redirect 301 /genre/grimdark-fantasy/ /genre/grimdark/
+
+  # --- Author Redirects (Manual) ---
+  Redirect 301 /author/robert-jordan-brandon-sanderson /author/robert-jordan/
+  Redirect 301 /author/robert-jordan-brandon-sanderson/ /author/robert-jordan/
+  Redirect 301 /author/jo-nesb /author/jo-nesbo/
+  Redirect 301 /author/jo-nesb/ /author/jo-nesbo/
+  Redirect 301 /author/samuel-bjrk /author/samuel-bjork/
+  Redirect 301 /author/samuel-bjrk/ /author/samuel-bjork/
 
   # Prevent missing static assets from falling back to index.html (return clean 404 instead of HTML)
   RewriteCond %{REQUEST_URI} ^/(assets|covers)/ [NC]

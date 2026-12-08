@@ -12,6 +12,31 @@ export interface CreatorItem {
 export const CREATOR_THRESHOLD = 2;
 
 /**
+ * Pen-name / unified duo credits that should remain a single Author Hub
+ * rather than being split into separate people.
+ */
+const UNIFIED_AUTHOR_CREDITS = new Set([
+    'Shirtaloon & Travis Deverell',
+    'TheFirstDefier & JF Brink',
+    "Bryce O'Connor & Luke Chmilenko",
+]);
+
+/**
+ * Splits collaborative author credits (e.g. "Stephen King & Peter Straub",
+ * "Robert Jordan, Brandon Sanderson") into individual author names while
+ * preserving unified pen-name / duo credits.
+ */
+export const splitAuthors = (raw?: string): string[] => {
+    const trimmed = raw?.trim();
+    if (!trimmed) return [];
+    if (UNIFIED_AUTHOR_CREDITS.has(trimmed)) return [trimmed];
+    return trimmed
+        .split(/\s*(?:&|,|\band\b)\s*/i)
+        .map(s => s.trim())
+        .filter(s => s.length > 1);
+};
+
+/**
  * Splits and cleans narrator strings into individual narrator names,
  * stripping regional/audio edition tags like (UK), (US), (Unabridged), etc.
  */
@@ -63,12 +88,16 @@ export const getAuthorStats = (
     const map = new Map<string, Book[]>();
 
     allBooks.forEach(b => {
-        const author = b.author?.trim();
-        if (!author) return;
-        if (!map.has(author)) {
-            map.set(author, []);
-        }
-        map.get(author)!.push(b);
+        const authors = splitAuthors(b.author);
+        authors.forEach(author => {
+            if (!map.has(author)) {
+                map.set(author, []);
+            }
+            const list = map.get(author)!;
+            if (!list.some(existing => existing.id === b.id)) {
+                list.push(b);
+            }
+        });
     });
 
     const items: CreatorItem[] = [];

@@ -15,6 +15,11 @@ try {
     if (fs.existsSync(gitDir)) {
         fs.rmSync(gitDir, { recursive: true, force: true });
     }
+    // Exclude DEV-only Genre DNA preview assets from production deploy
+    const devDnaCoversDir = path.join(distDir, 'covers', 'dna');
+    if (fs.existsSync(devDnaCoversDir)) {
+        fs.rmSync(devDnaCoversDir, { recursive: true, force: true });
+    }
     console.log('📦 Preparing deploy branch from dist/ (including .htaccess)...');
     execSync('git init', { cwd: distDir, stdio: 'inherit' });
     execSync('git checkout -B deploy', { cwd: distDir, stdio: 'inherit' });

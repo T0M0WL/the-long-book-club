@@ -137,23 +137,23 @@ const COLLECTION_ARCH_META: Record<string, ArchOverlayMeta> = {
         collectionNumber: '002',
         shortHeadline: 'Long, Atmospheric Dark Academia & Collegiate Gothic Audiobooks.'
     },
-    'best-long-books-2025': {
+    'best-long-books-2026': {
         blankArchUrl: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Green.gif',
-        iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/best-of-2025-icon.svg',
+        iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/best-of-2026-icon.svg',
         iconColor: '#ed835e',
-        collectionNumber: '001',
-        shortHeadline: 'The Standout Critically Acclaimed Long Audiobooks from 2025.'
+        collectionNumber: '021',
+        shortHeadline: 'The 2026 Long List: 14 Flagship Marathon Audiobooks & Award Winners.'
     }
 };
 
 const CLASSIC_PILLAR_COLLECTION_SLUGS = [
+    'best-long-books-2026',
     'cozy-crime',
     'british-espionage',
     'nordic-noir',
     'long-life-stories',
     'bucket-list',
-    'longest-ever',
-    'best-long-books-2025'
+    'longest-ever'
 ];
 
 const MICRO_GENRE_COLLECTION_SLUGS = [

@@ -19,13 +19,25 @@ export const PrivacyPolicy: React.FC = () => {
     return (
         <div style={{ maxWidth: '800px', margin: '0 auto', padding: '10rem 1.5rem 6rem' }}>
             <h1 style={{
-                fontFamily: 'var(--font-heading)',
+                fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
+                fontStyle: 'italic',
+                fontWeight: 400,
                 fontSize: '2.5rem',
-                marginBottom: '2rem',
-                borderBottom: '1px solid var(--color-primary)'
+                marginBottom: 0
             }}>
                 Privacy Policy & Disclosures
             </h1>
+
+            <div
+                aria-hidden="true"
+                style={{
+                    width: '72px',
+                    height: '3px',
+                    backgroundColor: 'var(--color-brand-sage)',
+                    borderRadius: '2px',
+                    margin: '1.75rem auto 2.75rem'
+                }}
+            />
 
             <section style={{ marginBottom: '2.5rem' }}>
                 <h2>Amazon Affiliate Disclosure</h2>

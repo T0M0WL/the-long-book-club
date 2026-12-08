@@ -7,6 +7,8 @@ const BASE_URL = 'https://thelongbookclub.com';
 const BOOKS_FILE_PATH = path.join(__dirname, '../src/data/books.ts');
 const REVIEWS_FILE_PATH = path.join(__dirname, '../src/data/reviews.ts');
 const JOURNAL_FILE_PATH = path.join(__dirname, '../src/data/journal.ts');
+const LEDGER_FILE_PATH = path.join(__dirname, '../src/data/ledgerNews.json');
+const LEDGER_ITEMS_PER_PAGE = 12;
 const OUTPUT_FILE_PATH = path.join(__dirname, '../public/sitemap.xml');
 
 const staticRoutes = [
@@ -23,7 +25,9 @@ const staticRoutes = [
     { url: '/narrator-styles/satirical-bite/', changefreq: 'weekly', priority: 0.8 },
     { url: '/narrator-styles/dialect-immersion/', changefreq: 'weekly', priority: 0.8 },
     { url: '/journal/', changefreq: 'weekly', priority: 0.9 },
+    { url: '/ledger/', changefreq: 'daily', priority: 0.9 },
     { url: '/long-book-finder/', changefreq: 'weekly', priority: 0.9 },
+    // { url: '/genre-atlas/', changefreq: 'weekly', priority: 0.9 }, // Held back until UI redesign is ready
     { url: '/links/', changefreq: 'monthly', priority: 0.6 },
     { url: '/about/', changefreq: 'monthly', priority: 0.7 },
     { url: '/privacy/', changefreq: 'yearly', priority: 0.5 }
@@ -62,7 +66,7 @@ function generateSitemap() {
         const genreRegex = /genre:\s*(\[[^\]]+\]|'[^']+'|"[^"]+")/g;
 
         // Helper slugify (duplicated to avoid import issues in CJS)
-        const slugify = (text) => text.toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-');
+        const slugify = (text) => text.toString().replace(/[øØ]/g, 'o').replace(/[æÆ]/g, 'ae').replace(/[œŒ]/g, 'oe').replace(/[łŁ]/g, 'l').replace(/ß/g, 'ss').replace(/[ðÐ]/g, 'd').replace(/[þÞ]/g, 'th').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-');
 
         let genreMatch;
         while ((genreMatch = genreRegex.exec(booksContent)) !== null) {
@@ -95,13 +99,26 @@ function generateSitemap() {
         });
         console.log(`   Found ${genreCounts.size} unique genres (${includedGenreCount} with >= 2 books included in sitemap).`);
 
-        // 3. Authors (with >= 2 books)
+        // 3. Authors (with >= 2 books, splitting collaborative credits while keeping unified duos)
+        const UNIFIED_AUTHOR_CREDITS = new Set([
+            'Shirtaloon & Travis Deverell',
+            'TheFirstDefier & JF Brink',
+            "Bryce O'Connor & Luke Chmilenko",
+        ]);
+        const splitAuthors = (raw) => {
+            const trimmed = (raw || '').trim();
+            if (!trimmed) return [];
+            if (UNIFIED_AUTHOR_CREDITS.has(trimmed)) return [trimmed];
+            return trimmed.split(/\s*(?:&|,|\band\b)\s*/i).map(s => s.trim()).filter(s => s.length > 1);
+        };
         const authorCounts = new Map();
-        const authorRegex = /author:\s*['"]([^'"]+)['"]/g;
+        const authorRegex = /author:\s*(['"])((?:\\.|(?!\1).)*)\1/g;
         let authorMatch;
         while ((authorMatch = authorRegex.exec(booksContent)) !== null) {
-            const a = authorMatch[1].trim();
-            if (a) authorCounts.set(a, (authorCounts.get(a) || 0) + 1);
+            const rawAuthor = authorMatch[2].replace(/\\(['"])/g, '$1').trim();
+            for (const a of splitAuthors(rawAuthor)) {
+                authorCounts.set(a, (authorCounts.get(a) || 0) + 1);
+            }
         }
 
         let includedAuthorCount = 0;
@@ -144,9 +161,9 @@ function generateSitemap() {
             for (let i = 0; i < rBlocks.length; i += 2) {
                 const title = rBlocks[i];
                 const block = rBlocks[i + 1].split(/^\s*\}/gm)[0];
-                const nMatch = block.match(/narrator:\s*['"]([^'"]+)['"]/);
+                const nMatch = block.match(/narrator:\s*(['"])((?:\\.|(?!\1).)*)\1/);
                 if (nMatch) {
-                    reviewsMap.set(title, nMatch[1]);
+                    reviewsMap.set(title, nMatch[2].replace(/\\(['"])/g, '$1'));
                 }
             }
         }
@@ -156,11 +173,11 @@ function generateSitemap() {
 
         for (const b of bBlocks) {
             const cleanBlock = b.split(/^\s*\}/gm)[0];
-            const tMatch = cleanBlock.match(/title:\s*['"]([^'"]+)['"]/);
+            const tMatch = cleanBlock.match(/title:\s*(['"])((?:\\.|(?!\1).)*)\1/);
             if (!tMatch) continue;
-            const title = tMatch[1];
-            const nMatch = cleanBlock.match(/narrator:\s*['"]([^'"]+)['"]/);
-            const bookNarrator = nMatch ? nMatch[1] : null;
+            const title = tMatch[2].replace(/\\(['"])/g, '$1');
+            const nMatch = cleanBlock.match(/narrator:\s*(['"])((?:\\.|(?!\1).)*)\1/);
+            const bookNarrator = nMatch ? nMatch[2].replace(/\\(['"])/g, '$1') : null;
             const finalNarrator = reviewsMap.get(title) || bookNarrator;
             if (finalNarrator) {
                 const names = cleanNarrators(finalNarrator);
@@ -235,6 +252,24 @@ function generateSitemap() {
         }
     } catch (err) {
         console.error('   ❌ Error reading collections file:', err);
+    }
+
+    // 4b. Read Ledger Paginated Archive Pages (/ledger/page/2/, ...)
+    try {
+        if (fs.existsSync(LEDGER_FILE_PATH)) {
+            const ledgerItems = JSON.parse(fs.readFileSync(LEDGER_FILE_PATH, 'utf8'));
+            const totalLedgerPages = Math.max(1, Math.ceil(ledgerItems.length / LEDGER_ITEMS_PER_PAGE));
+            for (let page = 2; page <= totalLedgerPages; page++) {
+                urls.push({
+                    url: `/ledger/page/${page}/`,
+                    changefreq: 'weekly',
+                    priority: 0.7
+                });
+            }
+            console.log(`   Found ${ledgerItems.length} ledger dispatches (${totalLedgerPages} archive pages).`);
+        }
+    } catch (err) {
+        console.error('   ❌ Error reading ledger file:', err);
     }
 
     // 5. Build XML

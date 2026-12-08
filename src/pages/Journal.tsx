@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { FaInstagram, FaTiktok, FaYoutube } from 'react-icons/fa6';
 import { journalPosts } from '../data/journal';
+import { GoogleFavoritesLink } from '../components/GoogleFavoritesLink';
 
 export const Journal = () => {
     const { setHeaderTheme } = useHeaderContext();
@@ -45,8 +46,18 @@ export const Journal = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Sort posts by date (newest first)
-    const sortedPosts = [...journalPosts].sort((a, b) => b.date.localeCompare(a.date));
+    // Pin featured 2026 flagship guide first, then sort remaining posts by date (newest first)
+    const pinnedSlugs = ['the-best-long-audiobooks-of-2026'];
+    const sortedPosts = [...journalPosts].sort((a, b) => {
+        const aPin = pinnedSlugs.indexOf(a.slug);
+        const bPin = pinnedSlugs.indexOf(b.slug);
+        if (aPin !== -1 || bPin !== -1) {
+            if (aPin === -1) return 1;
+            if (bPin === -1) return -1;
+            return aPin - bPin;
+        }
+        return b.date.localeCompare(a.date);
+    });
 
     const scrollToContent = () => {
         const content = document.getElementById('journal-content');
@@ -365,6 +376,11 @@ export const Journal = () => {
                             <FaYoutube />
                         </a>
                     </div>
+                    <GoogleFavoritesLink
+                        prefix="Or follow us in Google Search & Discover — "
+                        linkText="Add to favorites on Google"
+                        style={{ marginTop: '0.25rem' }}
+                    />
                 </div>
             </main>
         </div>

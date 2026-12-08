@@ -699,7 +699,7 @@ export const narratorData: Record<string, NarratorProfile> = {
         audibleUrl: 'https://www.amazon.co.uk/s?k=Steven+Pacey&i=audible&tag=thelongbookclub-21',
         referenceUrl: 'https://en.wikipedia.org/wiki/Steven_Pacey',
         referenceLabel: 'Steven Pacey Wiki',
-        topGenres: ['Grimdark Fantasy', 'Dark Fantasy', 'Military Fantasy', 'Nordic Noir'],
+        topGenres: ['Grimdark', 'Dark Fantasy', 'Military Fantasy', 'Nordic Noir'],
         vocalHallmarksKeywords: [
             'Dialect',
             'Immersion,',
@@ -895,7 +895,7 @@ export const narratorData: Record<string, NarratorProfile> = {
         audibleUrl: 'https://www.amazon.co.uk/s?k=Roy+Dotrice&i=audible&tag=thelongbookclub-21',
         referenceUrl: 'https://en.wikipedia.org/wiki/Roy_Dotrice',
         referenceLabel: 'Roy Dotrice Wiki',
-        topGenres: ['Grimdark Fantasy', 'Epic Fantasy', 'Medieval Drama', 'Audiobook Classic'],
+        topGenres: ['Grimdark', 'Epic Fantasy', 'Medieval Drama', 'Audiobook Classic'],
         vocalHallmarksKeywords: [
             'Theatrical',
             'Gravel,',
@@ -1007,7 +1007,7 @@ export const narratorData: Record<string, NarratorProfile> = {
         audibleUrl: 'https://www.amazon.co.uk/s?k=David+Morley+Hale&i=audible&tag=thelongbookclub-21',
         referenceUrl: 'https://davidmorleyhale.com',
         referenceLabel: 'David Morley Hale Official',
-        topGenres: ['Grimdark Fantasy', 'Historical Fantasy', 'Low Fantasy', 'Crime Drama'],
+        topGenres: ['Grimdark', 'Historical Fantasy', 'Low Fantasy', 'Crime Drama'],
         vocalHallmarksKeywords: [
             'Street-Level',
             'Grit,',
@@ -1315,7 +1315,7 @@ export const narratorData: Record<string, NarratorProfile> = {
         audibleUrl: 'https://www.amazon.co.uk/s?k=Marc+Vietor&i=audible&tag=thelongbookclub-21',
         referenceUrl: 'https://narrator.page/n/marc_vietor',
         referenceLabel: 'Marc Vietor Profile',
-        topGenres: ['Grimdark Fantasy', 'Surrealist Fiction', 'Literary Fiction', 'Audiobook Classic'],
+        topGenres: ['Grimdark', 'Surrealist Fiction', 'Literary Fiction', 'Audiobook Classic'],
         vocalHallmarksKeywords: [
             'Gruff',
             'Restraint,',
@@ -1482,7 +1482,7 @@ export const narratorData: Record<string, NarratorProfile> = {
         audibleUrl: 'https://www.amazon.co.uk/s?k=Emily+Woo+Zeller&i=audible&tag=thelongbookclub-21',
         referenceUrl: 'https://www.emilywoozeller.com',
         referenceLabel: 'Emily Woo Zeller Official',
-        topGenres: ['Military Fantasy', 'Grimdark Fantasy', 'Asian Fantasy', 'Audiobook Classic'],
+        topGenres: ['Military Fantasy', 'Grimdark', 'Asian Fantasy', 'Audiobook Classic'],
         vocalHallmarksKeywords: [
             'Raw',
             'Vulnerability,',
@@ -1734,7 +1734,7 @@ export const narratorData: Record<string, NarratorProfile> = {
         audibleUrl: 'https://www.amazon.co.uk/s?k=Helen+Duff&i=audible&tag=thelongbookclub-21',
         referenceUrl: 'https://helenduff.com',
         referenceLabel: 'Helen Duff Official',
-        topGenres: ['Grimdark Fantasy', 'Assassin Fantasy', 'Dark Fantasy', 'Magic Systems'],
+        topGenres: ['Grimdark', 'Assassin Fantasy', 'Dark Fantasy', 'Magic Systems'],
         vocalHallmarksKeywords: [
             'Ferocious',
             'Grit,',

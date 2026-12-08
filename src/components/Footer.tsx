@@ -80,6 +80,8 @@ export const Footer: React.FC = () => {
                         <a href="/long-book-finder/" style={{ color: 'var(--color-brand-cloud)', textDecoration: 'none', transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = 'var(--color-brand-forrest)'} onMouseLeave={e => e.currentTarget.style.color = 'var(--color-brand-cloud)'}>Finder</a>
                         <span style={{ opacity: 0.4 }}>•</span>
                         <a href="/journal/" style={{ color: 'var(--color-brand-cloud)', textDecoration: 'none', transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = 'var(--color-brand-forrest)'} onMouseLeave={e => e.currentTarget.style.color = 'var(--color-brand-cloud)'}>Journal</a>
+                        <span style={{ opacity: 0.4 }}>•</span>
+                        <a href="/ledger/" style={{ color: 'var(--color-brand-cloud)', textDecoration: 'none', transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = 'var(--color-brand-forrest)'} onMouseLeave={e => e.currentTarget.style.color = 'var(--color-brand-cloud)'}>Ledger</a>
                     </nav>
 
                     <p style={{ marginBottom: '1.5rem', opacity: 0.9 }}>

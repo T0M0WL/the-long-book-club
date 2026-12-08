@@ -2,14 +2,14 @@ import type { Book } from '../data/books';
 import { BookCard } from './BookCard';
 import { CollectionCard } from './CollectionCard';
 import { collections } from '../data/collections';
-import { Fragment } from 'react';
+import { Fragment, memo } from 'react';
 
 interface BookGridProps {
     books: Book[];
     showCollections?: boolean;
 }
 
-export const BookGrid = ({ books, showCollections = false }: BookGridProps) => {
+export const BookGrid = memo(({ books, showCollections = false }: BookGridProps) => {
     if (books.length === 0) {
         return (
             <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--color-text-muted)' }}>
@@ -42,12 +42,17 @@ export const BookGrid = ({ books, showCollections = false }: BookGridProps) => {
             padding: '1rem 0'
         }}>
             {books.map((book, index) => {
-                // Render the book card
+                // Only stagger-animate initial above-the-fold cards; defer rendering for off-screen cards
+                const isDeferred = index >= 12;
                 const bookCard = (
-                    <div key={book.id} style={{
-                        animation: 'fadeIn 0.5s ease backwards',
-                        animationDelay: `${index * 0.05}s`
-                    }}>
+                    <div
+                        key={book.id}
+                        className={isDeferred ? 'book-grid-item-deferred' : undefined}
+                        style={isDeferred ? undefined : {
+                            animation: 'fadeIn 0.35s ease backwards',
+                            animationDelay: `${index * 0.03}s`
+                        }}
+                    >
                         <BookCard book={book} />
                     </div>
                 );
@@ -63,10 +68,14 @@ export const BookGrid = ({ books, showCollections = false }: BookGridProps) => {
                     return (
                         <Fragment key={`fragment-${book.id}`}>
                             {bookCard}
-                            <div key={`collection-${collectionToRender.id}`} style={{
-                                animation: 'fadeIn 0.5s ease backwards',
-                                animationDelay: `${(index + 0.5) * 0.05}s`
-                            }}>
+                            <div
+                                key={`collection-${collectionToRender.id}`}
+                                className={isDeferred ? 'book-grid-item-deferred' : undefined}
+                                style={isDeferred ? undefined : {
+                                    animation: 'fadeIn 0.35s ease backwards',
+                                    animationDelay: `${(index + 0.5) * 0.03}s`
+                                }}
+                            >
                                 <CollectionCard collection={collectionToRender} />
                             </div>
                         </Fragment>
@@ -77,4 +86,4 @@ export const BookGrid = ({ books, showCollections = false }: BookGridProps) => {
             })}
         </div>
     );
-};
+});

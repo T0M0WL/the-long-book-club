@@ -1,6 +1,13 @@
 export const slugify = (text: string): string => {
     return text
         .toString()
+        .replace(/[øØ]/g, 'o')
+        .replace(/[æÆ]/g, 'ae')
+        .replace(/[œŒ]/g, 'oe')
+        .replace(/[łŁ]/g, 'l')
+        .replace(/ß/g, 'ss')
+        .replace(/[ðÐ]/g, 'd')
+        .replace(/[þÞ]/g, 'th')
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()

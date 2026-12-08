@@ -13,6 +13,7 @@ import { Finder } from './pages/Finder';
 import { Journal } from './pages/Journal';
 import { JournalPost } from './pages/JournalPost';
 import { JournalGenerator } from './pages/JournalGenerator';
+import { Ledger } from './pages/Ledger';
 import { Authors } from './pages/Authors';
 import { AuthorDetail } from './pages/AuthorDetail';
 import { Narrators } from './pages/Narrators';
@@ -28,8 +29,16 @@ import { Links } from './pages/Links';
 
 import { StickyNewsletter } from './components/StickyNewsletter';
 import ReactGA from 'react-ga4';
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { ScrollToTop } from './components/ScrollToTop';
+
+// DEV-only preview routes — lazy-loaded so Vite tree-shakes them completely out of production builds
+const DevGenreAtlas = import.meta.env.DEV
+  ? lazy(() => import('./pages/GenreAtlas').then((m) => ({ default: m.GenreAtlas })))
+  : null;
+const DevGenreDna = import.meta.env.DEV
+  ? lazy(() => import('./pages/GenreDna').then((m) => ({ default: m.GenreDna })))
+  : null;
 
 import { SEO } from './components/SEO';
 import { HeaderThemeProvider } from './context/HeaderContext';
@@ -59,8 +68,9 @@ const AnalyticsTracker = () => {
 const NoiseOverlay = () => {
   const location = useLocation();
   const isCollectionsPage = location.pathname === '/collections' || location.pathname === '/collections/';
+  const isDnaPage = location.pathname.startsWith('/dna/');
 
-  if (isCollectionsPage) return null;
+  if (isCollectionsPage || isDnaPage) return null;
 
   return <div className="noise-overlay" />;
 };
@@ -68,6 +78,7 @@ const NoiseOverlay = () => {
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const isLinksPage = location.pathname === '/links' || location.pathname === '/links/';
+  const isDnaPage = location.pathname.startsWith('/dna/');
 
   return (
     <>
@@ -75,12 +86,12 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
       <AnalyticsTracker />
       <SEO />
       <NoiseOverlay />
-      {!isLinksPage && <Header />}
+      {!isLinksPage && !isDnaPage && <Header />}
       <main>
         {children}
       </main>
       {!isLinksPage && <Footer />}
-      {!isLinksPage && <StickyNewsletter />}
+      {!isLinksPage && !isDnaPage && <StickyNewsletter />}
     </>
   );
 };
@@ -104,6 +115,26 @@ function App() {
                 {/* Admin/Generator Routes - Hidden in Production */}
                 {import.meta.env.DEV && (
                   <>
+                    {DevGenreAtlas && (
+                      <Route
+                        path="/genre-atlas"
+                        element={
+                          <Suspense fallback={null}>
+                            <DevGenreAtlas />
+                          </Suspense>
+                        }
+                      />
+                    )}
+                    {DevGenreDna && (
+                      <Route
+                        path="/dna/:slug"
+                        element={
+                          <Suspense fallback={null}>
+                            <DevGenreDna />
+                          </Suspense>
+                        }
+                      />
+                    )}
                     <Route path="/generator" element={<BookCurator />} />
                     <Route path="/journal-generator" element={<JournalGenerator />} />
                   </>
@@ -133,6 +164,10 @@ function App() {
                 {/* Journal Routes */}
                 <Route path="/journal" element={<Journal />} />
                 <Route path="/journal/:slug" element={<JournalPost />} />
+
+                {/* Ledger (Curated Audiobook News) Routes */}
+                <Route path="/ledger" element={<Ledger />} />
+                <Route path="/ledger/page/:pageNumber" element={<Ledger />} />
 
                 
                 {/* Social Hub Links Page */}

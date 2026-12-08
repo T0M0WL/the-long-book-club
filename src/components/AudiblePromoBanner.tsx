@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FaAudible } from 'react-icons/fa6';
+import { AUDIBLE_UK_BOUNTY_LANDING_URL } from '../utils/affiliateLinks';
 
 interface AudiblePromoBannerProps {
     affiliateLink?: string;
@@ -9,18 +10,15 @@ interface AudiblePromoBannerProps {
     promoEndDate?: Date | string;
 }
 
-// Configurable expiry date for the Audible 3-month special offer.
-// Offer ends 28th of December 2026 at 23:59:59 UTC.
-const DEFAULT_AUDIBLE_PROMO_EXPIRY = '2026-12-28T23:59:59Z';
-
-// Default Audible membership landing page with TLBC affiliate tag
-const DEFAULT_AUDIBLE_AFFILIATE_LINK = 'https://www.amazon.co.uk/hz/audible/mlp/membership?tag=thelongbookclub-21';
+// Configurable expiry date for the Audible 3-month / £20 bounty special offer.
+// Offer ends 16th of December 2026 at 23:59:59 UTC.
+const DEFAULT_AUDIBLE_PROMO_EXPIRY = '2026-12-16T23:59:59Z';
 
 export const AudiblePromoBanner: React.FC<AudiblePromoBannerProps> = ({
-    affiliateLink = DEFAULT_AUDIBLE_AFFILIATE_LINK,
+    affiliateLink = AUDIBLE_UK_BOUNTY_LANDING_URL,
     promoEndDate = DEFAULT_AUDIBLE_PROMO_EXPIRY
 }) => {
-    const finalLink = affiliateLink || DEFAULT_AUDIBLE_AFFILIATE_LINK;
+    const finalLink = affiliateLink || AUDIBLE_UK_BOUNTY_LANDING_URL;
     const [isHovered, setIsHovered] = useState(false);
     const [currencyInfo, setCurrencyInfo] = useState<{ amount: string; unit: string; shortUnit: string }>({
         amount: '99p',

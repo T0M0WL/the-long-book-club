@@ -9,9 +9,10 @@ interface SEOProps {
     type?: 'website' | 'article' | 'book';
     schema?: string; // JSON-LD string
     themeColor?: string; // Hex code for browser UI (notch/status bar)
+    publishedTime?: string; // ISO date string for article:published_time
 }
 
-export const SEO = ({ title, description, image, canonical, type = 'website', schema, themeColor = '#2c5143' }: SEOProps) => {
+export const SEO = ({ title, description, image, canonical, type = 'website', schema, themeColor = '#2c5143', publishedTime }: SEOProps) => {
     const location = useLocation();
     const baseUrl = 'https://thelongbookclub.com';
 
@@ -28,7 +29,10 @@ export const SEO = ({ title, description, image, canonical, type = 'website', sc
 
     const defaultTitle = 'The Long Book Club';
     const defaultDescription = 'Curated long audiobooks for deep listening. We help you find the best 20+ hour books to maximize your credits.';
-    const defaultImage = '/assets/social-share-2.jpg';
+    const defaultImage = `${baseUrl}/assets/social-share-2.jpg`;
+    const resolvedImage = image
+        ? (image.startsWith('http') ? image : `${baseUrl}${image.startsWith('/') ? '' : '/'}${image}`)
+        : defaultImage;
 
     const fullTitle = title && title !== defaultTitle ? `${title} | The Long Book Club` : defaultTitle;
 
@@ -37,6 +41,7 @@ export const SEO = ({ title, description, image, canonical, type = 'website', sc
             {/* Basic Metadata */}
             <title>{fullTitle}</title>
             <meta name="description" content={description || defaultDescription} />
+            <meta name="robots" content="max-image-preview:large" />
             <meta name="theme-color" content={themeColor} />
             <link rel="canonical" href={url} />
 
@@ -44,15 +49,18 @@ export const SEO = ({ title, description, image, canonical, type = 'website', sc
             <meta property="og:url" content={url} />
             <meta property="og:title" content={title || defaultTitle} />
             <meta property="og:description" content={description || defaultDescription} />
-            <meta property="og:image" content={image || defaultImage} />
+            <meta property="og:image" content={resolvedImage} />
             <meta property="og:type" content={type} />
             <meta property="og:site_name" content="The Long Book Club" />
+            {type === 'article' && publishedTime && (
+                <meta property="article:published_time" content={publishedTime} />
+            )}
 
             {/* Twitter */}
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content={title || defaultTitle} />
             <meta name="twitter:description" content={description || defaultDescription} />
-            <meta name="twitter:image" content={image || defaultImage} />
+            <meta name="twitter:image" content={resolvedImage} />
 
             {/* Structured Data (JSON-LD) */}
             <script type="application/ld+json">

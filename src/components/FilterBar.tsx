@@ -26,8 +26,10 @@ export const FilterBar = ({
     onSearchChange,
     onClearAll
 }: FilterBarProps) => {
-    // Local state for smooth sliding without constant URL updates
+    // Local state for smooth sliding & zero-lag typing without constant URL updates
     const [localMinLength, setLocalMinLength] = useState(minLength);
+    const [localSearchTerm, setLocalSearchTerm] = useState(searchTerm);
+    const lastCommittedSearchRef = useRef(searchTerm);
 
     // Mobile touch tracking refs
     const touchStartX = useRef<number>(0);
@@ -61,12 +63,19 @@ export const FilterBar = ({
         }
     }, [selectedGenre]);
 
-    // Sync local state when prop changes (e.g. clear all)
+    // Sync local state when prop changes externally (e.g. clear all or browser navigation)
     useEffect(() => {
         setLocalMinLength(minLength);
     }, [minLength]);
 
-    // Debounce the parent update
+    useEffect(() => {
+        if (searchTerm !== lastCommittedSearchRef.current) {
+            lastCommittedSearchRef.current = searchTerm;
+            setLocalSearchTerm(searchTerm);
+        }
+    }, [searchTerm]);
+
+    // Debounce the parent length update
     useEffect(() => {
         const timer = setTimeout(() => {
             if (localMinLength !== minLength) {
@@ -76,6 +85,19 @@ export const FilterBar = ({
 
         return () => clearTimeout(timer);
     }, [localMinLength, minLength, onLengthChange]);
+
+    // Debounce the parent search update so typing stays instant with zero dropped keystrokes
+    useEffect(() => {
+        if (localSearchTerm === lastCommittedSearchRef.current) return;
+
+        const delay = localSearchTerm === '' ? 0 : 180;
+        const timer = setTimeout(() => {
+            lastCommittedSearchRef.current = localSearchTerm;
+            onSearchChange(localSearchTerm);
+        }, delay);
+
+        return () => clearTimeout(timer);
+    }, [localSearchTerm, onSearchChange]);
 
     return (
         <div style={{
@@ -296,9 +318,16 @@ export const FilterBar = ({
                     position: 'relative'
                 }}>
                     <input
-                        type="text"
-                        value={searchTerm}
-                        onChange={(e) => onSearchChange(e.target.value)}
+                        type="search"
+                        aria-label="Search by title, author, series, narrator, or genre"
+                        value={localSearchTerm}
+                        onChange={(e) => setLocalSearchTerm(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter' && localSearchTerm !== lastCommittedSearchRef.current) {
+                                lastCommittedSearchRef.current = localSearchTerm;
+                                onSearchChange(localSearchTerm);
+                            }
+                        }}
                         style={{
                             width: '100%',
                             padding: '1.25rem 2rem',
@@ -311,7 +340,7 @@ export const FilterBar = ({
                             textAlign: 'center'
                         }}
                     />
-                    {!searchTerm && (
+                    {!localSearchTerm && (
                         <div style={{
                             position: 'absolute',
                             top: '50%',
@@ -378,9 +407,13 @@ export const FilterBar = ({
                     </div>
 
                     {/* Clear Filters Button (Conditionally Rendered) */}
-                    {(selectedGenre !== 'All' || minLength > 10 || sortBy !== 'default' || searchTerm !== '') && (
+                    {(selectedGenre !== 'All' || minLength > 10 || sortBy !== 'default' || localSearchTerm !== '') && (
                         <button
-                            onClick={onClearAll}
+                            onClick={() => {
+                                lastCommittedSearchRef.current = '';
+                                setLocalSearchTerm('');
+                                onClearAll();
+                            }}
                             className="clear-button fade-in-element"
                         >
                             <FaTimes size={16} />

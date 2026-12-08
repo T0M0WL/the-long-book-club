@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useParams, Link, useLocation, Navigate } from 'react-router-dom';
 import { books } from '../data/books';
 import { getRoundedHours } from '../utils/formatLength';
@@ -6,14 +7,16 @@ import { BookCard } from '../components/BookCard';
 import { FaClock } from 'react-icons/fa';
 import { SEO } from '../components/SEO'; // Use Global SEO Component
 import { slugify } from '../utils/slugify';
-import { isQualifyingAuthor } from '../utils/creatorUtils';
+import { isQualifyingAuthor, splitAuthors } from '../utils/creatorUtils';
 import { useSetHeaderTheme } from '../context/HeaderContext';
 import { reviews } from '../data/reviews';
 import SoundCheckCard from '../components/SoundCheckCard';
 import Breadcrumbs from '../components/Breadcrumbs';
 import AudiobookCommuteCalculator from '../components/AudiobookCommuteCalculator';
 import AudiobookValueCalculator from '../components/AudiobookValueCalculator';
+import { BookOriginDna } from '../components/BookOriginDna';
 import { AudiblePromoBanner } from '../components/AudiblePromoBanner';
+import { resolveAudibleAffiliateUrl } from '../utils/affiliateLinks';
 import { NotFound } from './NotFound';
 
 export const BookDetails = () => {
@@ -174,7 +177,7 @@ export const BookDetails = () => {
                         <div className="audible-buttons-wrapper" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', width: '100%' }}>
                             {book.affiliateLink && (
                                 <a
-                                    href={book.affiliateLink}
+                                    href={resolveAudibleAffiliateUrl(book.affiliateLink)}
                                     target="_blank"
                                     rel="noopener noreferrer nofollow"
                                     style={{
@@ -196,15 +199,21 @@ export const BookDetails = () => {
                                     onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--color-primary-hover)'}
                                     onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--color-primary)'}
                                 >
-                                    Listen on Audible
-                                    <img src="/audible-chevron.png" alt="" style={{ width: '21px', height: 'auto' }} />
+                                    {book.affiliateLink.includes('libro.fm') ? (
+                                        <>Listen on Libro.fm (DRM-Free) &rarr;</>
+                                    ) : (
+                                        <>
+                                            Listen on Audible
+                                            <img src="/audible-chevron.png" alt="" style={{ width: '21px', height: 'auto' }} />
+                                        </>
+                                    )}
                                 </a>
                             )}
 
                             {book.graphicAudioParts && book.graphicAudioParts.map((part, index) => (
                                 <a
                                     key={index}
-                                    href={part.affiliateLink}
+                                    href={resolveAudibleAffiliateUrl(part.affiliateLink)}
                                     target="_blank"
                                     rel="noopener noreferrer nofollow"
                                     className="graphic-audio-cta-btn"
@@ -238,8 +247,8 @@ export const BookDetails = () => {
                         </div>
 
                         {/* Audible Special Offer Promo Banner */}
-                        {book.affiliateLink && (
-                            <AudiblePromoBanner affiliateLink={book.affiliateLink} />
+                        {book.affiliateLink && !book.affiliateLink.includes('libro.fm') && (
+                            <AudiblePromoBanner />
                         )}
                     </div>
 
@@ -254,6 +263,13 @@ export const BookDetails = () => {
                         <div style={{ width: '100%' }}>
                             <AudiobookValueCalculator initialBookLength={book.length} />
                         </div>
+
+                        {/* Book Origin Genre DNA Widget (Dev Preview Only until UI redesign completes) */}
+                        {import.meta.env.DEV && (
+                            <div style={{ width: '100%' }}>
+                                <BookOriginDna bookTitle={book.title} bookGenres={book.genre} />
+                            </div>
+                        )}
                     </div>
                 </div>
 
@@ -321,25 +337,37 @@ export const BookDetails = () => {
                         marginBottom: '2.5rem',
                         fontWeight: 700
                     }}>
-                        {isQualifyingAuthor(book.author) ? (
-                            <Link
-                                to={`/author/${slugify(book.author)}/`}
-                                style={{
-                                    color: 'var(--color-brand-coral)',
-                                    fontWeight: 700,
-                                    textDecoration: 'none',
-                                    transition: 'color 0.2s ease'
-                                }}
-                                onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--color-brand-forrest)'; }}
-                                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--color-brand-coral)'; }}
-                            >
-                                {book.author}
-                            </Link>
-                        ) : (
-                            <span style={{ fontWeight: 700, color: 'var(--color-brand-forrest)' }}>
-                                {book.author}
-                            </span>
-                        )}
+                        {(() => {
+                            const authorList = splitAuthors(book.author);
+                            return authorList.map((authorName, idx) => (
+                                <Fragment key={authorName}>
+                                    {idx > 0 && (
+                                        <span style={{ fontWeight: 700, color: 'var(--color-brand-forrest)' }}>
+                                            {' & '}
+                                        </span>
+                                    )}
+                                    {isQualifyingAuthor(authorName) ? (
+                                        <Link
+                                            to={`/author/${slugify(authorName)}/`}
+                                            style={{
+                                                color: 'var(--color-brand-coral)',
+                                                fontWeight: 700,
+                                                textDecoration: 'none',
+                                                transition: 'color 0.2s ease'
+                                            }}
+                                            onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--color-brand-forrest)'; }}
+                                            onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--color-brand-coral)'; }}
+                                        >
+                                            {authorName}
+                                        </Link>
+                                    ) : (
+                                        <span style={{ fontWeight: 700, color: 'var(--color-brand-forrest)' }}>
+                                            {authorName}
+                                        </span>
+                                    )}
+                                </Fragment>
+                            ));
+                        })()}
                     </h2>
 
                     {/* Content Logic: Curator Note vs Publisher Summary */}
@@ -542,7 +570,9 @@ export const BookDetails = () => {
                             // - Exact Author match is very strong
                             // - Each shared genre adds points
                             let score = overlap.length;
-                            if (b.author === book.author) score += 10; 
+                            const currentAuthors = splitAuthors(book.author);
+                            const candidateAuthors = splitAuthors(b.author);
+                            if (candidateAuthors.some(a => currentAuthors.includes(a))) score += 10;
                             
                             return { book: b, score };
                         })

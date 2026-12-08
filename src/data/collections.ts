@@ -25,6 +25,83 @@ export interface Collection {
 
 export const collections: Collection[] = [
     {
+        id: 'winter-audiobooks',
+        title: 'Best Long Winter Audiobooks: Folklore, Frost & Fireside Epics',
+        slug: 'winter-audiobooks',
+        coverUrl: '/covers/spinning-silver-naomi-novik.jpg',
+        cardOverview: 'Slavic winter fairytales, icy Nordic noir, snowbound Dark Academia, candlelit Dickens, and Cambridge ghost stories. 26 atmospheric 10-to-48-hour listens built for dark winter nights.',
+        heroSubtitle: 'Settle in for snowbound folklore, candlelit ghost stories, icy Nordic noir, snowy Dark Academia, and sweeping winter romances, all over 10 hours.',
+        editorialHeading: 'The Art of Hibernation Listening',
+        editorialIntro: 'Winter is the natural home of the long audiobook. Long before streaming, stories like Charles Dickens’s [The Pickwick Papers](/book/the-pickwick-papers-charles-dickens/) and M. R. James’s Christmas Eve ghost tales were written to be heard aloud beside a winter fire. Whether you want Slavic frost magic, snowbound [Nordic Noir](/collections/nordic-noir/), or sweeping winter romance, every marathon below rewards a dark evening.',
+        description: 'Slavic winter fairytales, icy Nordic noir, snowbound Dark Academia, candlelit Dickens, and Cambridge ghost stories. 26 atmospheric 10-to-48-hour listens built for dark winter nights.',
+        bookIds: [
+            '695', '696', '697', '698', '651',
+            '38', '108', '109', '683',
+            '699', '700', '703', '634', '173', '627',
+            '704', '705', '706', '77',
+            '707', '708', '709', '710', '711', '39', '687'
+        ],
+        sections: [
+            {
+                heading: 'Frost & Folklore: Adult Winter Fairytales',
+                description: 'Slavic ice kings, turn-of-the-century New York myths, frosted London toyshops, and Winter Solstice taverns built for grown-up listening.',
+                bookIds: ['695', '696', '697', '698', '651'],
+            },
+            {
+                heading: 'Snowy Dark Academia & Gothic Winter',
+                description: 'Candlelit libraries, frost-locked Vermont campuses, snowed-in hotels, and obsessive historical scholarship where the winter chill creeps under your collar.',
+                bookIds: ['38', '108', '109', '683'],
+            },
+            {
+                heading: 'Icy Nordic Noir & Atmospheric Scandinavia',
+                description: 'Sub-zero Swedish pine forests, frozen Icelandic turf farms, and remote Norwegian mountain valleys where buried secrets surface once the snow falls.',
+                bookIds: ['699', '700', '703', '634', '173', '627'],
+            },
+            {
+                heading: 'Cozy Winter Listening & Sweeping Winter Romance',
+                description: 'From prickly Cambridge faerie scholars in snowbound Nordic villages to thirty-hour wartime love stories and wild Alaskan winters.',
+                bookIds: ['704', '705', '706', '77'],
+            },
+            {
+                heading: 'Classic Winter & Fireside Ghost Stories',
+                description: 'The timeless Dickensian fireside novels, full-cast Concord classics, and candlelit Victorian ghost archives that invented winter reading as an oral ritual.',
+                bookIds: ['707', '708', '709', '710', '711', '39', '687'],
+            },
+        ],
+        topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Purple.gif',
+        iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/winter-audiobooks-icon.svg',
+        iconColor: '#bba08f',
+        collectionNumber: '022'
+    },
+    {
+        id: 'best-long-books-2026',
+        title: 'The Best Long Audiobooks of 2026',
+        slug: 'best-long-books-2026',
+        coverUrl: '/covers/the-calamity-club-kathryn-stockett.jpg',
+        cardOverview: 'Our definitive showcase of 2026’s finest long audiobooks—from 20+ hour Booker finalists and space-opera titans to Baillie Gifford–winning history and breakout dark fantasy.',
+        heroSubtitle: 'Discover the standout long audiobooks of 2026, uniting 20+ hour literary, fantasy, and sci-fi titans with prize-winning histories, biographies, and breakout audio gems.',
+        editorialHeading: '2026’s Definitive Marathon Listens',
+        editorialIntro: '2026 delivered extraordinary range for marathon listeners—from Kathryn Stockett’s 28-hour [The Calamity Club](/book/the-calamity-club-kathryn-stockett/) and Booker-shortlisted [The Disappearers](/book/the-disappearers-marlon-james/) to Adrian Tchaikovsky’s [Children of Strife](/book/children-of-strife-adrian-tchaikovsky/) and Baillie Gifford winner [Alexander: God, King, Man](/book/alexander-god-king-man-edmund-richardson/). Explore our 20+ hour titans alongside 2026’s sharpest 15–17 hour non-fiction and breakout gems.',
+        description: 'Our definitive showcase of 2026’s finest long audiobooks—from 20+ hour Booker finalists and space-opera titans to Baillie Gifford–winning history and breakout dark fantasy.',
+        bookIds: ['658', '659', '660', '661', '662', '663', '159', '258', '389', '664', '665', '666', '667', '668'],
+        sections: [
+            {
+                heading: 'The 20+ Hour Titans of 2026',
+                description: 'Massive 20-to-48-hour flagship releases spanning Booker-shortlisted literary epics, historical sagas, dark fantasy finales, hard sci-fi, and LitRPG juggernauts.',
+                bookIds: ['658', '659', '660', '661', '662', '663', '159', '258', '389'],
+            },
+            {
+                heading: 'Standout Non-Fiction, Biographies & Breakout Gems (15–17h)',
+                description: '2026’s sharpest prize-winning narrative histories, Victorian biographies, and critically acclaimed breakout fiction that punch far above their runtime.',
+                bookIds: ['664', '665', '666', '667', '668'],
+            },
+        ],
+        topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Green.gif',
+        iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/best-of-2026-icon.svg',
+        iconColor: '#ed835e',
+        collectionNumber: '021'
+    },
+    {
         id: 'hard-magic-systems',
         title: 'Best Long Hard Magic System Audiobooks',
         slug: 'hard-magic-systems',
@@ -82,7 +159,7 @@ export const collections: Collection[] = [
         editorialHeading: 'The Art of the Temporal Marathon',
         editorialIntro: 'Time travel in audio is a high-wire act of pacing, momentum, and emotional consequence. Whether it’s Stephen King’s immersive 30-hour historical plunge in [11/22/63](/book/112263-stephen-king/), the intricate Groundhog-Day magical mastery of [Mother of Learning: Arc 1](/book/mother-of-learning-arc-1-domagoj-kurmaic/), or Claire North’s century-spanning Ouroboros espionage in [The First Fifteen Lives of Harry August](/book/the-first-fifteen-lives-of-harry-august-claire-north/), these sweeping listening experiences turn causal friction into addictive marathons. Narrated by titans like Craig Wasson, Peter Kenny, and Davina Porter, each title rewards your Audible credit with world-building that echoes across generations.',
         description: 'From recursive time loops and Cold War assassination rewinds to Scottish standing stones and medieval pandemics. Discover 169+ hours of time-bending audio fiction.',
-        bookIds: ['7', '474', '472', '473', '36', '475', '471', '60'],
+        bookIds: ['690', '7', '474', '472', '473', '36', '475', '471', '60'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Purple.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/time-travel-icon.svg',
         iconColor: '#bba08f',
@@ -130,7 +207,7 @@ export const collections: Collection[] = [
         editorialHeading: 'The Grandest Canvas in Sci-Fi',
         editorialIntro: 'Space opera demands grand scale and marathon commitment. From the geopolitical grit of James S.A. Corey’s [Leviathan Wakes](/book/leviathan-wakes-james-sa-corey/) to Peter F. Hamilton’s commonwealth sagas, these productions build living universes. Anchored by legendary voices like Jefferson Mays and John Lee, they turn massive cosmic conflicts and hard-science mysteries into effortless, addictive marathons.',
         description: 'Colossal starfleets, warring interstellar dynasties, sentient warships, and ancient alien mysteries. Grand sci-fi canvases delivering 190+ hours of premier credit-worthy listening.',
-        bookIds: ['64', '62', '206', '207', '208', '209', '210', '211', '212', '213'],
+        bookIds: ['718', '64', '62', '206', '207', '208', '209', '210', '211', '212', '213'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Coral-Red.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/space-opera-icon.svg',
         iconColor: '#c0c39a',
@@ -146,7 +223,7 @@ export const collections: Collection[] = [
         editorialHeading: 'Ancient Lore, Modern Resonance',
         editorialIntro: 'Classical mythology has found its modern golden age in audio. Authors like Madeline Miller in [Circe](/book/circe/) strip away centuries of dust to give ancient figures fierce agency, emotional complexity, and poetic resonance. Brought to life by voices like Perdita Weeks, these 10+ hour recordings honor ancient oral traditions while delivering profound contemporary resonance.',
         description: 'Olympian halls, Trojan beaches, and ancient lore resurrected with modern agency. Explore monumental 10+ hour audiobooks celebrating gods, monsters, and classical epics.',
-        bookIds: ['197', '198', '199', '200', '201', '202', '203', '204', '205', '508'],
+        bookIds: ['689', '197', '198', '199', '200', '201', '202', '203', '204', '205', '508'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Sage-Green.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/mythology-icon.svg',
         iconColor: '#2c5143',
@@ -162,7 +239,7 @@ export const collections: Collection[] = [
         editorialHeading: 'Low Stakes, High Comfort',
         editorialIntro: 'Cozy fantasy strips away world-ending perils in favor of seaside orphanages, magical bakeries, and gentle communal healing. Pioneered by novels like TJ Klune’s [The House in the Cerulean Sea](/book/the-house-in-the-cerulean-sea-tj-klune/), these slice-of-life listens prioritize warmth, eccentric found families, and comforting humor—proving that emotional stakes can be just as compelling as battlefield clashes.',
         description: 'Warm teacups, seaside cottages, low-stakes comfort, and found-family sanctuaries. Soothing series-launch audiobooks delivering over 130 hours of stress-free, heart-warming escapism.',
-        bookIds: ['189', '190', '191', '192', '193', '194', '195', '196'],
+        bookIds: ['712', '706', '189', '190', '191', '192', '193', '194', '195', '196'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Purple.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/cozy-fantasy-icon.svg',
         iconColor: '#bba08f',
@@ -173,12 +250,12 @@ export const collections: Collection[] = [
         title: 'Best Long Grimdark Fantasy Audiobooks: Blood & Moral Ambiguity',
         slug: 'grimdark-fantasy',
         coverUrl: '/covers/the-blade-itself-joe-abercrombie.jpg',
-        cardOverview: 'Blood-slicked mud, cynical mercenaries, razor-sharp con games, and flawed antiheroes. Definitive grimdark series starters delivering 149+ hours of visceral, credit-worthy fantasy audio.',
+        cardOverview: 'Blood-slicked mud, cynical mercenaries, razor-sharp con games, and flawed antiheroes. Definitive grimdark series starters delivering 232+ hours of visceral, credit-worthy fantasy audio.',
         heroSubtitle: 'Step into unforgiving worlds of moral grey, brutal skirmishes, and razor-sharp wit where survival replaces chivalry across audio\'s most gripping dark fantasies.',
         editorialHeading: 'Survival Over Chivalry',
         editorialIntro: 'Grimdark fantasy shattered high-fantasy idealism by plunging into visceral realism, political rot, and flawed antiheroes who refuse to die quietly. Anchored by Joe Abercrombie’s [The Blade Itself](/book/the-blade-itself-joe-abercrombie/)—performed with iconic bravura by Steven Pacey—these unflinching audio epics combine black humor, razor-sharp dialogue, and relentless tension for an unbeatable return on your credit.',
-        description: 'Blood-slicked mud, cynical mercenaries, razor-sharp con games, and flawed antiheroes. Definitive grimdark series starters delivering 149+ hours of visceral, credit-worthy fantasy audio.',
-        bookIds: ['181', '182', '183', '184', '185', '186', '187', '188'],
+        description: 'Blood-slicked mud, cynical mercenaries, razor-sharp con games, and flawed antiheroes. Definitive grimdark series starters delivering 232+ hours of visceral, credit-worthy fantasy audio.',
+        bookIds: ['181', '182', '183', '184', '185', '186', '187', '188', '9', '120', '415'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Green.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/grimdark-fantasy-icon.svg',
         iconColor: '#ed835e',
@@ -194,7 +271,7 @@ export const collections: Collection[] = [
         editorialHeading: 'Bleak Landscapes, Chilling Truths',
         editorialIntro: 'Nordic Noir redefined international crime fiction by combining chilling sub-zero atmospheres with uncompromising social critique. From Stieg Larsson’s [The Girl with the Dragon Tattoo](/book/the-girl-with-the-dragon-tattoo-stieg-larsson/) to Jo Nesbø’s brooding detectives, these methodical investigations unfold with measured, atmospheric pacing. In audio, world-class narrators evoke every icy gust and silent interrogation with chilling, addictive precision.',
         description: 'Sub-zero procedural grit, isolated fjords, and bruised detectives uncovering dark secrets. Explore 107+ hours of bone-chilling Scandinavian suspense performed by world-class narrators.',
-        bookIds: ['173', '174', '175', '176', '177', '178', '179', '180'],
+        bookIds: ['699', '700', '703', '173', '174', '175', '176', '177', '178', '179', '180'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-DarkGrey.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/nordic-noir-icon.svg',
         iconColor: '#e56a4e',
@@ -210,7 +287,7 @@ export const collections: Collection[] = [
         editorialHeading: 'The Credit-Value Heavyweights',
         editorialIntro: 'LitRPG has transformed modern audiobooks into high-octane gaming marathons. Blending dungeon crawls, snarky sentient weapons, and satisfying level-ups, series like Matt Dinniman’s [Dungeon Crawler Carl](/book/dungeon-crawler-carl-matt-dinniman/) deliver unmatched runtime value. Powered by vocal chameleons like Jeff Hays, these 20-to-45+ hour epics turn RPG stat blocks into theatrical, laugh-out-loud auditory spectacle.',
         description: 'Stat screens, dungeon crawls, sentient gear, and zero-to-godhood progression. The undisputed champions of Audible credit value, offering 15 to 45+ hours per credit.',
-        bookIds: ['166', '167', '122', '168', '169', '170', '171', '172'],
+        bookIds: ['712', '166', '167', '122', '168', '169', '170', '171', '172'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Coral-Red.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/litrpg-icon.svg',
         iconColor: '#c0c39a',
@@ -226,7 +303,7 @@ export const collections: Collection[] = [
         editorialHeading: 'Where Myth Weaves Into Reality',
         editorialIntro: 'Magical realism treats the wondrous as ordinary and the mundane as mystical. From Gabriel García Márquez’s multigenerational Macondo in [One Hundred Years of Solitude](/book/one-hundred-years-of-solitude-gabriel-garcia-marquez/) to Haruki Murakami’s parallel dimensions, these sprawling narratives become even more hypnotic spoken aloud. Their rhythmic prose and surreal beauty create deeply contemplative, immersive escapes from modern noise.',
         description: 'Surreal mysteries, parallel Tokyos, and mythical dynasties where the impossible blends into everyday life. Hypnotic, multi-generational sagas that truly mesmerize when heard aloud.',
-        bookIds: ['160', '17', '161', '162', '163', '99', '164', '165'],
+        bookIds: ['696', '697', '160', '17', '161', '162', '163', '99', '164', '165'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Sage-Green.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/magical-realism-icon.svg',
         iconColor: '#2c5143',
@@ -242,7 +319,7 @@ export const collections: Collection[] = [
         editorialHeading: 'A Movie In Your Mind',
         editorialIntro: 'Cinematic audiobooks transcend traditional single-narrator reads to create fully staged theatre for the ears. Pioneered by GraphicAudio and premier dramatized ensembles, these productions fuse diverse voice casts, bespoke orchestral scores, and meticulous Foley sound effects. From fantasy blockbusters like [Fourth Wing](/book/fourth-wing-rebecca-yarros/) to expansive space adventures, they offer pure auditory spectacle.',
         description: 'Experience audiobooks like movies for your ears. Our curated collection of the best, most immersive cinematic audio productions featuring full casts, sound effects, and scoring.',
-        bookIds: ['224', '20', '152', '157', '158', '29', '153', '154', '156', '150', '151', '155', '223'],
+        bookIds: ['708', '224', '20', '152', '157', '158', '29', '153', '154', '156', '150', '151', '155', '223'],
         topGraphic: '/assets/Collections-Cards-Gfx/cc2-cinematic-top-gfx.gif'
     },
     {
@@ -268,7 +345,7 @@ export const collections: Collection[] = [
         editorialHeading: 'The Purist vs. Expansionist Divide',
         editorialIntro: 'Dark academia readers often split into two camps: **Purists**, who favour grounded psychological realism where human hubris drives the tragedy, and **Expansionists**, who blend Gothic campuses with rule-based magic and occult power. Explore both sides below.',
         description: 'Gothic campuses, intellectual obsessions, ancient languages, and dark collegiate secrets. The moodiest, most atmospheric long listens in modern audio, perfect for rainy afternoons.',
-        bookIds: ['509', '108', '512', '163', '109', '510', '511', '126', '56', '517', '492', '518', '520', '23', '38', '110'],
+        bookIds: ['706', '509', '108', '512', '163', '109', '510', '511', '126', '56', '517', '492', '518', '520', '23', '38', '110'],
         sections: [
             {
                 heading: 'The Purist Camp: Strict & Grounded Dark Academia',
@@ -278,7 +355,7 @@ export const collections: Collection[] = [
             {
                 heading: 'The Expansionist Camp: Magical & Fantasy Dark Academia',
                 description: 'Brooding Gothic campuses fused with rule-based magic systems, occult secret societies, and expansive world-building.',
-                bookIds: ['510', '511', '126', '56', '517', '492', '518', '520', '23', '38', '110'],
+                bookIds: ['706', '510', '511', '126', '56', '517', '492', '518', '520', '23', '38', '110'],
             },
         ],
         topGraphic: '/assets/Collections-Cards-Gfx/cc2-dark-academia-top-gfx.gif'
@@ -332,7 +409,7 @@ export const collections: Collection[] = [
         editorialHeading: 'Timeless Epics Made Effortless',
         editorialIntro: 'We all have monumental classics we promise ourselves we’ll finish "one day." In audio, daunting literary mountains like Alexandre Dumas’s [The Count of Monte Cristo](/book/the-count-of-monte-cristo-alexandre-dumas/) and Tolstoy’s *War and Peace* become captivating, effortless pleasures. Guided by legendary voices like John Lee, these timeless sagas reveal why they have enthralled readers for centuries.',
         description: 'The monumental classics everyone wants to have read, made effortless by legendary narrators. Timeless literary epics transformed from daunting tasks into unforgettable journeys.',
-        bookIds: ['6', '15', '22', '30', '32', '37', '31', '40', '87'],
+        bookIds: ['707', '710', '689', '6', '15', '22', '30', '32', '37', '31', '40', '87'],
         topGraphic: '/assets/Collections-Cards-Gfx/cc2-bucket-list-gfx.gif'
     }
 ];

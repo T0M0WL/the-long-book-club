@@ -1,0 +1,381 @@
+{
+  "genre_slug": "solarpunk",
+  "genre_name": "Solarpunk",
+  "subtitle": "What happens after the wasteland when humanity chooses to rebuild?",
+  "target_hub_url": "https://thelongbookclub.com/genre/solarpunk/",
+  "live_book_count": 5,
+  "phases": [
+    {
+      "id": "phase-1",
+      "title": "Phase 1: The Foundational Eco-Utopian Precursors",
+      "era_label": "1980–1993",
+      "summary": "Speculative responses to dystopia fatigue that established the foundational laws of post-fossil clean energy, municipal governance, and environmental commons."
+    },
+    {
+      "id": "phase-2",
+      "title": "Phase 2: Organic Biotech & The Manifesto Era",
+      "era_label": "2005–2015",
+      "summary": "The emergence of non-Western organic biotechnology, digital manifestos, and early international anthologies that named and codified the movement."
+    },
+    {
+      "id": "phase-3",
+      "title": "Phase 3: The Modern Literary Flourishing",
+      "era_label": "2017–2023",
+      "summary": "The transition of online aesthetics into major novels, novellas, and marathon audiobooks exploring post-capitalist labor, municipal resilience, and planetary policy."
+    }
+  ],
+  "timeline": [
+    {
+      "step_number": 1,
+      "node_type": "book",
+      "phase_id": "phase-1",
+      "year_display": "1980",
+      "sort_year": 1980,
+      "title": "Songs from the Stars",
+      "author": "Norman Spinrad",
+      "dna_role": "The Catalyst",
+      "recurring_architect": false,
+      "description": "A post-nuclear society regains technological sophistication under a strict mandate: all energy must derive exclusively from renewable solar, wind, and muscle power.",
+      "link_type": "external_amazon",
+      "review_url": null,
+      "runtime": null,
+      "audio_format": null,
+      "external_format_note": "1980 Post-Apocalyptic Novel",
+      "transition_from_previous": null,
+      "crossover_offshoot": null
+    },
+    {
+      "step_number": 2,
+      "node_type": "book",
+      "phase_id": "phase-1",
+      "year_display": "1985",
+      "sort_year": 1985,
+      "title": "Always Coming Home",
+      "author": "Ursula K. Le Guin",
+      "dna_role": "The Low-Tech Commons",
+      "recurring_architect": false,
+      "description": "An anthropological exploration of the post-industrial Kesh people, who maintain ecological equilibrium by repurposing historical technologies without industrial extraction.",
+      "link_type": "external_amazon",
+      "review_url": null,
+      "runtime": null,
+      "audio_format": null,
+      "external_format_note": "1985 Anthropological Fixup",
+      "transition_from_previous": {
+        "strand_type": "Trope Inheritance",
+        "mutation_note": "Le Guin replaced Spinrad's technological recovery mission with an anthropological blueprint for living in post-industrial ecological harmony."
+      },
+      "crossover_offshoot": null
+    },
+    {
+      "step_number": 3,
+      "node_type": "book",
+      "phase_id": "phase-1",
+      "year_display": "1990",
+      "sort_year": 1990,
+      "title": "Pacific Edge",
+      "author": "Kim Stanley Robinson",
+      "dna_role": "Ecological Municipalism",
+      "recurring_architect": true,
+      "description": "A grounded vision of a functioning green utopia in southern California structured by municipal legal battles, ecological carrying capacities, and sail-powered maritime trade.",
+      "link_type": "external_amazon",
+      "review_url": null,
+      "runtime": null,
+      "audio_format": null,
+      "external_format_note": "1990 Utopian Novel",
+      "transition_from_previous": {
+        "strand_type": "Trope Inheritance",
+        "mutation_note": "Robinson translated Le Guin's pastoral communalism into actionable modern town planning, legal debates, and clean commercial shipping."
+      },
+      "crossover_offshoot": null
+    },
+    {
+      "step_number": 4,
+      "node_type": "book",
+      "phase_id": "phase-1",
+      "year_display": "1993",
+      "sort_year": 1993,
+      "title": "The Fifth Sacred Thing",
+      "author": "Starhawk",
+      "dna_role": "The Defense of the Commons",
+      "recurring_architect": false,
+      "description": "An ecofeminist sanctuary in northern California defends its consensus governance, biodiversity, and clean water supplies against an authoritarian, privatized military regime.",
+      "link_type": "external_amazon",
+      "review_url": null,
+      "runtime": null,
+      "audio_format": null,
+      "external_format_note": "1993 Ecofeminist Classic",
+      "transition_from_previous": {
+        "strand_type": "Counter-Wave Rebellion",
+        "mutation_note": "Starhawk introduced overt ideological warfare to Robinson's calm municipal model, pitting nonviolent resource commons against militarized corporate privatization."
+      },
+      "crossover_offshoot": null
+    },
+    {
+      "step_number": 5,
+      "node_type": "hiatus",
+      "phase_id": "phase-1",
+      "year_display": "1994–2004",
+      "sort_year": 1994,
+      "title": "The Dystopian Shadow & Cyberpunk Dominance",
+      "author": null,
+      "dna_role": "Historical Incubation",
+      "recurring_architect": false,
+      "description": "A decade dominated by cyberpunk grit, tech noir, and apocalyptic survival, driving speculative fiction away from utopian solutions and setting the stage for dystopia fatigue.",
+      "link_type": null,
+      "review_url": null,
+      "runtime": null,
+      "audio_format": null,
+      "external_format_note": null,
+      "transition_from_previous": {
+        "strand_type": "Counter-Wave Rebellion",
+        "mutation_note": "Speculative literature swung toward cynical corporate dystopias, temporarily crowding out eco-optimist worldbuilding until reader fatigue set in."
+      },
+      "crossover_offshoot": {
+        "label": "Dystopian Antithesis",
+        "target_collection": "Cyberpunk & Virtual Reality",
+        "target_url": "https://thelongbookclub.com/genre/cyberpunk/",
+        "teaser": "Explore the neon-drenched corporate sprawls and rogue AI networks that solarpunk actively rebelled against."
+      }
+    },
+    {
+      "step_number": 6,
+      "node_type": "book",
+      "phase_id": "phase-2",
+      "year_display": "2005",
+      "sort_year": 2005,
+      "title": "Zahrah the Windseeker",
+      "author": "Nnedi Okorafor",
+      "dna_role": "Organic Technology & Africanfuturism",
+      "recurring_architect": false,
+      "description": "A northern Nigerian-inspired civilization that develops sophisticated computers, transport, and tools grown directly from living flora, breaking away from Western industrial models.",
+      "link_type": "external_amazon",
+      "review_url": null,
+      "runtime": null,
+      "audio_format": null,
+      "external_format_note": "2005 Speculative Novel",
+      "transition_from_previous": {
+        "strand_type": "Counter-Wave Rebellion",
+        "mutation_note": "Okorafor dismantled cyberpunk's metallic techno-fetishism by grounding advanced scientific engineering in African botanical cultivation."
+      },
+      "crossover_offshoot": null
+    },
+    {
+      "step_number": 7,
+      "node_type": "book",
+      "phase_id": "phase-2",
+      "year_display": "2012",
+      "sort_year": 2012,
+      "title": "Solarpunk: Ecological and Fantastical Stories in a Sustainable World",
+      "author": "Gerson Lodi-Ribeiro (Ed.)",
+      "dna_role": "The Coined Landmark",
+      "recurring_architect": false,
+      "description": "The first official literary anthology published under the Solarpunk name, assembling nine speculative tales of clean-tech optimism, renewable aviation, and ecological renewal.",
+      "link_type": "external_amazon",
+      "review_url": null,
+      "runtime": null,
+      "audio_format": null,
+      "external_format_note": "2012 Anthology Collection",
+      "transition_from_previous": {
+        "strand_type": "Trope Inheritance",
+        "mutation_note": "Following the 2008 coining blog post, international short fiction formally crystallized solarpunk as a distinct, manifesto-driven literary movement."
+      },
+      "crossover_offshoot": null
+    },
+    {
+      "step_number": 8,
+      "node_type": "hiatus",
+      "phase_id": "phase-2",
+      "year_display": "2013–2016",
+      "sort_year": 2013,
+      "title": "The Visual Aesthetic & Tumblr Manifestos",
+      "author": null,
+      "dna_role": "Digital Aesthetic Incubation",
+      "recurring_architect": false,
+      "description": "The genre incubated across digital networks through Art Nouveau architectural concepts, stained glass solar panels, and online manifestos before long-form novelists caught up.",
+      "link_type": null,
+      "review_url": null,
+      "runtime": null,
+      "audio_format": null,
+      "external_format_note": null,
+      "transition_from_previous": {
+        "strand_type": "Trope Inheritance",
+        "mutation_note": "Solarpunk shifted into a grassroots aesthetic movement online, refining its visual motifs and DIY ethics ahead of commercial long-form novels."
+      },
+      "crossover_offshoot": null
+    },
+    {
+      "step_number": 9,
+      "node_type": "book",
+      "phase_id": "phase-3",
+      "year_display": "2017",
+      "sort_year": 2017,
+      "title": "Walkaway",
+      "author": "Cory Doctorow",
+      "dna_role": "The Post-Capitalist Maker Revolt",
+      "recurring_architect": false,
+      "description": "Defectors leave corporate oligarchies to build non-hierarchical, open-source communities using 3D fabricators, bioreactors, and decentralized peer-to-peer survival networks.",
+      "link_type": "tlbc_review",
+      "review_url": "https://thelongbookclub.com/book/walkaway-cory-doctorow/",
+      "runtime": "19h 15m",
+      "audio_format": "Multi-Narrator",
+      "external_format_note": null,
+      "transition_from_previous": {
+        "strand_type": "Trope Inheritance",
+        "mutation_note": "Doctorow translated years of online DIY manifestos into a 19-hour multi-narrator epic of open-source secession from extractive capitalism."
+      },
+      "crossover_offshoot": null
+    },
+    {
+      "step_number": 10,
+      "node_type": "book",
+      "phase_id": "phase-3",
+      "year_display": "2017",
+      "sort_year": 2017,
+      "title": "New York 2140",
+      "author": "Kim Stanley Robinson",
+      "dna_role": "Intertidal Urban Adaptation",
+      "recurring_architect": true,
+      "description": "In a permanently submerged Lower Manhattan, a diverse cast of apartment residents use skybridges, tidal energy micro-grids, and cooperative finance to master the rising waters.",
+      "link_type": "tlbc_review",
+      "review_url": "https://thelongbookclub.com/book/new-york-2140-kim-stanley-robinson/",
+      "runtime": "22h 34m",
+      "audio_format": "Full-Cast",
+      "external_format_note": null,
+      "transition_from_previous": {
+        "strand_type": "Audio Evolution",
+        "mutation_note": "Robinson brought solarpunk into a drowned metropolis, employing a 22-hour full-cast performance to capture the collective civic polyphony."
+      },
+      "crossover_offshoot": null
+    },
+    {
+      "step_number": 11,
+      "node_type": "book",
+      "phase_id": "phase-3",
+      "year_display": "2020",
+      "sort_year": 2020,
+      "title": "The Ministry for the Future",
+      "author": "Kim Stanley Robinson",
+      "dna_role": "The Macro-Institutional Epic",
+      "recurring_architect": true,
+      "description": "A monumental multi-voice policy epic detailing how international central banks, carbon currency markets, eco-diplomats, and climate defenders coordinate to stabilize the biosphere.",
+      "link_type": "tlbc_review",
+      "review_url": "https://thelongbookclub.com/book/the-ministry-for-the-future-kim-stanley-robinson/",
+      "runtime": "20h 42m",
+      "audio_format": "Full-Cast",
+      "external_format_note": null,
+      "transition_from_previous": {
+        "strand_type": "Trope Inheritance",
+        "mutation_note": "Robinson scaled up from local city resilience in New York 2140 to global macroeconomic intervention, geoengineering, and treaty diplomacy."
+      },
+      "crossover_offshoot": null
+    },
+    {
+      "step_number": 12,
+      "node_type": "book",
+      "phase_id": "phase-3",
+      "year_display": "2021",
+      "sort_year": 2021,
+      "title": "A Psalm for the Wild-Built",
+      "author": "Becky Chambers",
+      "dna_role": "The Restorative Hopepunk Zenith",
+      "recurring_architect": false,
+      "description": "A tea monk and an autonomous robot travel through a rewilded moon, exploring personal contentment in a society that voluntarily abandoned industrial overproduction.",
+      "link_type": "external_amazon",
+      "review_url": null,
+      "runtime": null,
+      "audio_format": null,
+      "external_format_note": "2021 Standalone Novella",
+      "transition_from_previous": {
+        "strand_type": "Counter-Wave Rebellion",
+        "mutation_note": "Chambers stepped back from Robinson's complex geopolitical diplomacy to deliver an intimate, low-stakes philosophy of restorative coexistence."
+      },
+      "crossover_offshoot": {
+        "label": "Gentle Sanctuaries",
+        "target_collection": "Cozy Fantasy & Slice of Life",
+        "target_url": "https://thelongbookclub.com/collections/cozy-fantasy/",
+        "teaser": "Craving tea-brewing comfort and low-stakes empathy? Dive into seaside spellshops and restorative found-family retreats."
+      }
+    },
+    {
+      "step_number": 13,
+      "node_type": "book",
+      "phase_id": "phase-3",
+      "year_display": "2022",
+      "sort_year": 2022,
+      "title": "A Half-Built Garden",
+      "author": "Ruthanna Emrys",
+      "dna_role": "Watershed Governance & Decolonial Contact",
+      "recurring_architect": false,
+      "description": "When aliens arrive to evacuate humanity from a damaged planet, decentralized watershed networks negotiate to defend Earth's cooperative ecological recovery.",
+      "link_type": "tlbc_review",
+      "review_url": "https://thelongbookclub.com/book/a-half-built-garden-ruthanna-emrys/",
+      "runtime": "15h 50m",
+      "audio_format": "Solo",
+      "external_format_note": null,
+      "transition_from_previous": {
+        "strand_type": "Trope Inheritance",
+        "mutation_note": "Emrys inherited Chambers' restorative philosophy and paired it with rigorous algorithmic consensus networks defending Earth against alien evacuation."
+      },
+      "crossover_offshoot": {
+        "label": "First Contact Inversion",
+        "target_collection": "First Contact",
+        "target_url": "https://thelongbookclub.com/genre/first-contact/",
+        "teaser": "Discover mind-bending alien intelligences, Fermi paradox dilemmas, and humanity's most ambitious first encounters."
+      }
+    },
+    {
+      "step_number": 14,
+      "node_type": "book",
+      "phase_id": "phase-3",
+      "year_display": "2023",
+      "sort_year": 2023,
+      "title": "The Terraformers",
+      "author": "Annalee Newitz",
+      "dna_role": "Deep-Time Environmental Solidarity",
+      "recurring_architect": false,
+      "description": "Spanning millennia of planetary geoengineering, rangers, genetically modified animals, and sentient transit systems struggle to secure legal rights against private development.",
+      "link_type": "tlbc_review",
+      "review_url": "https://thelongbookclub.com/book/the-terraformers-annalee-newitz/",
+      "runtime": "13h 36m",
+      "audio_format": "Solo",
+      "external_format_note": null,
+      "transition_from_previous": {
+        "strand_type": "Trope Inheritance",
+        "mutation_note": "Newitz stretched Emrys' ecological governance across millennia, uniting sentient infrastructure, animals, and rangers in a multi-generational civil rights struggle."
+      },
+      "crossover_offshoot": null
+    }
+  ],
+  "payoff_dna_books": [
+    {
+      "tier_label": "1. ORIGIN FOUNDATION",
+      "title": "Walkaway",
+      "author": "Cory Doctorow",
+      "firstPublished": 2017,
+      "runtime": "19h 15m",
+      "audio_format": "Multi-Narrator",
+      "review_url": "https://thelongbookclub.com/book/walkaway-cory-doctorow/",
+      "dna_focus": "Open-source maker rebellions, post-scarcity fabricators, and DIY secession from extractive corporate oligarchies."
+    },
+    {
+      "tier_label": "2. GENRE PILLAR",
+      "title": "A Half-Built Garden",
+      "author": "Ruthanna Emrys",
+      "firstPublished": 2022,
+      "runtime": "15h 50m",
+      "audio_format": "Solo",
+      "review_url": "https://thelongbookclub.com/book/a-half-built-garden-ruthanna-emrys/",
+      "dna_focus": "Decentralized watershed networks, cybernetic biosensors, and hopeful first contact refusing ecological surrender."
+    },
+    {
+      "tier_label": "3. EPIC AUDIO MARATHON",
+      "title": "The Ministry for the Future",
+      "author": "Kim Stanley Robinson",
+      "firstPublished": 2020,
+      "runtime": "20h 42m",
+      "audio_format": "Full-Cast",
+      "review_url": "https://thelongbookclub.com/book/the-ministry-for-the-future-kim-stanley-robinson/",
+      "dna_focus": "Central-bank carbon economics, multi-voice geopolitical policy, and international direct-action biosphere stabilization."
+    }
+  ]
+}

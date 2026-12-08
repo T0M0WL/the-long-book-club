@@ -1,6 +1,5 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { books, type Book } from '../data/books';
-import { reviews } from '../data/reviews';
 import { BookGrid } from '../components/BookGrid';
 import { SEO } from '../components/SEO';
 import AudioPlayer from '../components/AudioPlayer';
@@ -74,26 +73,274 @@ function getTopGenresForBooks(narratorBooks: Book[], count = 4, exclude: Set<str
 }
 
 /**
- * Extracts a concise pull-quote fallback from the narrator's reviews if not manually curated.
+ * Simple deterministic hash from a string (e.g. narrator slug) to an unsigned int.
  */
-function getFallbackArchiveQuote(narratorBooks: Book[]): { quote: string; bookTitle: string; bookSlug: string } {
-    for (const b of narratorBooks) {
-        const rev = reviews[b.title];
-        const sc = rev?.soundCheck || b.soundCheck;
-        if (sc) {
-            const sentences = sc.split(/(?<=[.!?])\s+/);
-            const chosen = sentences.find(s => s.length >= 60 && s.length <= 165) || sentences[0];
-            const cleaned = chosen.replace(/^["'“”]+|["'“”.]+$/g, '').trim();
-            return {
-                quote: cleaned,
-                bookTitle: b.title,
-                bookSlug: b.slug || b.id
-            };
-        }
+function hashString(str: string): number {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
     }
-    const first = narratorBooks[0];
+    return h >>> 0;
+}
+
+/**
+ * Generates varied, genre-aware Vocal Hallmarks (keywords + summary) when not
+ * explicitly curated in narratorData, preventing duplicate boilerplate across hubs.
+ */
+function getFallbackVocalHallmarks(
+    slug: string,
+    lastName: string,
+    topGenres: string[]
+): { keywords: string[]; summary: string } {
+    const joined = topGenres.join(' ').toLowerCase();
+
+    type PoolItem = { keywords: string[]; summary: (name: string) => string };
+
+    const crimePool: PoolItem[] = [
+        {
+            keywords: ['Taut', 'Suspense,', 'Measured', 'Restraint'],
+            summary: (n) => `${n} keeps the tension coiled tight, letting quiet pauses and dry understatement carry every twist across long investigative arcs.`
+        },
+        {
+            keywords: ['Gritty', 'Realism,', 'Sharp', 'Dialogue'],
+            summary: (n) => `${n} brings lived-in street credibility and crisp character separation to fast-moving interrogations and late-night stakes.`
+        },
+        {
+            keywords: ['Ice-Cold', 'Tension,', 'Steady', 'Cadence'],
+            summary: (n) => `${n} maintains an unhurried, watchful rhythm that lets atmosphere build before snapping into high-wire thriller momentum.`
+        },
+        {
+            keywords: ['Brooding', 'Noir,', 'Controlled', 'Intensity'],
+            summary: (n) => `${n} pairs gravelly understatement with sharp vocal contrast, keeping dense plots and shifting suspects clear from start to finish.`
+        },
+        {
+            keywords: ['Razor-Sharp', 'Pacing,', 'Quiet', 'Menace'],
+            summary: (n) => `${n} steers complex mysteries with effortless clarity, shifting from conversational warmth to chilling urgency in a heartbeat.`
+        }
+    ];
+
+    const horrorPool: PoolItem[] = [
+        {
+            keywords: ['Creeping', 'Dread,', 'Hushed', 'Intimacy'],
+            summary: (n) => `${n} leans into unhurried, close-mic tension that makes every shadowed corridor and uneasy silence linger long after the chapter ends.`
+        },
+        {
+            keywords: ['Atmospheric', 'Chill,', 'Unflinching', 'Poise'],
+            summary: (n) => `${n} holds steady composure even as the story darkens, allowing subtle shifts in tone to amplify psychological unease.`
+        },
+        {
+            keywords: ['Candlelit', 'Suspense,', 'Haunting', 'Cadence'],
+            summary: (n) => `${n} delivers gothic prose with deliberate musicality, balancing eerie restraint against sudden bursts of visceral intensity.`
+        },
+        {
+            keywords: ['Slow-Burn', 'Unease,', 'Velvet', 'Menace'],
+            summary: (n) => `${n} builds dread layer by layer, grounding supernatural terror in believable, deeply human character voices.`
+        }
+    ];
+
+    const fantasyPool: PoolItem[] = [
+        {
+            keywords: ['Rich', 'Worldbuilding,', 'Vivid', 'Voices'],
+            summary: (n) => `${n} anchors sprawling casts with distinct regional accents and steady narrative drive across dozens of hours of worldbuilding.`
+        },
+        {
+            keywords: ['Epic', 'Scale,', 'Fierce', 'Momentum'],
+            summary: (n) => `${n} carries battlefield set pieces and quiet character reckonings with equal conviction, keeping marathon chapters effortlessly engaging.`
+        },
+        {
+            keywords: ['Lived-In', 'Characters,', 'Effortless', 'Range'],
+            summary: (n) => `${n} gives every faction, rogue, and ruler an immediately recognisable vocal signature without ever losing sight of the story's emotional core.`
+        },
+        {
+            keywords: ['Bold', 'Characterization,', 'Commanding', 'Stamina'],
+            summary: (n) => `${n} sustains crisp energy and theatrical clarity across massive fantasy ensembles, making even the densest lore easy to follow.`
+        },
+        {
+            keywords: ['High-Stakes', 'Energy,', 'Crisp', 'Distinction'],
+            summary: (n) => `${n} blends brisk action timing with dry wit, keeping intricate magic systems and shifting perspectives crystal clear.`
+        }
+    ];
+
+    const scifiPool: PoolItem[] = [
+        {
+            keywords: ['Crisp', 'Precision,', 'Widescreen', 'Scale'],
+            summary: (n) => `${n} delivers technical worldbuilding and high-concept speculation with natural fluency, keeping big ideas grounded in human stakes.`
+        },
+        {
+            keywords: ['Cool', 'Authority,', 'Propulsive', 'Drive'],
+            summary: (n) => `${n} balances calm analytical clarity with brisk narrative urgency, holding listener focus across sprawling interstellar timelines.`
+        },
+        {
+            keywords: ['Cinematic', 'Clarity,', 'Steady', 'Gravity'],
+            summary: (n) => `${n} brings clean diction and understated weight to sweeping speculative arcs, making complex dialogue and shifting viewpoints effortless to track.`
+        },
+        {
+            keywords: ['Grounded', 'Delivery,', 'Relentless', 'Pace'],
+            summary: (n) => `${n} keeps high-velocity survival plots and ensemble banter sharp, lucid, and deeply immersive from opening chapter to finale.`
+        }
+    ];
+
+    const historicalPool: PoolItem[] = [
+        {
+            keywords: ['Scholarly', 'Authority,', 'Unhurried', 'Grace'],
+            summary: (n) => `${n} guides listeners through sweeping historical canvases with poised diction, clear phrasing, and enduring narrative warmth.`
+        },
+        {
+            keywords: ['Period', 'Authenticity,', 'Warm', 'Gravitas'],
+            summary: (n) => `${n} brings bygone eras to life with supple cadence and natural period phrasing, turning dense research into compelling storytelling.`
+        },
+        {
+            keywords: ['Measured', 'Eloquence,', 'Patrician', 'Poise'],
+            summary: (n) => `${n} commands classic prose and sweeping biographies with rich tonal control, giving weighty chapters room to breathe.`
+        },
+        {
+            keywords: ['Documentary', 'Clarity,', 'Deep', 'Resonance'],
+            summary: (n) => `${n} pairs authoritative delivery with subtle emotional engagement, making marathon non-fiction and historical epics fly by.`
+        }
+    ];
+
+    const cozyPool: PoolItem[] = [
+        {
+            keywords: ['Fireside', 'Warmth,', 'Playful', 'Charm'],
+            summary: (n) => `${n} wraps listeners in inviting vocal warmth and light-footed comic timing, making long evenings feel like time spent with old friends.`
+        },
+        {
+            keywords: ['Intimate', 'Tenderness,', 'Lyrical', 'Flow'],
+            summary: (n) => `${n} brings gentle expressiveness and unhurried musicality to heartfelt dialogue, capturing both quiet humour and genuine emotion.`
+        },
+        {
+            keywords: ['Witty', 'Timing,', 'Heartfelt', 'Delivery'],
+            summary: (n) => `${n} balances bright conversational sparkle with sincere emotional weight, giving every quirky character a distinct, memorable voice.`
+        },
+        {
+            keywords: ['Gentle', 'Cadence,', 'Expressive', 'Nuance'],
+            summary: (n) => `${n} reads with soothing clarity and lively charm, turning cosy worlds and sweeping romances into effortless comfort listening.`
+        }
+    ];
+
+    const literaryPool: PoolItem[] = [
+        {
+            keywords: ['Emotional', 'Nuance,', 'Natural', 'Cadence'],
+            summary: (n) => `${n} honours finely wrought prose with unforced rhythm and quiet psychological precision across long, character-driven journeys.`
+        },
+        {
+            keywords: ['Observant', 'Wit,', 'Subtle', 'Restraint'],
+            summary: (n) => `${n} captures delicate shifts in mood and irony with effortless poise, letting every line land cleanly without overplaying the drama.`
+        },
+        {
+            keywords: ['Intimate', 'Focus,', 'Fluid', 'Storytelling'],
+            summary: (n) => `${n} draws listeners straight into each character's inner life, sustaining clear, absorbing momentum across every chapter.`
+        },
+        {
+            keywords: ['Quiet', 'Power,', 'Effortless', 'Rhythm'],
+            summary: (n) => `${n} blends conversational ease with deep emotional resonance, giving sprawling novels an unmistakable, steady heartbeat.`
+        }
+    ];
+
+    let pool: PoolItem[];
+    if (/horror|gothic|folk horror|ghost|supernatural/.test(joined)) {
+        pool = horrorPool;
+    } else if (/nordic noir|crime|mystery|thriller|detective|espionage|spy|noir/.test(joined)) {
+        pool = crimePool;
+    } else if (/cozy|romance|romantasy|fairy tale|folklore|slice of life/.test(joined)) {
+        pool = cozyPool;
+    } else if (/sci-fi|science fiction|space opera|cyberpunk|dystopian|post-apocalyptic|solarpunk/.test(joined)) {
+        pool = scifiPool;
+    } else if (/history|historical|biography|memoir|non-fiction|nonfiction|war|classic/.test(joined)) {
+        pool = historicalPool;
+    } else if (/fantasy|grimdark|litrpg|magic|dragon|mythology|epic/.test(joined)) {
+        pool = fantasyPool;
+    } else {
+        pool = literaryPool;
+    }
+
+    const picked = pool[hashString(slug) % pool.length];
     return {
-        quote: `An unforgettable, immersive vocal performance that commands every hour of this marathon listen`,
+        keywords: picked.keywords,
+        summary: picked.summary(lastName)
+    };
+}
+
+/**
+ * Generates a crisp, balanced (~15–20 word) TLBC editorial summary for Block 6
+ * when not manually curated in narratorData. Avoids scraping raw multi-clause
+ * Soundcheck sentences that can stretch card height or reference co-narrators.
+ */
+function getFallbackArchiveQuote(
+    narratorBooks: Book[],
+    narratorName: string,
+    slug: string,
+    topGenres: string[]
+): { quote: string; bookTitle: string; bookSlug: string } {
+    const first = narratorBooks[0];
+    const lastName = narratorName.trim().split(/\s+/).slice(-1)[0] || narratorName;
+    const joined = topGenres.join(' ').toLowerCase();
+
+    type SummaryFn = (fullName: string, last: string) => string;
+
+    const crimeSummaries: SummaryFn[] = [
+        (f) => `${f} anchors this tense investigation with crisp character contrast and unhurried, ice-cold suspense`,
+        (_, l) => `${l}'s dry understatement and razor-sharp pacing keep every hidden motive and late-night twist gripping`,
+        (f) => `${f} delivers gritty realism and steady emotional restraint across every chapter of this slow-burn mystery`
+    ];
+
+    const horrorSummaries: SummaryFn[] = [
+        (f) => `${f} builds creeping dread with hushed precision, making every quiet pause linger in your headphones`,
+        (_, l) => `${l}'s poised, atmospheric delivery turns gothic tension and psychological unease into compulsive late-night listening`,
+        (f) => `${f} balances eerie stillness against sudden flashes of intensity, keeping the atmosphere taut from start to finish`
+    ];
+
+    const fantasySummaries: SummaryFn[] = [
+        (f) => `${f} brings rich vocal range and sharp character separation to every faction, skirmish, and quiet turning point`,
+        (_, l) => `${l}'s commanding stamina and lived-in voices make sprawling worldbuilding feel immediate and effortless to follow`,
+        (f) => `${f} pairs dry character wit with fierce narrative momentum across every hour of this epic journey`
+    ];
+
+    const scifiSummaries: SummaryFn[] = [
+        (f) => `${f} delivers high-concept worldbuilding with crisp clarity, keeping big ideas grounded in human stakes`,
+        (_, l) => `${l}'s cool authority and propulsive timing hold listener focus effortlessly across sweeping speculative arcs`,
+        (f) => `${f} keeps technical detail lucid and dialogue razor-sharp from opening chapter to widescreen finale`
+    ];
+
+    const historicalSummaries: SummaryFn[] = [
+        (f) => `${f} brings period authenticity and warm gravitas to sweeping historical canvases, giving weighty prose room to breathe`,
+        (_, l) => `${l}'s measured eloquence and clear phrasing turn dense history into effortless, absorbing audio storytelling`,
+        (f) => `${f} commands long chapters with scholarly poise, steady rhythm, and deep emotional resonance`
+    ];
+
+    const cozySummaries: SummaryFn[] = [
+        (f) => `${f} wraps listeners in fireside warmth and bright comic timing, giving every eccentric character unmistakable charm`,
+        (_, l) => `${l}'s gentle cadence and heartfelt delivery turn quiet worlds into pure, unhurried comfort listening`,
+        (f) => `${f} balances playful dialogue with genuine tenderness across every cosy, character-rich chapter`
+    ];
+
+    const literarySummaries: SummaryFn[] = [
+        (f) => `${f} honours finely wrought prose with natural cadence, subtle wit, and quiet psychological precision`,
+        (_, l) => `${l}'s intimate focus and unforced rhythm draw you straight into every character's inner life`,
+        (f) => `${f} brings conversational ease and steady emotional weight to every hour of this long-form listen`
+    ];
+
+    let pool: SummaryFn[];
+    if (/horror|gothic|folk horror|ghost|supernatural/.test(joined)) {
+        pool = horrorSummaries;
+    } else if (/nordic noir|crime|mystery|thriller|detective|espionage|spy|noir/.test(joined)) {
+        pool = crimeSummaries;
+    } else if (/cozy|romance|romantasy|fairy tale|folklore|slice of life/.test(joined)) {
+        pool = cozySummaries;
+    } else if (/sci-fi|science fiction|space opera|cyberpunk|dystopian|post-apocalyptic|solarpunk/.test(joined)) {
+        pool = scifiSummaries;
+    } else if (/history|historical|biography|memoir|non-fiction|nonfiction|war|classic/.test(joined)) {
+        pool = historicalSummaries;
+    } else if (/fantasy|grimdark|litrpg|magic|dragon|mythology|epic/.test(joined)) {
+        pool = fantasySummaries;
+    } else {
+        pool = literarySummaries;
+    }
+
+    const fn = pool[hashString(`${slug}-quote`) % pool.length];
+    return {
+        quote: fn(narratorName, lastName),
         bookTitle: first?.title || '',
         bookSlug: first?.slug || first?.id || ''
     };
@@ -241,17 +488,12 @@ export const NarratorDetail = () => {
     const longestBookHours = getRoundedHours(longestBook.length);
 
     // Vocal Hallmarks (Block 5)
-    const vocalKeywords = profile?.vocalHallmarksKeywords || [
-        'Dynamic',
-        'Pacing,',
-        'Immersive',
-        'Presence'
-    ];
-    const vocalSummary = profile?.vocalHallmarksSummary
-        || `${lastName}'s commanding vocal presence and nuanced character differentiation sustain listener immersion across every marathon chapter.`;
+    const fallbackHallmarks = getFallbackVocalHallmarks(narrator.slug, lastName, topGenres);
+    const vocalKeywords = profile?.vocalHallmarksKeywords || fallbackHallmarks.keywords;
+    const vocalSummary = profile?.vocalHallmarksSummary || fallbackHallmarks.summary;
 
     // Review Archive Quote (Block 6)
-    const archiveQuote = profile?.archiveQuote || getFallbackArchiveQuote(narrator.books);
+    const archiveQuote = profile?.archiveQuote || getFallbackArchiveQuote(narrator.books, narrator.name, narrator.slug, topGenres);
 
     // Soundcheck Sample Book (Block 7)
     const soundcheckBook = (profile?.soundcheckBookSlug

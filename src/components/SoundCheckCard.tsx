@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import AudioPlayer from './AudioPlayer';
 import type { GraphicAudioPart } from '../data/books';
 import { slugify } from '../utils/slugify';
+import { resolveAudibleAffiliateUrl } from '../utils/affiliateLinks';
 import { isQualifyingNarrator, cleanNarrators } from '../utils/creatorUtils';
 import {
     NARRATOR_BADGES,
@@ -80,7 +81,8 @@ const SoundCheckCard: React.FC<SoundCheckCardProps> = ({
     // If no text, don't render (shouldn't happen if validated, but safe)
     if (!soundCheckText) return null;
 
-    const audibleLink = affiliateLink || affiliateLinkUK;
+    const rawAudibleLink = affiliateLink || affiliateLinkUK;
+    const audibleLink = rawAudibleLink ? resolveAudibleAffiliateUrl(rawAudibleLink) : undefined;
 
     // Look up vocal style badges for all narrators on this audiobook
     // (Multi-book narrators display their curated badges; 1-book narrators display their dominant style from this SoundCheck)
@@ -326,7 +328,7 @@ const SoundCheckCard: React.FC<SoundCheckCardProps> = ({
                             {graphicAudioParts.map((part, idx) => (
                                 <React.Fragment key={idx}>
                                     <a
-                                        href={part.affiliateLink}
+                                        href={resolveAudibleAffiliateUrl(part.affiliateLink)}
                                         target="_blank"
                                         rel="noopener noreferrer nofollow"
                                         style={{

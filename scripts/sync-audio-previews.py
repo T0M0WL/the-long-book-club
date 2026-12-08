@@ -51,7 +51,7 @@ def search_apple_audiobook(title, author, narrator="", ctx=None):
 
     for q in search_queries:
         encoded_q = urllib.parse.quote(q)
-        url = f"https://itunes.apple.com/search?term={encoded_q}&media=audiobook&limit=8"
+        url = f"https://itunes.apple.com/search?term={encoded_q}&media=audiobook&country=GB&limit=8"
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (TLBC/1.0)'})
             with urllib.request.urlopen(req, context=ctx, timeout=8) as resp:
