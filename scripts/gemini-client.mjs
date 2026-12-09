@@ -6,11 +6,9 @@
 const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
 
 const DEFAULT_MODEL_CANDIDATES = [
-    'gemini-2.5-flash',
-    'gemini-2.5-flash-lite',
-    'gemini-4-hydrogen',
     'gemini-3.8-flash',
-    'gemini-2.0-flash'
+    'gemini-3.5-flash-lite',
+    'gemini-4-hydrogen'
 ];
 
 const RETRYABLE_STATUSES = new Set([404, 429, 503]);
@@ -28,7 +26,8 @@ async function discoverFlashModels(apiKey, alreadyTried) {
         .filter(m => {
             const name = (m.name || '').toLowerCase();
             const methods = m.supportedGenerationMethods || [];
-            return (name.includes('flash') || name.includes('hydrogen')) && methods.includes('generateContent');
+            const isSpecializedNonText = /(image|audio|tts|video|embedding|live)/.test(name);
+            return !isSpecializedNonText && (name.includes('flash') || name.includes('hydrogen')) && methods.includes('generateContent');
         })
         .map(m => m.name.replace(/^models\//, ''))
         .filter(name => !alreadyTried.has(name));
