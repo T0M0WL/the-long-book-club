@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026-12-08",
+    "missingBooks": [
+      {
+        "title": "Yesteryear",
+        "author": "Caro Claire Burke",
+        "narrator": "TBA",
+        "approxLength": "Check Audible UK runtime (10h+ eligibility)",
+        "reason": "Topped Spotify's 2nd annual Audiobooks Wrapped global chart on Dec 2, 2026."
+      },
+      {
+        "title": "The Mercy of Gods",
+        "author": "James S.A. Corey",
+        "narrator": "Jefferson Mays",
+        "approxLength": "14h+",
+        "reason": "The Captive's War Book 1 ahead of Book 2 (The Faith of Beasts); aligns with Space Opera and James S.A. Corey author hub."
+      },
+      {
+        "title": "Good People",
+        "author": "Patmeena Sabit",
+        "narrator": "Patmeena Sabit / Full Cast",
+        "approxLength": "Check Audible UK runtime",
+        "reason": "Highlighted in The New York Times Notable Audiobooks 2026 for multi-perspective audio craft."
+      }
+    ],
+    "risingSubgenres": [
+      "Cozy cultivation & slice-of-life progression fantasy",
+      "Full-cast classic gothic & prestige audio dramas",
+      "Military space opera comedy"
+    ],
+    "industryTopics": [
+      "Spotify expanding audiobooks from 22 to 180+ markets while maintaining its 15-hour monthly cap",
+      "AI-narrated bloat flooding library apps (Libby/OverDrive) vs. premium human narration value",
+      "Sci-Fi, Fantasy, and LitRPG claiming 8 of Audible's top 10 global authors in 2026"
+    ]
+  }
+]

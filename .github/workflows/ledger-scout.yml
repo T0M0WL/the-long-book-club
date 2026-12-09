@@ -1,0 +1,76 @@
+name: Daily Ledger News Scout
+
+on:
+  schedule:
+    - cron: '0 7 * * *' # 7:00 AM UTC daily
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview output in logs without opening a Pull Request'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  scout-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Gemini News Scout
+        id: scout
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PR_BODY_PATH: /tmp/ledger-pr-body.md
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/ledger-scout.mjs --dry-run
+          else
+            node scripts/ledger-scout.mjs
+          fi
+
+      - name: Validate drafted Ledger JSON & links
+        if: steps.scout.outputs.HAS_CHANGES == 'true' && inputs.dry_run != true
+        run: node scripts/validate-ledger.cjs
+
+      - name: Create or update Draft Pull Request
+        if: steps.scout.outputs.HAS_CHANGES == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY="${{ steps.scout.outputs.TODAY }}"
+          BRANCH="ledger/daily-${TODAY}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add src/data/ledgerNews.json src/data/ledgerBacklog.json editorial/trend-signals.json
+          if git diff --cached --quiet; then
+            echo "No tracked file changes to commit."
+            exit 0
+          fi
+          git commit -m "Ledger scout: draft stories & signals for ${TODAY}"
+          git push -f origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          TITLE="Daily Ledger Drafts — ${TODAY} (${{ steps.scout.outputs.LIVE_COUNT }} live, ${{ steps.scout.outputs.BACKLOG_COUNT }} backlog)"
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --title "$TITLE" --body-file /tmp/ledger-pr-body.md
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file /tmp/ledger-pr-body.md
+          fi

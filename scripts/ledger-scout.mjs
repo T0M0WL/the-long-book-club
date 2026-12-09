@@ -1,0 +1,412 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { generateWithGemini, extractJsonFromText } from './gemini-client.mjs';
+
+const require = createRequire(import.meta.url);
+const { buildCatalogIndex, formatDateString, getUkTodayIso } = require('./build-catalog-index.cjs');
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+const LEDGER_NEWS_PATH = path.join(ROOT_DIR, 'src/data/ledgerNews.json');
+const LEDGER_BACKLOG_PATH = path.join(ROOT_DIR, 'src/data/ledgerBacklog.json');
+const TREND_SIGNALS_PATH = path.join(ROOT_DIR, 'editorial/trend-signals.json');
+
+const ALLOWED_TAGS = new Set([
+    'NEW RELEASE',
+    'SCREEN ADAPTATION',
+    'STAGE & SCREEN',
+    'INDUSTRY SHIFT',
+    'AWARDS RESULT',
+    'AWARDS WATCH',
+    'AUDIO TECH',
+    'AUDIO NEWS',
+    'CREDIT HACK',
+    'SERIES FINALE',
+    'SERIES SPOTLIGHT',
+    'CURATOR SPOTLIGHT',
+    'UPCOMING FINALE'
+]);
+
+function normalizeInternalLink(rawHref) {
+    const clean = String(rawHref || '').trim();
+    if (!clean.startsWith('/')) return clean;
+    const [base, hashPart] = clean.split('#');
+    const [pathOnly, queryPart] = base.split('?');
+    const withSlash = pathOnly.endsWith('/') ? pathOnly : `${pathOnly}/`;
+    const querySuffix = queryPart ? `?${queryPart}` : '';
+    const hashSuffix = hashPart ? `#${hashPart}` : '';
+    return `${withSlash}${querySuffix}${hashSuffix}`;
+}
+
+function sanitizeParagraph(paragraph, validUrls, warnings, storyId) {
+    // Strip markdown bold/italics (**...** or *...*) while keeping inline links intact
+    let cleaned = String(paragraph || '')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\*([^*]+)\*/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    cleaned = cleaned.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+        const trimmedLabel = label.trim();
+        const normalized = normalizeInternalLink(href);
+        if (!normalized.startsWith('/')) {
+            // Keep inline links strictly internal to TLBC funnel
+            warnings.push(`[${storyId}] Removed non-internal inline link (${normalized}) from paragraph.`);
+            return trimmedLabel;
+        }
+        const pathOnly = normalized.split('#')[0].split('?')[0];
+        if (!validUrls.has(pathOnly)) {
+            warnings.push(`[${storyId}] Stripped unverified internal inline link "${normalized}" (kept label "${trimmedLabel}").`);
+            return trimmedLabel;
+        }
+        return `[${trimmedLabel}](${normalized})`;
+    });
+
+    return cleaned;
+}
+
+function sanitizeCtaLink(rawCtaLink, validUrls, warnings, storyId) {
+    const normalized = normalizeInternalLink(rawCtaLink);
+    if (normalized.startsWith('/')) {
+        const pathOnly = normalized.split('#')[0].split('?')[0];
+        if (validUrls.has(pathOnly)) {
+            return normalized;
+        }
+    }
+    warnings.push(`[${storyId}] Replaced invalid ctaLink "${rawCtaLink}" with fallback "/long-book-finder/".`);
+    return '/long-book-finder/';
+}
+
+function slugifyId(raw) {
+    return String(raw || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/--+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 72);
+}
+
+function isNearDuplicateHeadline(candidateHeadline, existingHeadlines) {
+    const normalize = s => String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 3);
+    const wordsA = new Set(normalize(candidateHeadline));
+    if (wordsA.size < 3) return false;
+    for (const existing of existingHeadlines) {
+        const wordsB = new Set(normalize(existing));
+        let overlap = 0;
+        for (const w of wordsA) {
+            if (wordsB.has(w)) overlap++;
+        }
+        if (overlap / Math.min(wordsA.size, wordsB.size) >= 0.7) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function writeGithubOutput(key, value) {
+    const outFile = process.env.GITHUB_OUTPUT;
+    if (!outFile) return;
+    fs.appendFileSync(outFile, `${key}=${value}\n`);
+}
+
+function loadJsonArray(filePath) {
+    if (!fs.existsSync(filePath)) return [];
+    const raw = fs.readFileSync(filePath, 'utf8').trim();
+    return raw ? JSON.parse(raw) : [];
+}
+
+function buildPrBody({ today, model, liveAdded, backlogAdded, trendSignals, groundingSources, warnings, searchQueries }) {
+    const lines = [
+        `## Daily Long Book Ledger Scout — ${today}`,
+        '',
+        `Drafted with **\`${model}\`** (Google Search Grounding). Nothing goes live until you review, edit if needed, and tap **Merge**.`,
+        ''
+    ];
+
+    if (liveAdded.length === 0 && backlogAdded.length === 0) {
+        lines.push('> No brand-new stories passed deduplication today. Only new editorial trend signals were logged.');
+        lines.push('');
+    }
+
+    const renderStory = (item, bucketLabel) => {
+        lines.push(`### [${bucketLabel}] ${item.categoryTag} — ${item.headline}`);
+        lines.push(`- **ID:** \`${item.id}\``);
+        if (item.expiresAfter) lines.push(`- **Expires After:** \`${item.expiresAfter}\``);
+        lines.push(`- **Subhead:** ${item.subHeadline}`);
+        lines.push(`- **Copy:** ${item.paragraph}`);
+        lines.push(`- **CTA:** ${item.ctaText} (\`${item.ctaLink}\`)`);
+        if (Array.isArray(item.sources) && item.sources.length > 0) {
+            lines.push(`- **Story Sources:** ${item.sources.map(u => `<${u}>`).join(' · ')}`);
+        }
+        lines.push('');
+    };
+
+    liveAdded.forEach(item => renderStory(item, 'LIVE TODAY'));
+    backlogAdded.forEach(item => renderStory(item, 'BACKLOG QUEUE'));
+
+    if (warnings.length > 0) {
+        lines.push('### Link & Formatting Guardrails Triggered');
+        warnings.forEach(w => lines.push(`- ⚠️ ${w}`));
+        lines.push('');
+    }
+
+    if (trendSignals) {
+        lines.push('### Background Editorial Brain Signals Logged');
+        if (trendSignals.missingBooks?.length) {
+            lines.push('**Missing 10+ Hour Books Spotted:**');
+            trendSignals.missingBooks.forEach(b => {
+                lines.push(`- **${b.title}** by ${b.author || 'Unknown'} (${b.narrator || 'TBA'}, ${b.approxLength || 'check runtime'}) — ${b.reason}`);
+            });
+        }
+        if (trendSignals.risingSubgenres?.length) {
+            lines.push(`- **Rising Subgenres:** ${trendSignals.risingSubgenres.join(' · ')}`);
+        }
+        if (trendSignals.industryTopics?.length) {
+            lines.push(`- **Industry Angles:** ${trendSignals.industryTopics.join(' · ')}`);
+        }
+        lines.push('');
+    }
+
+    if (groundingSources.length > 0) {
+        lines.push('<details>');
+        lines.push(`<summary>Google Search Grounding Sources (${groundingSources.length})</summary>`);
+        lines.push('');
+        groundingSources.slice(0, 15).forEach(s => lines.push(`- [${s.title}](${s.uri})`));
+        if (searchQueries.length > 0) {
+            lines.push('');
+            lines.push(`Queries used: ${searchQueries.map(q => `\`${q}\``).join(', ')}`);
+        }
+        lines.push('</details>');
+        lines.push('');
+    }
+
+    lines.push('---');
+    lines.push('**Quick Phone Workflow:** Check the source links above → edit `src/data/ledgerNews.json` or `src/data/ledgerBacklog.json` in this PR if you want to tweak wording or move a story between live/backlog → tap **Merge pull request**. Hostinger updates automatically in ~60 seconds.');
+
+    return lines.join('\n');
+}
+
+async function run() {
+    const isDryRun = process.argv.includes('--dry-run');
+    const today = getUkTodayIso();
+    const dateString = formatDateString(today);
+    const catalog = buildCatalogIndex();
+
+    const systemInstruction = `You are the Senior Commissioning Editor for The Long Book Club (thelongbookclub.com), a curated editorial publication for immersive 10+ to 280+ hour audiobooks.
+Voice & Editorial Standards:
+- Write in crisp, warm, intelligent British English (UK spelling: favourite, colour, humour, instalment, programme).
+- Keep the Long Book Club angle front and centre: runtime value per credit, narrator craft, series stamina, adaptation timing, or credit economics.
+- Avoid AI clichés ("It's not X, it's Y", "Far more than X", "Not just X, but Y") and keep em-dashes very rare (prefer commas, colons, or clean full stops).
+- NEVER use Markdown *italics* or **bold** inside story paragraphs. Plain text plus inline Markdown links [Anchor Text](/path/) ONLY.
+- NEVER invent facts, release dates, award winners, runtimes, or narrator names. If Google Search cannot verify a detail, omit it.
+- NEVER invent internal URLs. Every single inline link and ctaLink MUST appear verbatim in the provided catalog.`;
+
+    const prompt = `Today's date (UK) is ${today}.
+Search the web for genuine audiobook industry news from the past 48–72 hours across:
+1. Platform shifts & offers (Audible UK/US deals, Spotify Audiobooks, Libby/OverDrive, Apple Books, AI narration debates, publishing deals).
+2. Major audiobook awards, bestseller reports, and year-end/seasonal lists (Audie Awards, Goodreads, Booker, Hugo, NYT/Guardian/NPR audio).
+3. Major screen/stage adaptations of book series with strong audiobook appeal (film/TV casting, trailers, release dates).
+4. Big 10+ hour audiobook releases, series finales, or standout narrator news (sci-fi, fantasy, LitRPG, cozy fantasy, historical, crime/thriller, literary epics).
+
+Draft **up to 3** high-signal Ledger dispatches (return 0 stories if nothing genuinely newsworthy happened in the last 72 hours that isn't already covered).
+Decide for each story:
+- placement: "live" ONLY if it is urgent/breaking today (e.g. drops today, expires soon, breaking award winner); otherwise "backlog" so our automated queue can drip-feed 2–3 stories/day on slower news days.
+- timeliness: "breaking" or "evergreen"
+- expiresAfter: optional "YYYY-MM-DD" cutoff if a deal/event expires soon (e.g. a promo end date or cinema release date), otherwise null.
+
+Also extract **trendSignals** for our Weekly Editorial Radar:
+- missingBooks: up to 3 buzzing 10+ hour audiobooks or series spotted in the news that are NOT already in our LIVE BOOK CATALOG below.
+- risingSubgenres: up to 3 rising subgenres/tropes worth watching.
+- industryTopics: up to 3 industry angles that could inspire a deep-dive Journal essay.
+
+STRICT OUTPUT SCHEMA (return pure JSON only, no commentary outside JSON):
+{
+  "stories": [
+    {
+      "id": "kebab-case-unique-id-2026",
+      "placement": "live" | "backlog",
+      "timeliness": "breaking" | "evergreen",
+      "expiresAfter": "YYYY-MM-DD" | null,
+      "categoryTag": "NEW RELEASE" | "SCREEN ADAPTATION" | "STAGE & SCREEN" | "INDUSTRY SHIFT" | "AWARDS RESULT" | "AWARDS WATCH" | "AUDIO TECH" | "AUDIO NEWS" | "CREDIT HACK" | "SERIES FINALE" | "SERIES SPOTLIGHT" | "CURATOR SPOTLIGHT" | "UPCOMING FINALE",
+      "headline": "Punchy headline (5-11 words)",
+      "subHeadline": "Crisp 1-sentence standfirst with concrete details (10-18 words).",
+      "paragraph": "80-120 words of editorial briefing in British English with 1-4 inline Markdown links [text](/exact-url/) strictly from the catalog below. No italics/bold markdown.",
+      "ctaText": "Descriptive internal link label ending with →",
+      "ctaLink": "/exact-url-from-catalog/",
+      "sources": ["https://verified-news-source-url/..."]
+    }
+  ],
+  "trendSignals": {
+    "missingBooks": [
+      {
+        "title": "Book Title",
+        "author": "Author Name",
+        "narrator": "Narrator Name or TBA",
+        "approxLength": "e.g. 16h 20m or check runtime",
+        "reason": "1 concise sentence explaining why it is trending"
+      }
+    ],
+    "risingSubgenres": ["Subgenre or trope"],
+    "industryTopics": ["Broader audio industry talking point"]
+  }
+}
+
+${catalog.promptCatalog}`;
+
+    console.log(`🔎 Running Daily Ledger News Scout for ${today}...`);
+    const result = await generateWithGemini({
+        systemInstruction,
+        prompt,
+        useSearchGrounding: true,
+        temperature: 0.35
+    });
+
+    const parsed = extractJsonFromText(result.text);
+    const candidateStories = Array.isArray(parsed.stories) ? parsed.stories.slice(0, 3) : [];
+    const trendSignals = parsed.trendSignals && typeof parsed.trendSignals === 'object' ? parsed.trendSignals : null;
+
+    const existingNews = loadJsonArray(LEDGER_NEWS_PATH);
+    const existingBacklog = loadJsonArray(LEDGER_BACKLOG_PATH);
+    const seenIds = new Set([...existingNews, ...existingBacklog].map(i => i.id));
+    const existingHeadlines = [...existingNews, ...existingBacklog].map(i => i.headline);
+    const warnings = [];
+
+    const liveAdded = [];
+    const backlogAdded = [];
+
+    for (const rawStory of candidateStories) {
+        if (!rawStory || !rawStory.headline || !rawStory.paragraph) continue;
+
+        let id = slugifyId(rawStory.id || rawStory.headline);
+        if (!id) continue;
+        if (seenIds.has(id)) {
+            warnings.push(`Skipped duplicate story id "${id}".`);
+            continue;
+        }
+        if (isNearDuplicateHeadline(rawStory.headline, existingHeadlines)) {
+            warnings.push(`Skipped near-duplicate headline "${rawStory.headline}".`);
+            continue;
+        }
+        seenIds.add(id);
+        existingHeadlines.push(rawStory.headline);
+
+        const rawTag = String(rawStory.categoryTag || 'AUDIO NEWS').trim().toUpperCase();
+        const categoryTag = ALLOWED_TAGS.has(rawTag) ? rawTag : 'AUDIO NEWS';
+        const paragraph = sanitizeParagraph(rawStory.paragraph, catalog.validUrls, warnings, id);
+        const ctaLink = sanitizeCtaLink(rawStory.ctaLink, catalog.validUrls, warnings, id);
+        let ctaText = String(rawStory.ctaText || 'Explore on The Long Book Club →').trim();
+        if (!ctaText.endsWith('→')) ctaText = `${ctaText.replace(/[.\s]+$/, '')} →`;
+
+        const sources = Array.isArray(rawStory.sources)
+            ? rawStory.sources.filter(u => typeof u === 'string' && /^https?:\/\//i.test(u.trim())).map(u => u.trim())
+            : [];
+
+        if (rawStory.placement === 'live') {
+            liveAdded.push({
+                id,
+                categoryTag,
+                headline: String(rawStory.headline).trim(),
+                publishedDate: today,
+                dateString,
+                subHeadline: String(rawStory.subHeadline || '').trim(),
+                paragraph,
+                ctaText,
+                ctaLink,
+                ...(sources.length > 0 ? { sources } : {})
+            });
+        } else {
+            const expiresAfter = rawStory.expiresAfter && /^\d{4}-\d{2}-\d{2}$/.test(rawStory.expiresAfter)
+                ? rawStory.expiresAfter
+                : undefined;
+            backlogAdded.push({
+                id,
+                categoryTag,
+                headline: String(rawStory.headline).trim(),
+                subHeadline: String(rawStory.subHeadline || '').trim(),
+                paragraph,
+                ctaText,
+                ctaLink,
+                timeliness: rawStory.timeliness === 'breaking' ? 'breaking' : 'evergreen',
+                ...(expiresAfter ? { expiresAfter } : {}),
+                addedAt: today,
+                ...(sources.length > 0 ? { sources } : {})
+            });
+        }
+    }
+
+    // Filter out missingBooks that already exist in our catalog
+    const catalogTitles = new Set(catalog.books.map(b => b.title.toLowerCase()));
+    let cleanedTrendSignals = null;
+    if (trendSignals) {
+        const missingBooks = (Array.isArray(trendSignals.missingBooks) ? trendSignals.missingBooks : [])
+            .filter(b => b && b.title && !catalogTitles.has(String(b.title).toLowerCase()))
+            .slice(0, 4);
+        const risingSubgenres = (Array.isArray(trendSignals.risingSubgenres) ? trendSignals.risingSubgenres : []).slice(0, 4);
+        const industryTopics = (Array.isArray(trendSignals.industryTopics) ? trendSignals.industryTopics : []).slice(0, 4);
+        if (missingBooks.length || risingSubgenres.length || industryTopics.length) {
+            cleanedTrendSignals = {
+                date: today,
+                missingBooks,
+                risingSubgenres,
+                industryTopics
+            };
+        }
+    }
+
+    const totalStories = liveAdded.length + backlogAdded.length;
+    const hasChanges = totalStories > 0 || cleanedTrendSignals !== null;
+
+    if (!isDryRun && hasChanges) {
+        if (liveAdded.length > 0) {
+            const updatedNews = [...liveAdded, ...existingNews];
+            fs.writeFileSync(LEDGER_NEWS_PATH, `${JSON.stringify(updatedNews, null, 2)}\n`, 'utf8');
+        }
+        if (backlogAdded.length > 0) {
+            const updatedBacklog = [...existingBacklog, ...backlogAdded];
+            fs.writeFileSync(LEDGER_BACKLOG_PATH, `${JSON.stringify(updatedBacklog, null, 2)}\n`, 'utf8');
+        }
+        if (cleanedTrendSignals) {
+            const cutoffDate = new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+            const existingSignals = loadJsonArray(TREND_SIGNALS_PATH)
+                .filter(entry => entry && entry.date && entry.date !== today && entry.date >= cutoffDate);
+            const updatedSignals = [cleanedTrendSignals, ...existingSignals];
+            fs.writeFileSync(TREND_SIGNALS_PATH, `${JSON.stringify(updatedSignals, null, 2)}\n`, 'utf8');
+        }
+    }
+
+    const prBody = buildPrBody({
+        today,
+        model: result.model,
+        liveAdded,
+        backlogAdded,
+        trendSignals: cleanedTrendSignals,
+        groundingSources: result.sources,
+        warnings,
+        searchQueries: result.webSearchQueries
+    });
+
+    const prBodyPath = process.env.PR_BODY_PATH || '/tmp/ledger-pr-body.md';
+    fs.writeFileSync(prBodyPath, `${prBody}\n`, 'utf8');
+
+    writeGithubOutput('STORY_COUNT', String(totalStories));
+    writeGithubOutput('LIVE_COUNT', String(liveAdded.length));
+    writeGithubOutput('BACKLOG_COUNT', String(backlogAdded.length));
+    writeGithubOutput('HAS_CHANGES', hasChanges ? 'true' : 'false');
+    writeGithubOutput('TODAY', today);
+
+    console.log(`✅ Scout complete (${result.model}): ${liveAdded.length} live, ${backlogAdded.length} backlog, signals=${Boolean(cleanedTrendSignals)}.`);
+    if (warnings.length > 0) {
+        console.log('⚠️ Warnings:', warnings.join(' | '));
+    }
+    if (isDryRun) {
+        console.log('\n--- DRY RUN PR PREVIEW ---\n');
+        console.log(prBody);
+    }
+}
+
+run().catch(err => {
+    console.error('❌ Ledger Scout failed:', err.message || err);
+    process.exit(1);
+});

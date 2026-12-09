@@ -16,6 +16,10 @@
     "sync:previews": "python3 scripts/sync-audio-previews.py",
     "audit:encoding": "node scripts/audit-encoding.cjs",
     "audit:related": "node scripts/audit-related.cjs",
+    "validate:ledger": "node scripts/validate-ledger.cjs",
+    "ledger:scout": "node scripts/ledger-scout.mjs",
+    "ledger:publish-backlog": "node scripts/ledger-publish-backlog.mjs",
+    "editorial:radar": "node scripts/editorial-radar.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

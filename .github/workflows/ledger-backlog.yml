@@ -1,0 +1,66 @@
+name: Daily Ledger Backlog Publisher
+
+on:
+  schedule:
+    - cron: '30 8 * * *' # 8:30 AM UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tlbc-deploy-refs/heads/main
+  cancel-in-progress: false
+
+jobs:
+  publish-backlog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Promote pre-approved backlog stories
+        id: backlog
+        run: node scripts/ledger-publish-backlog.mjs
+
+      - name: Validate updated Ledger JSON & links
+        if: steps.backlog.outputs.PUBLISHED_COUNT != '0' || steps.backlog.outputs.PRUNED_COUNT != '0'
+        run: node scripts/validate-ledger.cjs
+
+      - name: Build production bundle & thick prerender
+        if: steps.backlog.outputs.PUBLISHED_COUNT != '0'
+        run: npm run build
+
+      - name: Commit updated Ledger & sitemap to main
+        if: steps.backlog.outputs.PUBLISHED_COUNT != '0' || steps.backlog.outputs.PRUNED_COUNT != '0'
+        run: |
+          TODAY="${{ steps.backlog.outputs.TODAY }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/ledgerNews.json src/data/ledgerBacklog.json
+          if [ "${{ steps.backlog.outputs.PUBLISHED_COUNT }}" != "0" ]; then
+            git add public/sitemap.xml public/.htaccess public/htaccess.txt
+          fi
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "Ledger backlog: publish ${{ steps.backlog.outputs.PUBLISHED_COUNT }} story(s) for ${TODAY}"
+          git push origin main
+
+      - name: Push compiled dist/ to deploy branch (Hostinger auto-deploy)
+        if: steps.backlog.outputs.PUBLISHED_COUNT != '0'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/deploy-branch.cjs

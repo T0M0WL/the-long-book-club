@@ -1,0 +1,56 @@
+name: Weekly Editorial Radar
+
+on:
+  schedule:
+    - cron: '0 18 * * 0' # Sunday 6:00 PM UTC weekly
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview radar in logs without opening a GitHub Issue'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  editorial-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Weekly Editorial Radar
+        id: radar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RADAR_BODY_PATH: /tmp/editorial-radar.md
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/editorial-radar.mjs --dry-run
+          else
+            node scripts/editorial-radar.mjs
+          fi
+
+      - name: Open GitHub Issue for Editorial Radar
+        if: inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY="${{ steps.radar.outputs.TODAY }}"
+          gh issue create \
+            --title "Weekly Editorial Radar — Week of ${TODAY}" \
+            --body-file /tmp/editorial-radar.md
