@@ -7,12 +7,15 @@ const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
 
 const DEFAULT_MODEL_CANDIDATES = [
     'gemini-2.5-flash',
-    'gemini-3-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-4-hydrogen',
     'gemini-3.8-flash',
-    'gemini-2.5-flash-lite'
+    'gemini-2.0-flash'
 ];
 
-async function discoverFlashModel(apiKey) {
+const RETRYABLE_STATUSES = new Set([404, 429, 503]);
+
+async function discoverFlashModels(apiKey, alreadyTried) {
     const res = await fetch(`${GEMINI_BASE_URL}/models`, {
         headers: { 'x-goog-api-key': apiKey }
     });
@@ -21,17 +24,44 @@ async function discoverFlashModel(apiKey) {
     }
     const data = await res.json();
     const models = Array.isArray(data.models) ? data.models : [];
-    const flashModels = models.filter(m => {
-        const name = (m.name || '').toLowerCase();
-        const methods = m.supportedGenerationMethods || [];
-        return name.includes('flash') && methods.includes('generateContent');
+    const candidates = models
+        .filter(m => {
+            const name = (m.name || '').toLowerCase();
+            const methods = m.supportedGenerationMethods || [];
+            return (name.includes('flash') || name.includes('hydrogen')) && methods.includes('generateContent');
+        })
+        .map(m => m.name.replace(/^models\//, ''))
+        .filter(name => !alreadyTried.has(name));
+
+    // Prefer lite / stable flash variants before exp/thinking variants
+    candidates.sort((a, b) => {
+        const score = n => {
+            let s = 0;
+            if (n.includes('lite')) s -= 2;
+            if (n.includes('2.5')) s -= 1;
+            if (n.includes('exp') || n.includes('thinking') || n.includes('preview')) s += 3;
+            return s;
+        };
+        return score(a) - score(b);
     });
-    if (flashModels.length === 0) {
-        throw new Error('No flash model supporting generateContent was returned by the Gemini API.');
+
+    return candidates;
+}
+
+function summarizeError(rawText) {
+    try {
+        const parsed = JSON.parse(rawText);
+        const err = parsed.error || parsed;
+        const msg = (err.message || '').split('\n')[0].slice(0, 140);
+        const details = Array.isArray(err.details) ? err.details : [];
+        const quotaInfo = details
+            .flatMap(d => Array.isArray(d.violations) ? d.violations : [])
+            .map(v => `${v.quotaMetric || 'quota'}=${v.quotaValue ?? '?'}`)
+            .join(', ');
+        return quotaInfo ? `${msg} [${quotaInfo}]` : msg;
+    } catch {
+        return String(rawText || '').slice(0, 160);
     }
-    // Prefer non-preview/latest stable flash model name
-    const preferred = flashModels.find(m => !m.name.includes('thinking') && !m.name.includes('exp')) || flashModels[0];
-    return preferred.name.replace(/^models\//, '');
 }
 
 async function callGenerateContent(model, apiKey, payload) {
@@ -97,29 +127,51 @@ export async function generateWithGemini({
 
     let chosenModel = null;
     let responseData = null;
-    let lastError = '';
+    const tried = new Set();
+    const errorNotes = [];
+    let lastRawError = '';
 
     for (const model of candidates) {
+        tried.add(model);
         const result = await callGenerateContent(model, apiKey, payload);
         if (result.ok && result.json) {
             chosenModel = model;
             responseData = result.json;
             break;
         }
-        lastError = `${model} -> HTTP ${result.status}: ${result.rawText.slice(0, 400)}`;
-        if (result.status !== 404) {
-            throw new Error(`Gemini API error on ${lastError}`);
+        lastRawError = result.rawText.slice(0, 1500);
+        const note = `${model} (HTTP ${result.status}): ${summarizeError(result.rawText)}`;
+        errorNotes.push(note);
+        console.log(`⚠️ Skipping ${note}`);
+        if (!RETRYABLE_STATUSES.has(result.status)) {
+            throw new Error(`Gemini API error on ${note}\n${lastRawError}`);
         }
     }
 
     if (!responseData) {
-        const discovered = await discoverFlashModel(apiKey);
-        const result = await callGenerateContent(discovered, apiKey, payload);
-        if (!result.ok || !result.json) {
-            throw new Error(`Gemini API error on discovered model ${discovered} (${result.status}): ${result.rawText.slice(0, 400)}`);
+        const discovered = await discoverFlashModels(apiKey, tried);
+        for (const model of discovered.slice(0, 3)) {
+            tried.add(model);
+            const result = await callGenerateContent(model, apiKey, payload);
+            if (result.ok && result.json) {
+                chosenModel = model;
+                responseData = result.json;
+                break;
+            }
+            lastRawError = result.rawText.slice(0, 1500);
+            const note = `${model} (HTTP ${result.status}): ${summarizeError(result.rawText)}`;
+            errorNotes.push(note);
+            console.log(`⚠️ Skipping ${note}`);
+            if (!RETRYABLE_STATUSES.has(result.status)) {
+                throw new Error(`Gemini API error on ${note}\n${lastRawError}`);
+            }
         }
-        chosenModel = discovered;
-        responseData = result.json;
+    }
+
+    if (!responseData) {
+        throw new Error(
+            `All Gemini Flash candidates failed:\n- ${errorNotes.join('\n- ')}\n\nLast API response:\n${lastRawError}`
+        );
     }
 
     const candidate = responseData.candidates?.[0];
@@ -163,14 +215,12 @@ export function extractJsonFromText(text) {
         throw new Error('Empty response text from Gemini.');
     }
 
-    // 1. Direct JSON parse
     try {
         return JSON.parse(trimmed);
     } catch {
         // Fall through
     }
 
-    // 2. Fenced ```json ... ``` or ``` ... ``` block
     const fenceMatch = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
     if (fenceMatch) {
         try {
@@ -180,7 +230,6 @@ export function extractJsonFromText(text) {
         }
     }
 
-    // 3. Substring from first { to last }
     const firstBrace = trimmed.indexOf('{');
     const lastBrace = trimmed.lastIndexOf('}');
     if (firstBrace !== -1 && lastBrace > firstBrace) {

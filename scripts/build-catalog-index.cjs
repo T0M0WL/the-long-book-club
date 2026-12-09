@@ -184,17 +184,17 @@ function buildCatalogIndex() {
         .map(j => `- ${j.title} -> /journal/${j.slug}/`)
         .join('\n');
 
-    const genreList = genreUrls.map(u => `${slugLabelFromPath(u, '/genre/')} (${u})`).join(', ');
-    const authorList = authorUrls.map(u => u).join(', ');
-    const narratorList = ['/narrators/leaderboard/', ...narratorUrls].join(', ');
+    const genreList = genreUrls.map(u => slugLabelFromPath(u, '/genre/')).join(', ');
+    const authorList = authorUrls.map(u => slugLabelFromPath(u, '/author/')).join(', ');
+    const narratorList = narratorUrls.map(u => slugLabelFromPath(u, '/narrator/')).join(', ');
 
-    const booksList = books
+    const bookSlugs = books
         .filter(b => validUrls.has(`/book/${b.slug}/`))
-        .map(b => `${b.title} | ${b.author} | ${b.narrator || 'N/A'} | ${b.length} -> /book/${b.slug}/`)
-        .join('\n');
+        .map(b => b.slug)
+        .join(', ');
 
     const existingLedgerList = [
-        ...ledgerNews.map(item => `[LIVE ${item.publishedDate || ''}] ${item.id}: ${item.headline}`),
+        ...ledgerNews.slice(0, 40).map(item => `[LIVE ${item.publishedDate || ''}] ${item.id}: ${item.headline}`),
         ...ledgerBacklog.map(item => `[BACKLOG] ${item.id}: ${item.headline}`)
     ].join('\n');
 
@@ -208,17 +208,17 @@ function buildCatalogIndex() {
         '### JOURNAL ESSAYS',
         journalList,
         '',
-        '### QUALIFYING GENRE URLS',
+        '### QUALIFYING GENRE SLUGS (use exact path /genre/<slug>/)',
         genreList,
         '',
-        '### QUALIFYING AUTHOR HUB URLS',
+        '### QUALIFYING AUTHOR SLUGS (use exact path /author/<slug>/)',
         authorList,
         '',
-        '### QUALIFYING NARRATOR HUB URLS',
+        '### QUALIFYING NARRATOR SLUGS (use exact path /narrator/<slug>/ or /narrators/leaderboard/)',
         narratorList,
         '',
-        `### LIVE BOOK CATALOG (${books.length} BOOKS)`,
-        booksList,
+        `### LIVE BOOK SLUGS (${books.length} books — use exact path /book/<slug>/)`,
+        bookSlugs,
         '',
         '### EXISTING & QUEUED LEDGER ITEMS (DO NOT REPEAT)',
         existingLedgerList
