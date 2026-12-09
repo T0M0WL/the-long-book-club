@@ -1,5 +1,34 @@
 [
   {
+    "date": "2026-12-09",
+    "missingBooks": [
+      {
+        "title": "Yesteryear",
+        "author": "Caro Claire Burke",
+        "narrator": "Rebecca Lowman",
+        "approxLength": "11h 15m",
+        "reason": "Topped Spotify's global 2026 audiobook streaming charts following an 11-way publisher auction."
+      },
+      {
+        "title": "A Monsoon Rising",
+        "author": "Thea Guanzon",
+        "narrator": "Cindy Kay",
+        "approxLength": "16h 10m",
+        "reason": "Anticipated epic romantic fantasy sequel driving substantial pre-order buzz across audio platforms this December."
+      }
+    ],
+    "risingSubgenres": [
+      "Tender Fiction & Neo-Traditionalism",
+      "Uncapped Streaming Romantasy",
+      "Full-Cast Public Domain Re-imaginings"
+    ],
+    "industryTopics": [
+      "The Uncapped Streaming Pivot: Can Spotify's 10,000-book Unlimited Catalog topple Audible's credit monopoly?",
+      "Escapism Over Politics: Why post-election listener fatigue drove historic double-digit surges in 40+ hour fantasy",
+      "Recap Gamification: How personalized streaming Wrapped features are becoming prime distribution channels for narrators"
+    ]
+  },
+  {
     "date": "2026-12-08",
     "missingBooks": [
       {
