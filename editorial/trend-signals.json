@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-10",
+    "missingBooks": [
+      {
+        "title": "The Primal Hunter 16",
+        "author": "Zogarth",
+        "narrator": "Travis Baldree",
+        "approxLength": "21h 30m",
+        "reason": "Featured in December 2026 industry release spotlights as a leading progression fantasy and LitRPG audiobook event."
+      },
+      {
+        "title": "Yesteryear",
+        "author": "Caro Claire Burke",
+        "narrator": "Check runtime",
+        "approxLength": "11h 45m",
+        "reason": "Crowned Spotify's global number one audiobook of the year and top US debut in the platform's 2026 Wrapped recap."
+      },
+      {
+        "title": "Countdown Battle of the Bulge",
+        "author": "Chris Wallace",
+        "narrator": "Check runtime",
+        "approxLength": "12h 48m",
+        "reason": "Highlighted across major publisher previews as a premier historical non-fiction audio release for December."
+      }
+    ],
+    "risingSubgenres": [
+      "Full-cast dramatized romantasy",
+      "Free ad-supported streaming audiobooks",
+      "Microgenre tender fiction and cozy escapism"
+    ],
+    "industryTopics": [
+      "YouTube's launch of youtube.com/books and its disruption of library and subscription audio distribution",
+      "The value gap between unlimited streaming catalogues and single-credit ownership models for 30+ hour doorstoppers",
+      "How listener fatigue is prompting record engagement with 40-hour immersive sci-fi and fantasy series"
+    ]
+  },
+  {
     "date": "2026-12-09",
     "missingBooks": [
       {
