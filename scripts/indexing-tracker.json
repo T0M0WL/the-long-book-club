@@ -1,6 +1,6 @@
 {
   "lastAudited": "2026-12-01",
-  "totalSitemapUrls": 1156,
+  "totalSitemapUrls": 1169,
   "totalDiscoveredInGSC": 121,
   "totalUndiscoveredUrls": 123,
   "submittedLog": [
@@ -637,9 +637,47 @@
         "https://thelongbookclub.com/narrator/robin-bowerman/",
         "https://thelongbookclub.com/narrator/toby-longworth/"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "label": "Batch 32 (Day 32 - Ledger Archive, New Author Hubs & Priority New Releases)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/ledger/",
+        "https://thelongbookclub.com/author/fredrik-backman/",
+        "https://thelongbookclub.com/author/casualfarmer/",
+        "https://thelongbookclub.com/book/sunrise-on-the-reaping-suzanne-collins/",
+        "https://thelongbookclub.com/book/beware-of-chicken-casualfarmer/",
+        "https://thelongbookclub.com/book/columbus-day-craig-alanson/",
+        "https://thelongbookclub.com/book/spinning-silver-naomi-novik/",
+        "https://thelongbookclub.com/book/the-golem-and-the-djinni-helene-wecker/",
+        "https://thelongbookclub.com/book/the-toymakers-robert-dinsdale/",
+        "https://thelongbookclub.com/book/once-upon-a-river-diane-setterfield/",
+        "https://thelongbookclub.com/book/the-kingdom-jo-nesbo/",
+        "https://thelongbookclub.com/book/beartown-fredrik-backman/"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "label": "Batch 33 (Day 33 - Remaining Winter Launch Books & Ledger Archive Page 2)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/ledger/page/2/",
+        "https://thelongbookclub.com/book/us-against-you-fredrik-backman/",
+        "https://thelongbookclub.com/book/the-winners-fredrik-backman/",
+        "https://thelongbookclub.com/book/burial-rites-hannah-kent/",
+        "https://thelongbookclub.com/book/the-bronze-horseman-paullina-simons/",
+        "https://thelongbookclub.com/book/the-great-alone-kristin-hannah/",
+        "https://thelongbookclub.com/book/emily-wildes-encyclopaedia-of-faeries-heather-fawcett/",
+        "https://thelongbookclub.com/book/the-pickwick-papers-charles-dickens/",
+        "https://thelongbookclub.com/book/little-women-louisa-may-alcott/",
+        "https://thelongbookclub.com/book/complete-ghost-stories-m-r-james/",
+        "https://thelongbookclub.com/book/complete-stories-edgar-allan-poe/"
+      ],
+      "note": "the-silent-companions-laura-purcell moved to Batch 34 (11 submitted today)"
     }
   ],
-  "nextUpcomingBatch": "Queue complete — ready for fresh GSC audit or Winter Launch book pages",
+  "nextUpcomingBatch": "Batch 34 (Day 34 - Silent Companions, Beware of Chicken Sequels & Ledger Archive Page 3)",
   "batches": {
     "Batch 3 (Day 3 - New Editorial, Shelley Hub & Verified Unindexed Marquee Titles)": [
       "https://thelongbookclub.com/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/",
@@ -1035,8 +1073,44 @@
       "https://thelongbookclub.com/narrator/moira-quirk/",
       "https://thelongbookclub.com/narrator/robin-bowerman/",
       "https://thelongbookclub.com/narrator/toby-longworth/"
+    ],
+    "Batch 32 (Day 32 - Ledger Archive, New Author Hubs & Priority New Releases)": [
+      "https://thelongbookclub.com/ledger/",
+      "https://thelongbookclub.com/author/fredrik-backman/",
+      "https://thelongbookclub.com/author/casualfarmer/",
+      "https://thelongbookclub.com/book/sunrise-on-the-reaping-suzanne-collins/",
+      "https://thelongbookclub.com/book/beware-of-chicken-casualfarmer/",
+      "https://thelongbookclub.com/book/columbus-day-craig-alanson/",
+      "https://thelongbookclub.com/book/spinning-silver-naomi-novik/",
+      "https://thelongbookclub.com/book/the-golem-and-the-djinni-helene-wecker/",
+      "https://thelongbookclub.com/book/the-toymakers-robert-dinsdale/",
+      "https://thelongbookclub.com/book/once-upon-a-river-diane-setterfield/",
+      "https://thelongbookclub.com/book/the-kingdom-jo-nesbo/",
+      "https://thelongbookclub.com/book/beartown-fredrik-backman/"
+    ],
+    "Batch 33 (Day 33 - Remaining Winter Launch Books & Ledger Archive Page 2)": [
+      "https://thelongbookclub.com/ledger/page/2/",
+      "https://thelongbookclub.com/book/us-against-you-fredrik-backman/",
+      "https://thelongbookclub.com/book/the-winners-fredrik-backman/",
+      "https://thelongbookclub.com/book/burial-rites-hannah-kent/",
+      "https://thelongbookclub.com/book/the-bronze-horseman-paullina-simons/",
+      "https://thelongbookclub.com/book/the-great-alone-kristin-hannah/",
+      "https://thelongbookclub.com/book/emily-wildes-encyclopaedia-of-faeries-heather-fawcett/",
+      "https://thelongbookclub.com/book/the-pickwick-papers-charles-dickens/",
+      "https://thelongbookclub.com/book/little-women-louisa-may-alcott/",
+      "https://thelongbookclub.com/book/complete-ghost-stories-m-r-james/",
+      "https://thelongbookclub.com/book/complete-stories-edgar-allan-poe/"
+    ],
+    "Batch 34 (Day 34 - Silent Companions, Beware of Chicken Sequels & Ledger Archive Page 3)": [
+      "https://thelongbookclub.com/book/the-silent-companions-laura-purcell/",
+      "https://thelongbookclub.com/ledger/page/3/",
+      "https://thelongbookclub.com/book/beware-of-chicken-2-casualfarmer/",
+      "https://thelongbookclub.com/book/beware-of-chicken-3-casualfarmer/",
+      "https://thelongbookclub.com/book/beware-of-chicken-4-casualfarmer/",
+      "https://thelongbookclub.com/book/beware-of-chicken-5-casualfarmer/",
+      "https://thelongbookclub.com/book/beware-of-chicken-6-casualfarmer/"
     ]
   },
   "totalIndexedInGSC": 676,
-  "totalRemainingToSubmit": 0
+  "totalRemainingToSubmit": 7
 }

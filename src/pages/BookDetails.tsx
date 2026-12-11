@@ -453,9 +453,78 @@ export const BookDetails = () => {
                         <></>
                     )}
 
-
-
-
+                    {/* Featured in Curated Collection(s) — Bidirectional Hub Links */}
+                    {(() => {
+                        const bookCollections = collections.filter(c => c.bookIds.includes(book.id));
+                        if (bookCollections.length === 0) return null;
+                        return (
+                            <div
+                                style={{
+                                    width: '100%',
+                                    maxWidth: '60ch',
+                                    marginTop: '0.25rem',
+                                    marginBottom: '1.75rem',
+                                    paddingTop: '1.25rem',
+                                    borderTop: '1px solid rgba(44, 81, 67, 0.16)',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'flex-start',
+                                    gap: '0.7rem'
+                                }}
+                            >
+                                <span
+                                    style={{
+                                        fontFamily: 'Inter, sans-serif',
+                                        fontSize: '0.7rem',
+                                        fontWeight: 700,
+                                        letterSpacing: '0.08em',
+                                        textTransform: 'uppercase',
+                                        color: 'var(--color-brand-forrest)',
+                                        opacity: 0.75
+                                    }}
+                                >
+                                    {bookCollections.length === 1
+                                        ? 'Featured in Curated Collection'
+                                        : 'Featured in Curated Collections'}
+                                </span>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
+                                    {bookCollections.map(col => (
+                                        <Link
+                                            key={col.slug}
+                                            to={`/collections/${col.slug}/`}
+                                            style={{
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                gap: '0.4rem',
+                                                padding: '0.45rem 0.95rem',
+                                                borderRadius: '999px',
+                                                border: '1px solid var(--color-brand-forrest)',
+                                                backgroundColor: 'transparent',
+                                                color: 'var(--color-brand-forrest)',
+                                                fontFamily: 'var(--font-serif-accent)',
+                                                fontStyle: 'italic',
+                                                fontSize: '0.92rem',
+                                                lineHeight: 1.25,
+                                                textDecoration: 'none',
+                                                transition: 'background-color 0.2s ease, color 0.2s ease'
+                                            }}
+                                            onMouseEnter={e => {
+                                                e.currentTarget.style.backgroundColor = 'var(--color-brand-forrest)';
+                                                e.currentTarget.style.color = '#ffffff';
+                                            }}
+                                            onMouseLeave={e => {
+                                                e.currentTarget.style.backgroundColor = 'transparent';
+                                                e.currentTarget.style.color = 'var(--color-brand-forrest)';
+                                            }}
+                                        >
+                                            <span>{col.cardTitle || col.title}</span>
+                                            <span aria-hidden="true" style={{ fontStyle: 'normal', fontFamily: 'Inter, sans-serif', fontSize: '0.85em' }}>&rarr;</span>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        );
+                    })()}
                 </div>
             </div>
 

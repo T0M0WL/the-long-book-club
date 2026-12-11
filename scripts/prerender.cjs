@@ -264,10 +264,30 @@ async function prerender() {
         }
     }
 
+    // Pre-parse Curated Collections so book detail pages can emit bidirectional hub links
+    const earlyCollectionsContent = fs.existsSync(COLLECTIONS_FILE) ? fs.readFileSync(COLLECTIONS_FILE, 'utf-8') : '';
+    const bookToCollectionsMap = new Map();
+    if (earlyCollectionsContent) {
+        const cBlocksEarly = extractAllBlocks(earlyCollectionsContent);
+        for (const cb of cBlocksEarly) {
+            const cSlug = extractField(cb, 'slug');
+            const cTitle = extractField(cb, 'cardTitle') || extractField(cb, 'title');
+            const idsMatch = cb.match(/bookIds:\s*\[([^\]]*)\]/);
+            if (cSlug && cTitle && idsMatch) {
+                const ids = [...idsMatch[1].matchAll(/['"](\d+)['"]/g)].map(m => m[1]);
+                for (const bId of ids) {
+                    if (!bookToCollectionsMap.has(bId)) bookToCollectionsMap.set(bId, []);
+                    bookToCollectionsMap.get(bId).push({ slug: cSlug, title: cTitle });
+                }
+            }
+        }
+    }
+
     let bookCount = 0;
     for (const book of allBooks) {
-        const { slug, title, author, description: bookDesc, coverUrl, narrator: bookNarrator, length, genres, affiliateLink, graphicAudioParts, audioPreviewUrl } = book;
+        const { id: bookId, slug, title, author, description: bookDesc, coverUrl, narrator: bookNarrator, length, genres, affiliateLink, graphicAudioParts, audioPreviewUrl } = book;
         const genreRaw = genres.join(', ');
+        const bookCollections = bookToCollectionsMap.get(bookId) || [];
 
         const review = reviewsMap.get(title);
         const narrator = (review && review.narrator) ? review.narrator : bookNarrator;
@@ -305,6 +325,14 @@ async function prerender() {
                     <p style="font-size: 0.85em; font-style: italic; opacity: 0.8; margin-top: 8px;">*Note: Narrators may differ across regional releases and audiobook editions.</p>
                 </div>
                 ` : ''}
+                ` : ''}
+                ${bookCollections.length > 0 ? `
+                <div class="featured-collections" style="margin-top: 20px; padding-top: 12px; border-top: 1px solid #ddd;">
+                    <h3>${bookCollections.length === 1 ? 'Featured in Curated Collection' : 'Featured in Curated Collections'}</h3>
+                    <ul>
+                        ${bookCollections.map(c => `<li><a href="/collections/${c.slug}/">${escapeHtml(c.title)}</a></li>`).join('')}
+                    </ul>
+                </div>
                 ` : ''}
                 ${graphicAudioParts && graphicAudioParts.length > 0 ? `
                 <div class="graphic-audio-editions" style="background: #eef4f1; padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 4px solid #2c5143;">
