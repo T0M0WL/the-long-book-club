@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-12",
+    "missingBooks": [
+      {
+        "title": "The Running Grave",
+        "author": "Robert Galbraith",
+        "narrator": "Robert Glenister",
+        "approxLength": "34h 24m",
+        "reason": "Massive listener surge as BBC One and HBO broadcast the climactic television adaptation of the Chapman Farm investigation."
+      },
+      {
+        "title": "Yesteryear",
+        "author": "Caro Claire Burke",
+        "narrator": "Julia Whelan",
+        "approxLength": "12h 15m",
+        "reason": "Topped Spotify's global 2026 audiobook charts as the breakout debut listen of the year."
+      },
+      {
+        "title": "The Last Days of Vic & Coco",
+        "author": "Taylor Jenkins Reid",
+        "narrator": "Jennifer Beals, Julia Whelan, Edoardo Ballerini, Danny Burstein",
+        "approxLength": "13h 00m",
+        "reason": "Revealed as Spotify's most anticipated multi-cast literary audio release for early 2027."
+      }
+    ],
+    "risingSubgenres": [
+      "Cult Infiltration & Deprogramming Thrillers",
+      "Author-Owned Adaptation Universes",
+      "Microgenre Romance & Tender Fiction"
+    ],
+    "industryTopics": [
+      "Publishers as Screen Producers: Why Big Five In-House Media Arms Change the Economics of Doorstopper Fiction",
+      "The 30-Hour Television Problem: How Multi-Part Dramatisations Struggle to Match the Depth of Audio Epics",
+      "Catalogue Protection in the Video Era: The Battle Over Copyright Enforcement Between Audio Publishers and Streaming Platforms"
+    ]
+  },
+  {
     "date": "2026-12-10",
     "missingBooks": [
       {
