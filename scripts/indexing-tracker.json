@@ -675,9 +675,28 @@
         "https://thelongbookclub.com/book/complete-stories-edgar-allan-poe/"
       ],
       "note": "the-silent-companions-laura-purcell moved to Batch 34 (11 submitted today)"
+    },
+    {
+      "date": "2026-12-12",
+      "label": "Batch 34 (Day 34 - Silent Companions, Beware of Chicken Sequels, Ledger Page 3 & Core Hubs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/the-silent-companions-laura-purcell/",
+        "https://thelongbookclub.com/ledger/page/3/",
+        "https://thelongbookclub.com/book/beware-of-chicken-2-casualfarmer/",
+        "https://thelongbookclub.com/book/beware-of-chicken-3-casualfarmer/",
+        "https://thelongbookclub.com/book/beware-of-chicken-4-casualfarmer/",
+        "https://thelongbookclub.com/book/beware-of-chicken-5-casualfarmer/",
+        "https://thelongbookclub.com/book/beware-of-chicken-6-casualfarmer/",
+        "https://thelongbookclub.com/journal/",
+        "https://thelongbookclub.com/collections/nordic-noir/",
+        "https://thelongbookclub.com/collections/graphic-audio/",
+        "https://thelongbookclub.com/collections/cozy-crime/",
+        "https://thelongbookclub.com/collections/magical-realism/"
+      ]
     }
   ],
-  "nextUpcomingBatch": "Batch 34 (Day 34 - Silent Companions, Beware of Chicken Sequels & Ledger Archive Page 3)",
+  "nextUpcomingBatch": "Queue complete — ready for a fresh GSC Pages CSV export",
   "batches": {
     "Batch 3 (Day 3 - New Editorial, Shelley Hub & Verified Unindexed Marquee Titles)": [
       "https://thelongbookclub.com/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/",
@@ -1101,16 +1120,21 @@
       "https://thelongbookclub.com/book/complete-ghost-stories-m-r-james/",
       "https://thelongbookclub.com/book/complete-stories-edgar-allan-poe/"
     ],
-    "Batch 34 (Day 34 - Silent Companions, Beware of Chicken Sequels & Ledger Archive Page 3)": [
+    "Batch 34 (Day 34 - Silent Companions, Beware of Chicken Sequels, Ledger Page 3 & Core Hubs)": [
       "https://thelongbookclub.com/book/the-silent-companions-laura-purcell/",
       "https://thelongbookclub.com/ledger/page/3/",
       "https://thelongbookclub.com/book/beware-of-chicken-2-casualfarmer/",
       "https://thelongbookclub.com/book/beware-of-chicken-3-casualfarmer/",
       "https://thelongbookclub.com/book/beware-of-chicken-4-casualfarmer/",
       "https://thelongbookclub.com/book/beware-of-chicken-5-casualfarmer/",
-      "https://thelongbookclub.com/book/beware-of-chicken-6-casualfarmer/"
+      "https://thelongbookclub.com/book/beware-of-chicken-6-casualfarmer/",
+      "https://thelongbookclub.com/journal/",
+      "https://thelongbookclub.com/collections/nordic-noir/",
+      "https://thelongbookclub.com/collections/graphic-audio/",
+      "https://thelongbookclub.com/collections/cozy-crime/",
+      "https://thelongbookclub.com/collections/magical-realism/"
     ]
   },
   "totalIndexedInGSC": 676,
-  "totalRemainingToSubmit": 7
+  "totalRemainingToSubmit": 0
 }
