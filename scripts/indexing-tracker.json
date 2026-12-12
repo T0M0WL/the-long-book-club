@@ -1,8 +1,10 @@
 {
-  "lastAudited": "2026-12-01",
+  "lastAudited": "2026-12-12",
   "totalSitemapUrls": 1169,
-  "totalDiscoveredInGSC": 121,
-  "totalUndiscoveredUrls": 123,
+  "totalDiscoveredInGSC": 52,
+  "totalCrawledNotIndexedInGSC": 33,
+  "totalSoft404InGSC": 1,
+  "totalUndiscoveredUrls": 86,
   "submittedLog": [
     {
       "date": "2026-11-03",
@@ -696,7 +698,7 @@
       ]
     }
   ],
-  "nextUpcomingBatch": "Queue complete — ready for a fresh GSC Pages CSV export",
+  "nextUpcomingBatch": "Batch 35 (Day 35 - Dec 12 Audit: Flagship 2026 Hubs & Top Blockbusters)",
   "batches": {
     "Batch 3 (Day 3 - New Editorial, Shelley Hub & Verified Unindexed Marquee Titles)": [
       "https://thelongbookclub.com/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/",
@@ -1133,8 +1135,77 @@
       "https://thelongbookclub.com/collections/graphic-audio/",
       "https://thelongbookclub.com/collections/cozy-crime/",
       "https://thelongbookclub.com/collections/magical-realism/"
+    ],
+    "Batch 35 (Day 35 - Dec 12 Audit: Flagship 2026 Hubs & Top Blockbusters)": [
+      "https://thelongbookclub.com/collections/best-long-books-2026/",
+      "https://thelongbookclub.com/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/",
+      "https://thelongbookclub.com/book/the-calamity-club-kathryn-stockett/",
+      "https://thelongbookclub.com/book/good-people-patmeena-sabit/",
+      "https://thelongbookclub.com/book/the-fires-of-december-brandon-sanderson/",
+      "https://thelongbookclub.com/book/wind-and-truth-brandon-sanderson/",
+      "https://thelongbookclub.com/book/the-final-empire-brandon-sanderson/",
+      "https://thelongbookclub.com/book/the-name-of-the-wind-patrick-rothfuss/",
+      "https://thelongbookclub.com/book/the-wise-mans-fear-patrick-rothfuss/",
+      "https://thelongbookclub.com/book/babel-rf-kuang/",
+      "https://thelongbookclub.com/book/other-worlds-than-these-stephen-king-peter-straub/",
+      "https://thelongbookclub.com/book/children-of-strife-adrian-tchaikovsky/"
+    ],
+    "Batch 36 (Day 36 - Dec 12 Audit: Core Genre Hubs & Blockbuster Fantasy/Romantasy)": [
+      "https://thelongbookclub.com/genre/romance/",
+      "https://thelongbookclub.com/genre/gothic/",
+      "https://thelongbookclub.com/genre/contemporary-fiction/",
+      "https://thelongbookclub.com/genre/military-fantasy/",
+      "https://thelongbookclub.com/genre/low-fantasy/",
+      "https://thelongbookclub.com/genre/first-contact/",
+      "https://thelongbookclub.com/genre/family-drama/",
+      "https://thelongbookclub.com/book/a-clash-of-kings-george-rr-martin/",
+      "https://thelongbookclub.com/book/a-feast-for-crows-george-rr-martin/",
+      "https://thelongbookclub.com/book/house-of-earth-and-blood-sarah-j-maas/",
+      "https://thelongbookclub.com/book/quicksilver-callie-hart/",
+      "https://thelongbookclub.com/book/brimstone-callie-hart/"
+    ],
+    "Batch 37 (Day 37 - Dec 12 Audit: 2026 Long List Never-Submitted Releases & Classics)": [
+      "https://thelongbookclub.com/book/the-disappearers-marlon-james/",
+      "https://thelongbookclub.com/book/american-hagwon-min-jin-lee/",
+      "https://thelongbookclub.com/book/john-of-john-douglas-stuart/",
+      "https://thelongbookclub.com/book/london-falling-patrick-radden-keefe/",
+      "https://thelongbookclub.com/book/the-tapestry-of-fate-shannon-chakraborty/",
+      "https://thelongbookclub.com/book/the-red-winter-cameron-sullivan/",
+      "https://thelongbookclub.com/book/the-finest-hotel-in-kabul-lyse-doucet/",
+      "https://thelongbookclub.com/book/the-boundless-deep-richard-holmes/",
+      "https://thelongbookclub.com/book/alexander-god-king-man-edmund-richardson/",
+      "https://thelongbookclub.com/book/peak-human-johan-norberg/",
+      "https://thelongbookclub.com/book/war-and-peace-leo-tolstoy/",
+      "https://thelongbookclub.com/book/ulysses-james-joyce/"
+    ],
+    "Batch 38 (Day 38 - Dec 12 Audit: High-Demand Sci-Fi, Fantasy & Historical Marathons)": [
+      "https://thelongbookclub.com/book/outlander-diana-gabaldon/",
+      "https://thelongbookclub.com/book/hyperion-dan-simmons/",
+      "https://thelongbookclub.com/book/stranger-in-a-strange-land-robert-a-heinlein/",
+      "https://thelongbookclub.com/book/the-sword-of-kaigen-ml-wang/",
+      "https://thelongbookclub.com/book/he-who-fights-with-monsters-12-shirtaloon-travis-deverell/",
+      "https://thelongbookclub.com/book/the-atlas-paradox-olivie-blake/",
+      "https://thelongbookclub.com/book/the-atlas-complex-olivie-blake/",
+      "https://thelongbookclub.com/book/the-first-fifteen-lives-of-harry-august-claire-north/",
+      "https://thelongbookclub.com/book/pandoras-star-peter-f-hamilton/",
+      "https://thelongbookclub.com/book/polostan-neal-stephenson/",
+      "https://thelongbookclub.com/book/the-peripheral-william-gibson/",
+      "https://thelongbookclub.com/book/bleak-house-charles-dickens/"
+    ],
+    "Batch 39 (Day 39 - Dec 12 Audit Final Cleanup: Remaining Books, Authors & Narrators)": [
+      "https://thelongbookclub.com/book/the-complete-chronicles-of-narnia-the-classic-bbc-radio-4-full-cast-dramatisations-c-s-lewis/",
+      "https://thelongbookclub.com/book/2666-roberto-bolao/",
+      "https://thelongbookclub.com/book/peter-the-great-robert-k-massie/",
+      "https://thelongbookclub.com/book/caledonian-road-andrew-ohagan/",
+      "https://thelongbookclub.com/book/priest-of-crowns-peter-mclean/",
+      "https://thelongbookclub.com/book/sidetracked-henning-mankell/",
+      "https://thelongbookclub.com/author/callie-hart/",
+      "https://thelongbookclub.com/author/domagoj-kurmaic/",
+      "https://thelongbookclub.com/author/zogarth/",
+      "https://thelongbookclub.com/narrator/january-lavoy/",
+      "https://thelongbookclub.com/narrator/andrew-cullum/"
     ]
   },
-  "totalIndexedInGSC": 676,
-  "totalRemainingToSubmit": 0
+  "totalIndexedInGSC": 1106,
+  "totalRemainingToSubmit": 59
 }

@@ -1670,6 +1670,8 @@ async function prerender() {
   Redirect 301 /author/jo-nesb/ /author/jo-nesbo/
   Redirect 301 /author/samuel-bjrk /author/samuel-bjork/
   Redirect 301 /author/samuel-bjrk/ /author/samuel-bjork/
+  Redirect 301 /author/bryce-o /author/bryce-oconnor-luke-chmilenko/
+  Redirect 301 /author/bryce-o/ /author/bryce-oconnor-luke-chmilenko/
 
   # Prevent missing static assets from falling back to index.html (return clean 404 instead of HTML)
   RewriteCond %{REQUEST_URI} ^/(assets|covers)/ [NC]
