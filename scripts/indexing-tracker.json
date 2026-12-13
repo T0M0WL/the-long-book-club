@@ -696,9 +696,28 @@
         "https://thelongbookclub.com/collections/cozy-crime/",
         "https://thelongbookclub.com/collections/magical-realism/"
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "label": "Batch 35 (Day 35 - Dec 12 Audit: Flagship 2026 Hubs & Top Blockbusters)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/collections/best-long-books-2026/",
+        "https://thelongbookclub.com/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/",
+        "https://thelongbookclub.com/book/the-calamity-club-kathryn-stockett/",
+        "https://thelongbookclub.com/book/good-people-patmeena-sabit/",
+        "https://thelongbookclub.com/book/the-fires-of-december-brandon-sanderson/",
+        "https://thelongbookclub.com/book/wind-and-truth-brandon-sanderson/",
+        "https://thelongbookclub.com/book/the-final-empire-brandon-sanderson/",
+        "https://thelongbookclub.com/book/the-name-of-the-wind-patrick-rothfuss/",
+        "https://thelongbookclub.com/book/the-wise-mans-fear-patrick-rothfuss/",
+        "https://thelongbookclub.com/book/babel-rf-kuang/",
+        "https://thelongbookclub.com/book/other-worlds-than-these-stephen-king-peter-straub/"
+      ],
+      "note": "children-of-strife-adrian-tchaikovsky moved to Batch 36 due to GSC daily quota (11 submitted today)"
     }
   ],
-  "nextUpcomingBatch": "Batch 35 (Day 35 - Dec 12 Audit: Flagship 2026 Hubs & Top Blockbusters)",
+  "nextUpcomingBatch": "Batch 36 (Day 36 - Dec 12 Audit: Core Genre Hubs & Blockbuster Fantasy/Romantasy)",
   "batches": {
     "Batch 3 (Day 3 - New Editorial, Shelley Hub & Verified Unindexed Marquee Titles)": [
       "https://thelongbookclub.com/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/",
@@ -1147,10 +1166,11 @@
       "https://thelongbookclub.com/book/the-name-of-the-wind-patrick-rothfuss/",
       "https://thelongbookclub.com/book/the-wise-mans-fear-patrick-rothfuss/",
       "https://thelongbookclub.com/book/babel-rf-kuang/",
-      "https://thelongbookclub.com/book/other-worlds-than-these-stephen-king-peter-straub/",
-      "https://thelongbookclub.com/book/children-of-strife-adrian-tchaikovsky/"
+      "https://thelongbookclub.com/book/other-worlds-than-these-stephen-king-peter-straub/"
     ],
     "Batch 36 (Day 36 - Dec 12 Audit: Core Genre Hubs & Blockbuster Fantasy/Romantasy)": [
+      "https://thelongbookclub.com/journal/dune-part-three-books-in-order-how-the-films-map-to-frank-herberts-audiobooks/",
+      "https://thelongbookclub.com/book/children-of-strife-adrian-tchaikovsky/",
       "https://thelongbookclub.com/genre/romance/",
       "https://thelongbookclub.com/genre/gothic/",
       "https://thelongbookclub.com/genre/contemporary-fiction/",
@@ -1160,9 +1180,7 @@
       "https://thelongbookclub.com/genre/family-drama/",
       "https://thelongbookclub.com/book/a-clash-of-kings-george-rr-martin/",
       "https://thelongbookclub.com/book/a-feast-for-crows-george-rr-martin/",
-      "https://thelongbookclub.com/book/house-of-earth-and-blood-sarah-j-maas/",
-      "https://thelongbookclub.com/book/quicksilver-callie-hart/",
-      "https://thelongbookclub.com/book/brimstone-callie-hart/"
+      "https://thelongbookclub.com/book/house-of-earth-and-blood-sarah-j-maas/"
     ],
     "Batch 37 (Day 37 - Dec 12 Audit: 2026 Long List Never-Submitted Releases & Classics)": [
       "https://thelongbookclub.com/book/the-disappearers-marlon-james/",
@@ -1193,6 +1211,7 @@
       "https://thelongbookclub.com/book/bleak-house-charles-dickens/"
     ],
     "Batch 39 (Day 39 - Dec 12 Audit Final Cleanup: Remaining Books, Authors & Narrators)": [
+      "https://thelongbookclub.com/book/brimstone-callie-hart/",
       "https://thelongbookclub.com/book/the-complete-chronicles-of-narnia-the-classic-bbc-radio-4-full-cast-dramatisations-c-s-lewis/",
       "https://thelongbookclub.com/book/2666-roberto-bolao/",
       "https://thelongbookclub.com/book/peter-the-great-robert-k-massie/",
@@ -1204,8 +1223,11 @@
       "https://thelongbookclub.com/author/zogarth/",
       "https://thelongbookclub.com/narrator/january-lavoy/",
       "https://thelongbookclub.com/narrator/andrew-cullum/"
+    ],
+    "Batch 40 (Day 40 - Queue Spillover)": [
+      "https://thelongbookclub.com/book/quicksilver-callie-hart/"
     ]
   },
   "totalIndexedInGSC": 1106,
-  "totalRemainingToSubmit": 59
+  "totalRemainingToSubmit": 49
 }
