@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-13",
+    "missingBooks": [
+      {
+        "title": "The Nvidia Way: Jensen Huang and the Making of a Tech Giant",
+        "author": "Tae Kim",
+        "narrator": "Michael Braun",
+        "approxLength": "11h 45m",
+        "reason": "Featured prominently across December non-fiction releases following heightened interest in AI infrastructure and corporate history."
+      },
+      {
+        "title": "The Djinn Waits a Hundred Years",
+        "author": "Shubnum Khan",
+        "narrator": "Soneela Nankani",
+        "approxLength": "11h 22m",
+        "reason": "Selected for Booklist's Editors' Choice Adult Audio list as a premier gothic magical realism debut."
+      },
+      {
+        "title": "North Is the Night",
+        "author": "Emily Rath",
+        "narrator": "Emily Lawrence and Khaya Fraites",
+        "approxLength": "17h 10m",
+        "reason": "Buzzing across winter fantasy charts as a long-format Scandinavian-inspired mythological romantasy."
+      }
+    ],
+    "risingSubgenres": [
+      "Multigenerational Magical Realism",
+      "Author-Narrated Megabiographies",
+      "Silicon Valley Corporate Epics"
+    ],
+    "industryTopics": [
+      "Stream-to-Screen Synergy: How Prestige Television Premieres Trigger Backlist Audiobook Resurgences",
+      "The 40-Hour Memoir: Why Listeners Are Flocking to Uncut, Intimate Celebrity Self-Narration",
+      "Catalog Caps vs. Doorstoppers: How Streaming Tier Limits Collide with Epic-Length Listening"
+    ]
+  },
+  {
     "date": "2026-12-12",
     "missingBooks": [
       {
