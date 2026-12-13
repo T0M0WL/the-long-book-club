@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-12",
+    "missingBooks": [
+      {
+        "title": "The Primal Hunter 16",
+        "author": "Zogarth",
+        "narrator": "Travis Baldree",
+        "approxLength": "20h 09m",
+        "reason": "The sixteenth 20-hour instalment of the hit system apocalypse saga dropped on Audible this week."
+      },
+      {
+        "title": "The Last Days of Vic & Coco",
+        "author": "Taylor Jenkins Reid",
+        "narrator": "Jennifer Beals, Julia Whelan, Edoardo Ballerini, Danny Burstein",
+        "approxLength": "TBA",
+        "reason": "Showcased by Spotify Editors as their headline 2027 anticipation pick with a star-studded full ensemble."
+      },
+      {
+        "title": "The Apothecary Diaries, Vol. 1",
+        "author": "Natsu Hyuuga",
+        "narrator": "TBA",
+        "approxLength": "TBA",
+        "reason": "RBmedia and J-Novel Club announced the official English audiobook adaptation for the celebrated palace mystery light novel."
+      }
+    ],
+    "risingSubgenres": [
+      "System Apocalypse & Progression LitRPG",
+      "Full-Cast Ensemble Dramatisations",
+      "Court Intrigue & Historical Asian Mysteries"
+    ],
+    "industryTopics": [
+      "Streaming discovery vs. credit economics: How YouTube Books and Spotify Audiobooks+ challenge the traditional single-credit model",
+      "The audio-first explosion: Indie progression authors bypassing print delays to build multi-million audio-first franchises",
+      "Full-cast second editions: Re-recording monolithic fantasy series with full casts to capture fresh generations of listeners"
+    ]
+  },
+  {
     "date": "2026-12-10",
     "missingBooks": [
       {
