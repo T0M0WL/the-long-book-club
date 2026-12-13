@@ -13671,6 +13671,25 @@ export const baseBooks: Book[] = [
         affiliateLink: "https://www.amazon.co.uk/dp/B0HTCGRW3D?tag=thelongbookclub-21",
         relatedBookIds: ["343", "169", "342", "330", "166", "717"],
         series: "The Primal Hunter"
+    },
+    {
+        id: "721",
+        firstPublished: 2003,
+        slug: "dreamer-of-dune-brian-herbert",
+        title: "Dreamer of Dune: The Biography of Frank Herbert",
+        author: "Brian Herbert",
+        narrator: "Scott Brick",
+        coverUrl: "/covers/dreamer-of-dune-brian-herbert.jpg",
+        length: "19h 24m",
+        lengthHours: 19.4,
+        genre: ["Biography", "Non-Fiction", "Memoir", "Science Fiction", "History"],
+        description: "Written by his eldest son Brian Herbert, this intimate nineteen-hour biography traces Frank Herbert's turbulent path from Pacific Northwest poverty and twenty publisher rejections to the creation of Dune.",
+        cardOverview: "19 hours inside Frank Herbert's life, from poverty and twenty rejections to Dune's triumph, read by Scott Brick.",
+        teaserTitle: "Can a Son Tell the Unvarnished Truth?",
+        teaser: "Family biographies often soften the sharp edges, so does Brian Herbert's nineteen-hour portrait with Scott Brick behind the mic stay candid enough to justify a credit? Read our full review and Soundcheck to see our verdict.",
+        audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/7e/f3/757ef3a1-74d4-c1f8-8af2-0989a8ce899b/mzaf_16414935177156316355.std.aac.p.m4a',
+        affiliateLink: "https://www.amazon.co.uk/dp/B0CLDV87Q4?tag=thelongbookclub-21",
+        relatedBookIds: ["20", "68", "69", "2", "4", "16"]
     }
 ];
 

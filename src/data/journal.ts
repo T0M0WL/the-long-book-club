@@ -111,6 +111,16 @@ Fifteen hundred years after the God Emperor's reign, [Heretics of Dune](/book/he
 5. **[Heretics of Dune](/book/heretics-of-dune-frank-herbert/)** (Book 5, 1984 — *18h 4m*) — A new galactic era led by the Bene Gesserit.
 6. **[Chapterhouse: Dune](/book/chapterhouse-dune-frank-herbert/)** (Book 6, 1985 — *16h 42m*) — Frank Herbert's final *Dune* novel.
 
+
+---
+
+
+## Bonus Listen: The 19-Hour Biography of Frank Herbert
+
+Once you have spent dozens of hours on Arrakis, there is one more essential companion listen worth queuing up: **[Dreamer of Dune: The Biography of Frank Herbert](/book/dreamer-of-dune-brian-herbert/)** (19h 24m). Written by his eldest son Brian Herbert and narrated by longtime *Dune* voice [Scott Brick](/narrator/scott-brick/), it traces how an eccentric Pacific Northwest journalist obsessed with Oregon sand dunes survived twenty publisher rejections before an auto-manual press took a chance on *Dune* in 1965. It is also featured in our [Long Life Stories](/collections/long-life-stories/) biography collection.
+
+[Book: dreamer-of-dune-brian-herbert]
+
 Ready to start your own desert marathon? Browse all six full reviews and narrator Soundchecks on our [Frank Herbert](/author/frank-herbert/) author page, or explore more sprawling galactic sagas in our [Space Opera](/collections/space-opera/) collection.`
     },
     {

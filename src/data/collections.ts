@@ -396,7 +396,7 @@ export const collections: Collection[] = [
         editorialHeading: 'The Weight of History',
         editorialIntro: 'Great biographies require time to capture the messy, triumphs and catastrophic flaws of monumental figures. Anchored by Robert Caro’s legendary masterpiece [The Power Broker](/book/the-power-broker-robert-a-caro/) and Ron Chernow’s definitive portraits, these 30-to-66-hour audiobooks reveal how visionaries reshape civilizations. Master narrators like Robertson Dean give these historical epics the urgency of living drama.',
         description: 'Dive deep into the lives of history\'s most influential and complex figures. Massive, authoritative biographies delivering 25 to 60+ hours of captivating life journeys.',
-        bookIds: ['2', '4', '16', '18', '33', '34', '106', '119'],
+        bookIds: ['721', '2', '4', '16', '18', '33', '34', '106', '119'],
         topGraphic: '/assets/Collections-Cards-Gfx/cc2-long-life-stories-gfx.gif'
     },
     {
