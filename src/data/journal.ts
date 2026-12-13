@@ -16,6 +16,94 @@ export const stagedJournalPosts: JournalPost[] = [];
 
 export const journalPosts: JournalPost[] = [
     {
+        id: '1797180000000',
+        slug: 'dune-part-three-books-in-order-how-the-films-map-to-frank-herberts-audiobooks',
+        title: "Dune: Part Three and the Books in Order: How Denis Villeneuve's Films Map to Frank Herbert's 100-Hour Audio Saga",
+        date: '2026-12-13',
+        author: 'The Long Book Club',
+        coverUrl: '/assets/journal/Dune-Part-Three-Listening-Guide.jpg',
+        excerpt: "Ahead of Dune: Part Three's December 18 cinema release, we clear up the biggest misconception about Denis Villeneuve's trilogy, map all three films to Frank Herbert's original novels, and lay out the complete 100-hour audiobook listening order from Arrakis to Chapterhouse.",
+        tags: ["Dune", "Science Fiction", "Space Opera", "Screen Adaptations", "Listening Guides", "Frank Herbert"],
+        content: `With Denis Villeneuve's *Dune: Part Three* landing in cinemas on **December 18, 2026**, one question keeps popping up among moviegoers and audiobook listeners alike: is this third film just the final third of Frank Herbert's first novel?
+
+It is an easy mistake to make. Because Warner Bros. titled the trilogy *Part One*, *Part Two*, and *Part Three*, plenty of casual fans assume the 1965 classic was carved into three movies. In reality, *Part One* and *Part Two* already completed the entire first book. ***Dune: Part Three* adapts Book 2, [Dune Messiah](/book/dune-messiah-frank-herbert/)**, jumping ahead years after the Battle of Arrakeen to chronicle the tragic fallout of Paul Atreides's reign as Emperor.
+
+Even better for audiobook listeners, Villeneuve's trilogy only covers the first two volumes of [Frank Herbert](/author/frank-herbert/)'s six-book original saga, which totals **100 hours and 25 minutes** on audio. Whether you want to squeeze in *Dune Messiah* before walking into the cinema this week or figure out exactly where to press play once the credits roll, here is how every film maps to the audiobooks.
+
+
+---
+
+
+## At a Glance: How the Dune Movies Map to the Audiobooks
+
+| Screen Release | Source Novel | Published | Audiobook Runtime | Lead Narrators |
+| :--- | :--- | :--- | :--- | :--- |
+| ***Dune: Part One* (2021)** | [Dune](/book/dune-frank-herbert/) (First Half) | 1965 | 21h 2m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/), Full Cast |
+| ***Dune: Part Two* (2024)** | [Dune](/book/dune-frank-herbert/) (Second Half) | 1965 | 21h 2m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/), Full Cast |
+| ***Dune: Part Three* (Dec 18, 2026)** | [Dune Messiah](/book/dune-messiah-frank-herbert/) (Book 2) | 1969 | 9h 7m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/), Full Cast |
+| *Beyond Villeneuve's Trilogy* | [Children of Dune](/book/children-of-dune-frank-herbert/) (Book 3) | 1976 | 19h 42m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/), Full Cast |
+| *Beyond Villeneuve's Trilogy* | [God Emperor of Dune](/book/god-emperor-of-dune-frank-herbert/) (Book 4) | 1981 | 15h 48m | [Simon Vance](/narrator/simon-vance/) (Solo) |
+| *Beyond Villeneuve's Trilogy* | [Heretics of Dune](/book/heretics-of-dune-frank-herbert/) (Book 5) | 1984 | 18h 4m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/) |
+| *Beyond Villeneuve's Trilogy* | [Chapterhouse: Dune](/book/chapterhouse-dune-frank-herbert/) (Book 6) | 1985 | 16h 42m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/), Katherine Kellgren |
+
+
+---
+
+
+## 1. *Part One* and *Part Two* Complete Book 1: *Dune* (21h 2m)
+
+Villeneuve's first two films divide Herbert's 1965 landmark [Dune](/book/dune-frank-herbert/) right down the middle:
+
+- ***Dune: Part One* (2021)** covers the arrival of House Atreides on Arrakis, the Harkonnen betrayal, Duke Leto's fall, and Paul and Jessica's escape into the deep desert, ending with Paul's knife duel against Jamis.
+- ***Dune: Part Two* (2024)** adapts the second half of the novel, following Paul's rise among the Fremen as Muad'Dib, his bond with Chani, the sandworm war against the Harkonnens, and his duel with Feyd-Rautha to claim the imperial throne.
+
+If you have only seen the films, listening to [Dune](/book/dune-frank-herbert/) is still a revelation. Villeneuve deliberately trimmed several major book threads (including Thufir Hawat's Harkonnen captivity, the full political dinner scene on Arrakis, and Princess Irulan's historical chapter epigraphs) to keep the films lean and visual. In the 21-hour audio edition, Herbert's dense internal monologues, feudal scheming, and desert ecology unfold in full, anchored by [Simon Vance](/narrator/simon-vance/) and [Scott Brick](/narrator/scott-brick/) alongside a supporting voice cast.
+
+
+---
+
+
+## 2. What *Dune: Part Three* Actually Adapts: *Dune Messiah* (9h 7m)
+
+Opening in cinemas on December 18, 2026, *Dune: Part Three* shifts into **Book 2: [Dune Messiah](/book/dune-messiah-frank-herbert/)**. Rather than a sweeping desert war epic, Herbert wrote *Dune Messiah* as a tighter, darker political thriller designed to dismantle the heroic myth audiences embraced in Book 1.
+
+Set years after Paul Atreides seizes the Golden Lion Throne, the story finds Emperor Muad'Dib trapped by the very religious crusade unleashed in his name. Returning stars Timothée Chalamet, Zendaya, Florence Pugh, Rebecca Ferguson, Javier Bardem, Anya Taylor-Joy, and Jason Momoa are joined by Robert Pattinson as Scytale, a shapeshifting Tleilaxu Face Dancer at the heart of a conspiracy uniting the Bene Gesserit, the Spacing Guild, and the Bene Tleilax against Paul's rule.
+
+Here is the best practical detail for audiobook fans: **at 9 hours and 7 minutes, [Dune Messiah](/book/dune-messiah-frank-herbert/) is the shortest novel in the entire saga.** While *Dune* takes a couple of weeks of commuting to finish, you can comfortably listen to *Dune Messiah* in four or five days ahead of seeing *Part Three* this weekend, or queue it up right afterward to compare Herbert's bleak, intimate palace intrigue against Villeneuve's screen finale.
+
+
+---
+
+
+## 3. Where to Go After *Dune: Part Three* (Books 3 to 6)
+
+Villeneuve has consistently framed *Part Three* as the close of his Paul Atreides trilogy. On audio, however, the story still has **more than 70 hours left to run** across four extraordinary follow-ups. Depending on how deep into Arrakis you want to go, there are three natural listening checkpoints:
+
+### Checkpoint A: Finish the Original Arrakis Trilogy (Book 3)
+Pick up [Children of Dune](/book/children-of-dune-frank-herbert/) (19h 42m) immediately after *Dune Messiah*. Centered on Paul's prescient twin children, Leto II and Ghanima, and their aunt Alia's dangerous regency, it resolves the political and family arcs launched in Book 1 and gives you a deeply satisfying trilogy ending.
+
+### Checkpoint B: Reach Herbert's Wildest Philosophical Peak (Book 4)
+If you want to experience the boldest, strangest pivot in classic [Science Fiction](/genre/science-fiction/), keep going into [God Emperor of Dune](/book/god-emperor-of-dune-frank-herbert/) (15h 48m). Jumping 3,500 years forward, it follows Leto II as an immortal human-sandworm hybrid enforcing galactic stagnation to secure humanity's long-term survival. Notably, this volume drops the rotating cast in favour of a **solo performance by [Simon Vance](/narrator/simon-vance/)**, turning Leto's dark humour and philosophical monologues into one of the most memorable listens in our [Space Opera](/collections/space-opera/) collection.
+
+### Checkpoint C: Complete the Full 100-Hour Frank Herbert Canon (Books 5 & 6)
+Fifteen hundred years after the God Emperor's reign, [Heretics of Dune](/book/heretics-of-dune-frank-herbert/) (18h 4m) and [Chapterhouse: Dune](/book/chapterhouse-dune-frank-herbert/) (16h 42m) widen the canvas across the scattered galaxy, putting the Bene Gesserit Sisterhood front and centre against the returning Honored Matres. Together with Books 1 to 4, they complete every word Frank Herbert published in the *Dune* universe.
+
+
+---
+
+
+## The Complete Frank Herbert *Dune* Audiobook Listening Order (100h 25m)
+
+1. **[Dune](/book/dune-frank-herbert/)** (Book 1, 1965 — *21h 2m*) — Adapted as *Dune: Part One* (2021) and *Dune: Part Two* (2024).
+2. **[Dune Messiah](/book/dune-messiah-frank-herbert/)** (Book 2, 1969 — *9h 7m*) — Adapted as *Dune: Part Three* (December 18, 2026).
+3. **[Children of Dune](/book/children-of-dune-frank-herbert/)** (Book 3, 1976 — *19h 42m*) — The direct continuation after Villeneuve's trilogy.
+4. **[God Emperor of Dune](/book/god-emperor-of-dune-frank-herbert/)** (Book 4, 1981 — *15h 48m*) — The 3,500-year leap, solo-narrated by [Simon Vance](/narrator/simon-vance/).
+5. **[Heretics of Dune](/book/heretics-of-dune-frank-herbert/)** (Book 5, 1984 — *18h 4m*) — A new galactic era led by the Bene Gesserit.
+6. **[Chapterhouse: Dune](/book/chapterhouse-dune-frank-herbert/)** (Book 6, 1985 — *16h 42m*) — Frank Herbert's final *Dune* novel.
+
+Ready to start your own desert marathon? Browse all six full reviews and narrator Soundchecks on our [Frank Herbert](/author/frank-herbert/) author page, or explore more sprawling galactic sagas in our [Space Opera](/collections/space-opera/) collection.`
+    },
+    {
         id: '1796343000000',
         slug: 'hibernation-listening-why-long-winter-books-are-made-for-20-hour-audiobooks',
         title: "Hibernation Listening: Why Long Winter Books Are Made for 20-Hour Audiobooks",
