@@ -121,6 +121,22 @@ Once you have spent dozens of hours on Arrakis, there is one more essential comp
 
 [Book: dreamer-of-dune-brian-herbert]
 
+
+---
+
+
+## Expanded Universe & TV Tie-In: The *Great Schools of Dune* Prequel Trilogy (61 Hours)
+
+Beyond Frank Herbert's six original novels, his son **Brian Herbert** and co-author **Kevin J. Anderson** have written more than a dozen expanded-universe *Dune* prequels and sequels spanning millennia of galactic history. While their style is brisker and more action-driven than Frank's dense philosophical prose, we recommend tackling them **after** you have experienced Frank Herbert's core books.
+
+If you want the best prequel entry point right now, start with the **Great Schools of Dune** trilogy, set 10,000 years before *Dune* and read across nearly **61 hours** by [Scott Brick](/narrator/scott-brick/). Book 1, [Sisterhood of Dune](/book/sisterhood-of-dune-brian-herbert-kevin-j-anderson/), is the direct inspiration behind HBO and Sky's ***Dune: Prophecy*** television series, tracing the origins of the Bene Gesserit, the Mentats, and the Spacing Guild Navigators:
+
+[Book: sisterhood-of-dune-brian-herbert-kevin-j-anderson]
+
+[Book: mentats-of-dune-brian-herbert-kevin-j-anderson]
+
+[Book: navigators-of-dune-brian-herbert-kevin-j-anderson]
+
 Ready to start your own desert marathon? Browse all six full reviews and narrator Soundchecks on our [Frank Herbert](/author/frank-herbert/) author page, or explore more sprawling galactic sagas in our [Space Opera](/collections/space-opera/) collection.`
     },
     {

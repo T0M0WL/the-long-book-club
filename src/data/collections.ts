@@ -207,7 +207,7 @@ export const collections: Collection[] = [
         editorialHeading: 'The Grandest Canvas in Sci-Fi',
         editorialIntro: 'Space opera demands grand scale and marathon commitment. From the geopolitical grit of James S.A. Corey’s [Leviathan Wakes](/book/leviathan-wakes-james-sa-corey/) to Peter F. Hamilton’s commonwealth sagas, these productions build living universes. Anchored by legendary voices like Jefferson Mays and John Lee, they turn massive cosmic conflicts and hard-science mysteries into effortless, addictive marathons.',
         description: 'Colossal starfleets, warring interstellar dynasties, sentient warships, and ancient alien mysteries. Grand sci-fi canvases delivering 190+ hours of premier credit-worthy listening.',
-        bookIds: ['718', '64', '62', '206', '207', '208', '209', '210', '211', '212', '213'],
+        bookIds: ['722', '718', '64', '62', '206', '207', '208', '209', '210', '211', '212', '213'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Coral-Red.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/space-opera-icon.svg',
         iconColor: '#c0c39a',
