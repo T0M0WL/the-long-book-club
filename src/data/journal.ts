@@ -137,6 +137,22 @@ If you want the best prequel entry point right now, start with the **Great Schoo
 
 [Book: navigators-of-dune-brian-herbert-kevin-j-anderson]
 
+
+---
+
+
+## Direct Lead-In to *Dune: Part One*: *The Caladan Trilogy* (54 Hours)
+
+If you want a prequel set right next to Denis Villeneuve's films rather than 10,000 years earlier, Brian Herbert and Kevin J. Anderson's **Caladan Trilogy** (also narrated by [Scott Brick](/narrator/scott-brick/)) takes place during the **single year directly before *Dune* begins**. Focusing in turn on Duke Leto, Lady Jessica, and young Paul Atreides on their stormy ocean homeworld of Caladan, these three books lead straight into the opening scenes of *Dune: Part One*:
+
+[Book: dune-the-duke-of-caladan-brian-herbert-kevin-j-anderson]
+
+[Book: dune-the-lady-of-caladan-brian-herbert-kevin-j-anderson]
+
+[Book: dune-the-heir-of-caladan-brian-herbert-kevin-j-anderson]
+
+*(Want the big-picture chronological map of the entire expanded universe? In-universe order runs: **Legends of Dune** [10,000 years before Dune] → **Great Schools of Dune** [the Dune: Prophecy era above] → **Prelude to Dune** [35 years before Dune] → **The Caladan Trilogy** [1 year before Dune, above] → **Frank Herbert's 6 Original Novels** → Brian Herbert & Kevin J. Anderson's 2-book conclusion, Hunters of Dune and Sandworms of Dune. As always, we recommend listening to Frank Herbert's core six first!)*
+
 Ready to start your own desert marathon? Browse all six full reviews and narrator Soundchecks on our [Frank Herbert](/author/frank-herbert/) author page, or explore more sprawling galactic sagas in our [Space Opera](/collections/space-opera/) collection.`
     },
     {
