@@ -2,7 +2,18 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ledgerNewsItems } from '../data/ledgerNews';
 import { GoogleFavoritesLink } from './GoogleFavoritesLink';
-import { LedgerRichParagraph } from './LedgerRichParagraph';
+
+/**
+ * Strips inline Markdown links [label](/url/) and raw HTML <a> tags to clean plain text
+ * so homepage kiosk cards display a crisp, non-competing 3-line preview.
+ */
+function toPlainPreviewText(raw: string): string {
+    return raw
+        .replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, '$1')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
 
 export const LongBookLedger: React.FC = () => {
     const [pageIndex, setPageIndex] = useState(0);
@@ -88,132 +99,131 @@ export const LongBookLedger: React.FC = () => {
                 />
             </div>
 
-            {/* 3-Column News Grid */}
+            {/* 3-Column Kiosk Preview Grid */}
             <div
                 style={{
                     display: 'grid',
                     gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
                     gap: 'clamp(2.5rem, 5vw, 4.25rem)',
-                    alignItems: 'start'
+                    alignItems: 'stretch'
                 }}
             >
-                {visibleItems.map(item => (
-                    <article
-                        key={item.id}
-                        style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'flex-start',
-                            textAlign: 'left'
-                        }}
-                    >
-                        {/* 1. Category Tag in Green Lozenge */}
-                        <span
+                {visibleItems.map(item => {
+                    const ledgerTarget = `/ledger/#${item.id}`;
+                    const plainPreview = toPlainPreviewText(item.paragraph);
+                    return (
+                        <article
+                            key={item.id}
                             style={{
-                                display: 'inline-block',
-                                backgroundColor: 'var(--color-brand-forrest)',
-                                color: '#ffffff',
-                                fontFamily: 'Inter, sans-serif',
-                                fontSize: '0.68rem',
-                                fontWeight: 700,
-                                letterSpacing: '0.06em',
-                                textTransform: 'uppercase',
-                                padding: '0.35rem 0.85rem',
-                                borderRadius: '9999px',
-                                marginBottom: '1.25rem'
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'flex-start',
+                                textAlign: 'left',
+                                height: '100%'
                             }}
                         >
-                            {item.categoryTag}
-                        </span>
+                            {/* 1. Category Tag in Green Lozenge */}
+                            <span
+                                style={{
+                                    display: 'inline-block',
+                                    backgroundColor: 'var(--color-brand-forrest)',
+                                    color: '#ffffff',
+                                    fontFamily: 'Inter, sans-serif',
+                                    fontSize: '0.68rem',
+                                    fontWeight: 700,
+                                    letterSpacing: '0.06em',
+                                    textTransform: 'uppercase',
+                                    padding: '0.35rem 0.85rem',
+                                    borderRadius: '9999px',
+                                    marginBottom: '1.15rem'
+                                }}
+                            >
+                                {item.categoryTag}
+                            </span>
 
-                        {/* 2. Headline in Lora Italic */}
-                        <h3
-                            style={{
-                                fontFamily: 'Lora, Georgia, serif',
-                                fontStyle: 'italic',
-                                fontWeight: 400,
-                                fontSize: 'clamp(1.65rem, 2.2vw, 1.95rem)',
-                                lineHeight: 1.2,
-                                letterSpacing: '-0.03em',
-                                color: 'var(--color-brand-forrest)',
-                                margin: '0 0 0.85rem 0'
-                            }}
-                        >
-                            {item.headline}
-                        </h3>
+                            {/* 2. Headline in Lora Italic (Links to full dispatch in /ledger/) */}
+                            <h3
+                                style={{
+                                    fontFamily: 'Lora, Georgia, serif',
+                                    fontStyle: 'italic',
+                                    fontWeight: 400,
+                                    fontSize: 'clamp(1.6rem, 2.15vw, 1.9rem)',
+                                    lineHeight: 1.2,
+                                    letterSpacing: '-0.03em',
+                                    color: 'var(--color-brand-forrest)',
+                                    margin: '0 0 0.8rem 0'
+                                }}
+                            >
+                                <Link
+                                    to={ledgerTarget}
+                                    style={{
+                                        color: 'inherit',
+                                        textDecoration: 'none',
+                                        transition: 'color 0.2s ease'
+                                    }}
+                                    onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-brand-coral)')}
+                                    onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-brand-forrest)')}
+                                >
+                                    {item.headline}
+                                </Link>
+                            </h3>
 
-                        {/* 3. Date in Lozenge with Keyline */}
-                        <div
-                            style={{
-                                display: 'inline-block',
-                                border: '1px solid rgba(44, 81, 67, 0.45)',
-                                color: 'var(--color-brand-forrest)',
-                                fontFamily: 'Inter, sans-serif',
-                                fontSize: '0.65rem',
-                                fontWeight: 600,
-                                letterSpacing: '0.04em',
-                                textTransform: 'uppercase',
-                                padding: '0.22rem 0.7rem',
-                                borderRadius: '9999px',
-                                marginBottom: '1.15rem'
-                            }}
-                        >
-                            {item.dateString}
-                        </div>
+                            {/* 3. Date in Lozenge with Keyline */}
+                            <div
+                                style={{
+                                    display: 'inline-block',
+                                    border: '1px solid rgba(44, 81, 67, 0.45)',
+                                    color: 'var(--color-brand-forrest)',
+                                    fontFamily: 'Inter, sans-serif',
+                                    fontSize: '0.65rem',
+                                    fontWeight: 600,
+                                    letterSpacing: '0.04em',
+                                    textTransform: 'uppercase',
+                                    padding: '0.22rem 0.7rem',
+                                    borderRadius: '9999px',
+                                    marginBottom: '1.05rem'
+                                }}
+                            >
+                                {item.dateString}
+                            </div>
 
-                        {/* 4. Sub Headline */}
-                        <h4
-                            style={{
-                                fontFamily: 'Inter, sans-serif',
-                                fontWeight: 700,
-                                fontSize: '1rem',
-                                lineHeight: 1.4,
-                                color: 'var(--color-brand-forrest)',
-                                margin: '0 0 0.85rem 0'
-                            }}
-                        >
-                            {item.subHeadline}
-                        </h4>
-
-                        {/* 5. Paragraph of News */}
-                        <LedgerRichParagraph
-                            text={item.paragraph}
-                            style={{
-                                fontFamily: 'Inter, sans-serif',
-                                fontWeight: 400,
-                                fontSize: '0.9rem',
-                                lineHeight: 1.55,
-                                color: '#44514b',
-                                margin: '0 0 1.35rem 0'
-                            }}
-                        />
-
-                        {/* 6. Call to Action / Link */}
-                        {item.isExternal ? (
-                            <a
-                                href={item.ctaLink}
-                                target="_blank"
-                                rel="noopener noreferrer nofollow"
+                            {/* 4. Sub Headline */}
+                            <h4
                                 style={{
                                     fontFamily: 'Inter, sans-serif',
                                     fontWeight: 700,
-                                    fontSize: '0.92rem',
-                                    color: 'var(--color-brand-forrest)',
-                                    textDecoration: 'underline',
-                                    textUnderlineOffset: '3px',
-                                    textDecorationThickness: '1.5px',
+                                    fontSize: '0.98rem',
                                     lineHeight: 1.4,
-                                    transition: 'color 0.2s ease'
+                                    color: 'var(--color-brand-forrest)',
+                                    margin: '0 0 0.75rem 0'
                                 }}
-                                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-brand-coral)')}
-                                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-brand-forrest)')}
                             >
-                                {item.ctaText}
-                            </a>
-                        ) : (
+                                {item.subHeadline}
+                            </h4>
+
+                            {/* 5. Compact 3-Line Kiosk Excerpt (Plain Text, Zero Competing Links) */}
+                            <p
+                                style={{
+                                    fontFamily: 'Inter, sans-serif',
+                                    fontWeight: 400,
+                                    fontSize: '0.9rem',
+                                    lineHeight: 1.55,
+                                    color: '#44514b',
+                                    margin: '0 0 1.25rem 0',
+                                    display: '-webkit-box',
+                                    WebkitLineClamp: 3,
+                                    WebkitBoxOrient: 'vertical',
+                                    overflow: 'hidden'
+                                }}
+                            >
+                                {plainPreview}
+                            </p>
+
+                            {/* 6. Single Unambiguous Dispatch Link */}
                             <Link
-                                to={item.ctaLink}
+                                to={ledgerTarget}
                                 style={{
+                                    marginTop: 'auto',
                                     fontFamily: 'Inter, sans-serif',
                                     fontWeight: 700,
                                     fontSize: '0.92rem',
@@ -227,11 +237,11 @@ export const LongBookLedger: React.FC = () => {
                                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-brand-coral)')}
                                 onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-brand-forrest)')}
                             >
-                                {item.ctaText}
+                                Read full dispatch →
                             </Link>
-                        )}
-                    </article>
-                ))}
+                        </article>
+                    );
+                })}
             </div>
 
             {/* Bottom Pagination Arrows */}

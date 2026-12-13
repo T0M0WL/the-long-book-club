@@ -455,6 +455,16 @@
     }
 }
 
+/* Editorial Mid-Stream Audible Promo Slot */
+.ledger-promo-slot {
+    width: 100%;
+    margin: 0.25rem 0;
+}
+
+.ledger-promo-slot:empty {
+    display: none;
+}
+
 /* Crawlable Pagination */
 .ledger-pagination {
     display: flex;

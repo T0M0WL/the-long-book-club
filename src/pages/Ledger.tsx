@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { GoogleFavoritesLink } from '../components/GoogleFavoritesLink';
 import { LedgerRichParagraph } from '../components/LedgerRichParagraph';
+import { AudiblePromoBanner } from '../components/AudiblePromoBanner';
 import { useHeaderContext } from '../context/HeaderContext';
 import {
     LEDGER_ITEMS_PER_PAGE,
@@ -211,6 +212,17 @@ export const Ledger = () => {
 
     const pagePath = (page: number) => (page <= 1 ? '/ledger/' : `/ledger/page/${page}/`);
 
+    // Place a single tasteful horizontal AudiblePromoBanner after the top 2+ dispatches
+    const promoAfterGroupIndex = useMemo(() => {
+        if (dateGroups.length === 0) return -1;
+        let seen = 0;
+        for (let i = 0; i < dateGroups.length; i++) {
+            seen += dateGroups[i].items.length;
+            if (seen >= 2) return i;
+        }
+        return dateGroups.length - 1;
+    }, [dateGroups]);
+
     return (
         <div className="ledger-page">
             <SEO
@@ -315,101 +327,109 @@ export const Ledger = () => {
 
                 {/* Date-Grouped Pure Typographic Feed */}
                 <div className="ledger-stream">
-                    {dateGroups.map(group => (
-                        <section key={group.isoDate} className="ledger-date-group">
-                            <div className="ledger-date-header">
-                                <h2 className="ledger-date-heading">
-                                    <time dateTime={group.isoDate}>{group.label}</time>
-                                </h2>
-                                <span className="ledger-date-count">
-                                    {group.items.length} {group.items.length === 1 ? 'dispatch' : 'dispatches'}
-                                </span>
-                            </div>
+                    {dateGroups.map((group, groupIndex) => (
+                        <Fragment key={group.isoDate}>
+                            <section className="ledger-date-group">
+                                <div className="ledger-date-header">
+                                    <h2 className="ledger-date-heading">
+                                        <time dateTime={group.isoDate}>{group.label}</time>
+                                    </h2>
+                                    <span className="ledger-date-count">
+                                        {group.items.length} {group.items.length === 1 ? 'dispatch' : 'dispatches'}
+                                    </span>
+                                </div>
 
-                            <ol className="ledger-dispatch-list" role="list">
-                                {group.items.map(item => {
-                                    const isCopied = copiedId === item.id;
-                                    return (
-                                        <li key={item.id} className="ledger-dispatch-item">
-                                            <article id={item.id} className="ledger-dispatch">
-                                                {/* Left Meta Rail */}
-                                                <div className="ledger-dispatch-meta">
-                                                    <span className="ledger-category-badge">
-                                                        {item.categoryTag}
-                                                    </span>
-                                                    <time
-                                                        className="ledger-date-pill"
-                                                        dateTime={item.publishedDate}
-                                                    >
-                                                        {item.dateString}
-                                                    </time>
-                                                    <button
-                                                        type="button"
-                                                        className="ledger-copy-btn"
-                                                        data-copied={isCopied ? 'true' : 'false'}
-                                                        onClick={() => handleCopyLink(item)}
-                                                        aria-label={`Copy link to ${item.headline}`}
-                                                    >
-                                                        <svg
-                                                            width="13"
-                                                            height="13"
-                                                            viewBox="0 0 24 24"
-                                                            fill="none"
-                                                            stroke="currentColor"
-                                                            strokeWidth="2.2"
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                            aria-hidden="true"
+                                <ol className="ledger-dispatch-list" role="list">
+                                    {group.items.map(item => {
+                                        const isCopied = copiedId === item.id;
+                                        return (
+                                            <li key={item.id} className="ledger-dispatch-item">
+                                                <article id={item.id} className="ledger-dispatch">
+                                                    {/* Left Meta Rail */}
+                                                    <div className="ledger-dispatch-meta">
+                                                        <span className="ledger-category-badge">
+                                                            {item.categoryTag}
+                                                        </span>
+                                                        <time
+                                                            className="ledger-date-pill"
+                                                            dateTime={item.publishedDate}
                                                         >
-                                                            {isCopied ? (
-                                                                <polyline points="20 6 9 17 4 12" />
-                                                            ) : (
-                                                                <>
-                                                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                                                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                                                                </>
-                                                            )}
-                                                        </svg>
-                                                        <span>{isCopied ? 'Link copied' : 'Share link'}</span>
-                                                    </button>
-                                                </div>
+                                                            {item.dateString}
+                                                        </time>
+                                                        <button
+                                                            type="button"
+                                                            className="ledger-copy-btn"
+                                                            data-copied={isCopied ? 'true' : 'false'}
+                                                            onClick={() => handleCopyLink(item)}
+                                                            aria-label={`Copy link to ${item.headline}`}
+                                                        >
+                                                            <svg
+                                                                width="13"
+                                                                height="13"
+                                                                viewBox="0 0 24 24"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                strokeWidth="2.2"
+                                                                strokeLinecap="round"
+                                                                strokeLinejoin="round"
+                                                                aria-hidden="true"
+                                                            >
+                                                                {isCopied ? (
+                                                                    <polyline points="20 6 9 17 4 12" />
+                                                                ) : (
+                                                                    <>
+                                                                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                                                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                                                                    </>
+                                                                )}
+                                                            </svg>
+                                                            <span>{isCopied ? 'Link copied' : 'Share link'}</span>
+                                                        </button>
+                                                    </div>
 
-                                                {/* Right Editorial Column */}
-                                                <div className="ledger-dispatch-body">
-                                                    <h3 className="ledger-dispatch-headline">
-                                                        {item.headline}
-                                                    </h3>
-                                                    <p className="ledger-dispatch-subheadline">
-                                                        {item.subHeadline}
-                                                    </p>
-                                                    <LedgerRichParagraph
-                                                        text={item.paragraph}
-                                                        className="ledger-dispatch-paragraph"
-                                                    />
-                                                    {item.isExternal ? (
-                                                        <a
-                                                            href={item.ctaLink}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer nofollow"
-                                                            className="ledger-dispatch-cta"
-                                                        >
-                                                            {item.ctaText}
-                                                        </a>
-                                                    ) : (
-                                                        <Link
-                                                            to={item.ctaLink}
-                                                            className="ledger-dispatch-cta"
-                                                        >
-                                                            {item.ctaText}
-                                                        </Link>
-                                                    )}
-                                                </div>
-                                            </article>
-                                        </li>
-                                    );
-                                })}
-                            </ol>
-                        </section>
+                                                    {/* Right Editorial Column */}
+                                                    <div className="ledger-dispatch-body">
+                                                        <h3 className="ledger-dispatch-headline">
+                                                            {item.headline}
+                                                        </h3>
+                                                        <p className="ledger-dispatch-subheadline">
+                                                            {item.subHeadline}
+                                                        </p>
+                                                        <LedgerRichParagraph
+                                                            text={item.paragraph}
+                                                            className="ledger-dispatch-paragraph"
+                                                        />
+                                                        {item.isExternal ? (
+                                                            <a
+                                                                href={item.ctaLink}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer nofollow"
+                                                                className="ledger-dispatch-cta"
+                                                            >
+                                                                {item.ctaText}
+                                                            </a>
+                                                        ) : (
+                                                            <Link
+                                                                to={item.ctaLink}
+                                                                className="ledger-dispatch-cta"
+                                                            >
+                                                                {item.ctaText}
+                                                            </Link>
+                                                        )}
+                                                    </div>
+                                                </article>
+                                            </li>
+                                        );
+                                    })}
+                                </ol>
+                            </section>
+
+                            {groupIndex === promoAfterGroupIndex && (
+                                <aside className="ledger-promo-slot" aria-label="Audible membership offer">
+                                    <AudiblePromoBanner variant="horizontal" />
+                                </aside>
+                            )}
+                        </Fragment>
                     ))}
                 </div>
 
