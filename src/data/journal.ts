@@ -36,15 +36,13 @@ Even better for audiobook listeners, Villeneuve's trilogy only covers the first 
 
 ## At a Glance: How the Dune Movies Map to the Audiobooks
 
-| Screen Release | Source Novel | Published | Audiobook Runtime | Lead Narrators |
-| :--- | :--- | :--- | :--- | :--- |
-| ***Dune: Part One* (2021)** | [Dune](/book/dune-frank-herbert/) (First Half) | 1965 | 21h 2m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/), Full Cast |
-| ***Dune: Part Two* (2024)** | [Dune](/book/dune-frank-herbert/) (Second Half) | 1965 | 21h 2m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/), Full Cast |
-| ***Dune: Part Three* (Dec 18, 2026)** | [Dune Messiah](/book/dune-messiah-frank-herbert/) (Book 2) | 1969 | 9h 7m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/), Full Cast |
-| *Beyond Villeneuve's Trilogy* | [Children of Dune](/book/children-of-dune-frank-herbert/) (Book 3) | 1976 | 19h 42m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/), Full Cast |
-| *Beyond Villeneuve's Trilogy* | [God Emperor of Dune](/book/god-emperor-of-dune-frank-herbert/) (Book 4) | 1981 | 15h 48m | [Simon Vance](/narrator/simon-vance/) (Solo) |
-| *Beyond Villeneuve's Trilogy* | [Heretics of Dune](/book/heretics-of-dune-frank-herbert/) (Book 5) | 1984 | 18h 4m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/) |
-| *Beyond Villeneuve's Trilogy* | [Chapterhouse: Dune](/book/chapterhouse-dune-frank-herbert/) (Book 6) | 1985 | 16h 42m | [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/), Katherine Kellgren |
+- ***Dune: Part One* (2021)** → First half of [Dune](/book/dune-frank-herbert/) (Book 1, 1965 · **21h 2m** · [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/) & full cast)
+- ***Dune: Part Two* (2024)** → Second half of [Dune](/book/dune-frank-herbert/) (Book 1, 1965 · **21h 2m** · [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/) & full cast)
+- ***Dune: Part Three* (Dec 18, 2026)** → [Dune Messiah](/book/dune-messiah-frank-herbert/) (Book 2, 1969 · **9h 7m** · [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/) & full cast)
+- **Beyond Villeneuve's Trilogy (Book 3):** [Children of Dune](/book/children-of-dune-frank-herbert/) (1976 · **19h 42m** · [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/) & full cast)
+- **Beyond Villeneuve's Trilogy (Book 4):** [God Emperor of Dune](/book/god-emperor-of-dune-frank-herbert/) (1981 · **15h 48m** · [Simon Vance](/narrator/simon-vance/) solo)
+- **Beyond Villeneuve's Trilogy (Book 5):** [Heretics of Dune](/book/heretics-of-dune-frank-herbert/) (1984 · **18h 4m** · [Simon Vance](/narrator/simon-vance/) & [Scott Brick](/narrator/scott-brick/))
+- **Beyond Villeneuve's Trilogy (Book 6):** [Chapterhouse: Dune](/book/chapterhouse-dune-frank-herbert/) (1985 · **16h 42m** · [Simon Vance](/narrator/simon-vance/), [Scott Brick](/narrator/scott-brick/) & Katherine Kellgren)
 
 
 ---
