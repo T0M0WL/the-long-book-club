@@ -209,6 +209,10 @@ const SEARCH_ALIASES: SearchAlias[] = [
         matchBook: e => e.seriesNorm.includes('expeditionary force') || e.titleNorm.includes('columbus day')
     },
     {
+        triggers: ['tph', 'primal hunter', 'jake thayne', 'malefic viper'],
+        matchBook: e => e.seriesNorm.includes('primal hunter') || e.titleNorm.includes('primal hunter')
+    },
+    {
         triggers: ['sotr', 'hunger games', 'haymitch'],
         matchBook: e => e.seriesNorm.includes('hunger games') || e.titleNorm.includes('sunrise on the reaping')
     },

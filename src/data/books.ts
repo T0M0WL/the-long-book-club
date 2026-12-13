@@ -6294,7 +6294,7 @@ export const baseBooks: Book[] = [
         teaser: "How does Travis Baldree keep the series feeling as exhilarating and addictive fifteen books in as it was on day one? Read our full review and Soundcheck to see our verdict on this sensational latest installment.",
         audioPreviewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/db/42/00db4237-8606-da45-e45d-b1f70c284316/mzaf_9864013326645689117.std.aac.p.m4a",
         affiliateLink: "https://www.amazon.co.uk/dp/B0H8ZPNSG3?tag=thelongbookclub-21",
-        relatedBookIds: ["342","169","330","331","337","338"],
+        relatedBookIds: ["720","342","169","330","331","337"],
         series: "The Primal Hunter"
     },
     {
@@ -13651,6 +13651,26 @@ export const baseBooks: Book[] = [
         audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/bf/5e/fdbf5e67-5c64-6c36-43c7-20b75b8c12e2/mzaf_17771390619259806932.std.aac.p.m4a',
         affiliateLink: "https://www.amazon.co.uk/dp/B0D6NSCSTR?tag=thelongbookclub-21",
         relatedBookIds: ["206", "487", "488", "3", "20", "166"]
+    },
+    {
+        id: "720",
+        firstPublished: 2026,
+        slug: "the-primal-hunter-16-zogarth",
+        title: "The Primal Hunter 16",
+        author: "Zogarth",
+        narrator: "Travis Baldree",
+        coverUrl: "/covers/the-primal-hunter-16-zogarth.jpg",
+        length: "20h 9m",
+        lengthHours: 20.15,
+        genre: ["LitRPG", "Progression Fantasy", "Action", "Adventure", "Fantasy", "Cultivation"],
+        description: "Jake Thayne's diplomatic stint in the Pantheon of Life takes an explosive turn as assassination plots, new allies, and a perilous return journey through the Void collide across twenty hours of high-tier LitRPG progression.",
+        cardOverview: "Ambushes in the Pantheon of Life and a perilous Void crossing fuel 20 hours of LitRPG action from Travis Baldree.",
+        teaserTitle: "Sixteen Books In: Still Worth a Credit?",
+        teaser: "Over 320 hours into a single progression saga, does Travis Baldree still keep the banter crisp and the high-tier combat gripping for twenty more hours? Read our full review and Soundcheck to see our verdict.",
+        audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2f/20/51/2f2051dc-bc4d-a859-34e7-6e8f451c2cd3/mzaf_9228833819440072450.std.aac.p.m4a',
+        affiliateLink: "https://www.amazon.co.uk/dp/B0HTCGRW3D?tag=thelongbookclub-21",
+        relatedBookIds: ["343", "169", "342", "330", "166", "717"],
+        series: "The Primal Hunter"
     }
 ];
 
