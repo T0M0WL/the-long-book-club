@@ -172,7 +172,7 @@ export const JournalPost = () => {
         "description": post.excerpt,
         "image": [postImage],
         "datePublished": post.date,
-        "dateModified": post.date,
+        "dateModified": post.updatedDate || post.date,
         "author": {
             "@type": "Organization",
             "name": post.author || "The Long Book Club",

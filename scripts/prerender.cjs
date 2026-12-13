@@ -461,6 +461,7 @@ async function prerender() {
             const fullContent = extractField(cleanBlock, 'content', false);
             const author = extractField(cleanBlock, 'author') || 'The Long Book Club';
             const date = extractField(cleanBlock, 'date');
+            const updatedDate = extractField(cleanBlock, 'updatedDate') || date;
             const coverUrl = extractField(cleanBlock, 'coverUrl') || '/assets/social-share-2.jpg';
 
             const absoluteUrl = BASE_URL + '/journal/' + slug + '/';
@@ -528,7 +529,7 @@ async function prerender() {
                 "description": excerpt,
                 "image": [absoluteCoverUrl],
                 "datePublished": date,
-                "dateModified": date,
+                "dateModified": updatedDate,
                 "author": {
                     "@type": "Organization",
                     "name": author,
