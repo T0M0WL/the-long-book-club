@@ -1191,7 +1191,7 @@ export const baseBooks: Book[] = [
         length: '9h 7m',
         lengthHours: 9.1,
         audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/c4/71/a1/c471a199-1d4d-fe26-044a-813a0df98b53/mzaf_5683226480505680627.std.aac.p.m4a',
-        affiliateLink: 'https://www.amazon.co.uk/dp/B004V86KWA?tag=thelongbookclub-21',
+        affiliateLink: 'https://www.amazon.co.uk/dp/B002SQFAAE?tag=thelongbookclub-21',
     },
     {
         relatedBookIds: ['20','68','60','61','63','65','66','27','64','67','8'],
