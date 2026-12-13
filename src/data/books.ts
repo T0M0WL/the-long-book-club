@@ -1179,7 +1179,7 @@ export const baseBooks: Book[] = [
     {
         relatedBookIds: ['20','69','60','61','63','65','66','27','64','67','8'],
         cardOverview: "9 hours of consequences. A tighter, tragic coda to Dune that deconstructs the hero myth.",
-        narrator: "Scott Brick, Simon Vance, et al.",
+        narrator: "Scott Brick, Euan Morton, Simon Vance, Katherine Kellgren",
         genre: ['Science Fiction', 'Space Opera', 'Political Intrigue', 'Philosophy', 'Tragedy', 'Religion', 'Ecology', 'Classic Sci-Fi'],
         description: "Paul Atreides, now the Emperor of the Known Universe, possesses more power than a single man was ever meant to wield.",
         id: '68',
