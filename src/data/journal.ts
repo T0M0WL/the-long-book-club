@@ -57,6 +57,8 @@ Villeneuve's first two films divide Herbert's 1965 landmark [Dune](/book/dune-fr
 
 If you have only seen the films, listening to [Dune](/book/dune-frank-herbert/) is still a revelation. Villeneuve deliberately trimmed several major book threads (including Thufir Hawat's Harkonnen captivity, the full political dinner scene on Arrakis, and Princess Irulan's historical chapter epigraphs) to keep the films lean and visual. In the 21-hour audio edition, Herbert's dense internal monologues, feudal scheming, and desert ecology unfold in full, anchored by [Simon Vance](/narrator/simon-vance/) and [Scott Brick](/narrator/scott-brick/) alongside a supporting voice cast.
 
+[Book: dune-frank-herbert]
+
 
 ---
 
@@ -69,6 +71,8 @@ Set years after Paul Atreides seizes the Golden Lion Throne, the story finds Emp
 
 Here is the best practical detail for audiobook fans: **at 9 hours and 7 minutes, [Dune Messiah](/book/dune-messiah-frank-herbert/) is the shortest novel in the entire saga.** While *Dune* takes a couple of weeks of commuting to finish, you can comfortably listen to *Dune Messiah* in four or five days ahead of seeing *Part Three* this weekend, or queue it up right afterward to compare Herbert's bleak, intimate palace intrigue against Villeneuve's screen finale.
 
+[Book: dune-messiah-frank-herbert]
+
 
 ---
 
@@ -80,11 +84,19 @@ Villeneuve has consistently framed *Part Three* as the close of his Paul Atreide
 ### Checkpoint A: Finish the Original Arrakis Trilogy (Book 3)
 Pick up [Children of Dune](/book/children-of-dune-frank-herbert/) (19h 42m) immediately after *Dune Messiah*. Centered on Paul's prescient twin children, Leto II and Ghanima, and their aunt Alia's dangerous regency, it resolves the political and family arcs launched in Book 1 and gives you a deeply satisfying trilogy ending.
 
+[Book: children-of-dune-frank-herbert]
+
 ### Checkpoint B: Reach Herbert's Wildest Philosophical Peak (Book 4)
 If you want to experience the boldest, strangest pivot in classic [Science Fiction](/genre/science-fiction/), keep going into [God Emperor of Dune](/book/god-emperor-of-dune-frank-herbert/) (15h 48m). Jumping 3,500 years forward, it follows Leto II as an immortal human-sandworm hybrid enforcing galactic stagnation to secure humanity's long-term survival. Notably, this volume drops the rotating cast in favour of a **solo performance by [Simon Vance](/narrator/simon-vance/)**, turning Leto's dark humour and philosophical monologues into one of the most memorable listens in our [Space Opera](/collections/space-opera/) collection.
 
+[Book: god-emperor-of-dune-frank-herbert]
+
 ### Checkpoint C: Complete the Full 100-Hour Frank Herbert Canon (Books 5 & 6)
 Fifteen hundred years after the God Emperor's reign, [Heretics of Dune](/book/heretics-of-dune-frank-herbert/) (18h 4m) and [Chapterhouse: Dune](/book/chapterhouse-dune-frank-herbert/) (16h 42m) widen the canvas across the scattered galaxy, putting the Bene Gesserit Sisterhood front and centre against the returning Honored Matres. Together with Books 1 to 4, they complete every word Frank Herbert published in the *Dune* universe.
+
+[Book: heretics-of-dune-frank-herbert]
+
+[Book: chapterhouse-dune-frank-herbert]
 
 
 ---
