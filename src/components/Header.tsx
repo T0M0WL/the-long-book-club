@@ -318,13 +318,13 @@ export const Header = () => {
                     {/* 3-Column Content Grid */}
                     <div className="menu-columns-grid" style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(3, 1fr)',
+                        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
                         gap: 'clamp(2rem, 3.5vw, 3.5rem)',
                         alignItems: 'start',
                         textAlign: 'left'
                     }}>
                         {/* COLUMN 1: CURATED COLLECTIONS */}
-                        <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                             <div style={{
                                 fontFamily: 'Inter, sans-serif',
                                 fontSize: '0.72rem',
@@ -375,13 +375,17 @@ export const Header = () => {
 
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                                 {(() => {
-                                    const formatMenuCollectionLabel = (title: string) =>
-                                        title
+                                    const formatMenuCollectionLabel = (title: string) => {
+                                        const cleaned = title
+                                            .replace(/\s*:\s*.*$/, '')
+                                            .replace(/\s+[—–]\s+.*$/, '')
                                             .replace(/^The\s+/i, '')
                                             .replace(/^Best\s+Long\s+(?!Audiobooks\s+of\b)/i, '')
-                                            .replace(/\s+Audiobooks?$/i, '')
-                                            .trim()
-                                            .toUpperCase();
+                                            .trim();
+                                        // Only strip trailing "Audiobooks" when 2+ words precede it (so "Winter Audiobooks" stays intact)
+                                        const withoutTrailing = cleaned.replace(/^(\S+\s+\S.*?)\s+Audiobooks?$/i, '$1');
+                                        return withoutTrailing.trim().toUpperCase();
+                                    };
 
                                     const newestThree = collections.slice(0, 3).map(c => ({
                                         label: formatMenuCollectionLabel(c.cardTitle || c.title),
@@ -515,7 +519,7 @@ export const Header = () => {
                         </div>
 
                         {/* COLUMN 2: LIBRARY & SUBGENRES */}
-                        <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                             <div style={{
                                 fontFamily: 'Inter, sans-serif',
                                 fontSize: '0.72rem',
@@ -642,7 +646,7 @@ export const Header = () => {
                         </div>
 
                         {/* COLUMN 3: THE CREATORS */}
-                        <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                             <div style={{
                                 fontFamily: 'Inter, sans-serif',
                                 fontSize: '0.72rem',
