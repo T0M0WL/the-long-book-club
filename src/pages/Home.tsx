@@ -36,11 +36,14 @@ export const Home = () => {
         }
     }, [searchParams, navigate]);
 
-    // Randomly select 3 featured collections on mount
+    // Pin The Complete Dune Universe in slot #1, and randomly rotate 2 other collections alongside it
     const featuredCollections = useMemo(() => {
-        return [...collections]
-            .sort(() => 0.5 - Math.random()) // Simple shuffle
-            .slice(0, 3);
+        const pinned = collections.find(c => c.slug === 'dune-universe');
+        const others = collections
+            .filter(c => c.slug !== 'dune-universe')
+            .sort(() => 0.5 - Math.random())
+            .slice(0, pinned ? 2 : 3);
+        return pinned ? [pinned, ...others] : others;
     }, []);
 
     // Dynamic Catalog Authority Statistics (100% automated from data)
