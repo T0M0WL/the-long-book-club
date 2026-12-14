@@ -111,13 +111,40 @@ function writeGithubOutput(key, value) {
     fs.appendFileSync(outFile, `${key}=${value}\n`);
 }
 
+function subtractDaysIso(isoDate, days) {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    dt.setUTCDate(dt.getUTCDate() - days);
+    return dt.toISOString().slice(0, 10);
+}
+
+/**
+ * Returns the stale year string (e.g. "2024") if a source URL clearly points to an
+ * archived prior-year article/upload path (2020..(currentYear-1)), otherwise null.
+ */
+function detectStaleYearInUrl(url, currentYear) {
+    const clean = String(url || '');
+    // Skip opaque redirect URLs whose base64 tokens may randomly contain digits
+    if (/vertexaisearch\.cloud\.google\.com\/grounding-api-redirect/i.test(clean)) {
+        return null;
+    }
+    const matches = clean.match(/(?:\/|[-_.=])(20[2-9]\d)(?=[\/\-_.=&?#]|$)/g) || [];
+    for (const raw of matches) {
+        const year = Number(raw.slice(1));
+        if (year >= 2020 && year < currentYear) {
+            return String(year);
+        }
+    }
+    return null;
+}
+
 function loadJsonArray(filePath) {
     if (!fs.existsSync(filePath)) return [];
     const raw = fs.readFileSync(filePath, 'utf8').trim();
     return raw ? JSON.parse(raw) : [];
 }
 
-function buildPrBody({ today, model, liveAdded, backlogAdded, trendSignals, groundingSources, warnings, searchQueries }) {
+function buildPrBody({ today, model, liveAdded, backlogAdded, sourceDatesById, trendSignals, groundingSources, warnings, searchQueries }) {
     const lines = [
         `## Daily Long Book Ledger Scout — ${today}`,
         '',
@@ -126,13 +153,15 @@ function buildPrBody({ today, model, liveAdded, backlogAdded, trendSignals, grou
     ];
 
     if (liveAdded.length === 0 && backlogAdded.length === 0) {
-        lines.push('> No brand-new stories passed deduplication today. Only new editorial trend signals were logged.');
+        lines.push('> No brand-new stories passed deduplication and freshness checks today. Only new editorial trend signals were logged.');
         lines.push('');
     }
 
     const renderStory = (item, bucketLabel) => {
         lines.push(`### [${bucketLabel}] ${item.categoryTag} — ${item.headline}`);
         lines.push(`- **ID:** \`${item.id}\``);
+        const srcDate = sourceDatesById && sourceDatesById.get(item.id);
+        if (srcDate) lines.push(`- **Verified Source Date:** \`${srcDate}\``);
         if (item.expiresAfter) lines.push(`- **Expires After:** \`${item.expiresAfter}\``);
         lines.push(`- **Subhead:** ${item.subHeadline}`);
         lines.push(`- **Copy:** ${item.paragraph}`);
@@ -191,6 +220,9 @@ function buildPrBody({ today, model, liveAdded, backlogAdded, trendSignals, grou
 async function run() {
     const isDryRun = process.argv.includes('--dry-run');
     const today = getUkTodayIso();
+    const currentYear = Number(today.slice(0, 4));
+    const maxAgeDays = Number(process.env.LEDGER_MAX_SOURCE_AGE_DAYS || 10);
+    const minSourceDate = subtractDaysIso(today, maxAgeDays);
     const dateString = formatDateString(today);
     const catalog = buildCatalogIndex();
 
@@ -201,10 +233,16 @@ Voice & Editorial Standards:
 - Avoid AI clichés ("It's not X, it's Y", "Far more than X", "Not just X, but Y") and keep em-dashes very rare (prefer commas, colons, or clean full stops).
 - NEVER use Markdown *italics* or **bold** inside story paragraphs. Plain text plus inline Markdown links [Anchor Text](/path/) ONLY.
 - NEVER invent facts, release dates, award winners, runtimes, or narrator names. If Google Search cannot verify a detail, omit it.
+- NEVER report prior-year articles (e.g. from ${currentYear - 2} or ${currentYear - 1}) as current news, even if the month name matches today's month. Always verify the exact publication YEAR (${currentYear}) on every source before drafting.
 - NEVER invent internal URLs. Every single inline link and ctaLink MUST appear verbatim in the provided catalog.`;
 
-    const prompt = `Today's date (UK) is ${today}.
-Search the web for genuine audiobook industry news from the past 48–72 hours across:
+    const prompt = `Today's exact date (UK) is ${today} (Year: ${currentYear}).
+CRITICAL FRESHNESS RULE: Every story you draft MUST be backed by a genuine news event, announcement, deal, or release published between ${minSourceDate} and ${today} (${currentYear}).
+- Explicitly check the publication YEAR of every search result and reject anything from ${currentYear - 1} or earlier (do NOT mistake a ${currentYear - 2}/${currentYear - 1} article from the same month for current news).
+- Do NOT use Wikipedia or undated evergreen pages as your sole news trigger.
+- If nothing genuinely newsworthy happened in the last few days of ${currentYear} that isn't already covered, return "stories": [] rather than padding with old news.
+
+Search the web for genuine audiobook industry news from the past 48–72 hours (${minSourceDate} to ${today}) across:
 1. Platform shifts & offers (Audible UK/US deals, Spotify Audiobooks, Libby/OverDrive, Apple Books, AI narration debates, publishing deals).
 2. Major audiobook awards, bestseller reports, and year-end/seasonal lists (Audie Awards, Goodreads, Booker, Hugo, NYT/Guardian/NPR audio).
 3. Major screen/stage adaptations of book series with strong audiobook appeal (film/TV casting, trailers, release dates).
@@ -214,6 +252,7 @@ Draft **up to 3** high-signal Ledger dispatches (return 0 stories if nothing gen
 Decide for each story:
 - placement: "live" ONLY if it is urgent/breaking today (e.g. drops today, expires soon, breaking award winner); otherwise "backlog" so our automated queue can drip-feed 2–3 stories/day on slower news days.
 - timeliness: "breaking" or "evergreen"
+- sourcePublishedDate: REQUIRED exact "YYYY-MM-DD" publication/announcement date of the news event (must be between ${minSourceDate} and ${today}).
 - expiresAfter: optional "YYYY-MM-DD" cutoff if a deal/event expires soon (e.g. a promo end date or cinema release date), otherwise null.
 
 Also extract **trendSignals** for our Weekly Editorial Radar:
@@ -225,9 +264,10 @@ STRICT OUTPUT SCHEMA (return pure JSON only, no commentary outside JSON):
 {
   "stories": [
     {
-      "id": "kebab-case-unique-id-2026",
+      "id": "kebab-case-unique-id-${currentYear}",
       "placement": "live" | "backlog",
       "timeliness": "breaking" | "evergreen",
+      "sourcePublishedDate": "YYYY-MM-DD",
       "expiresAfter": "YYYY-MM-DD" | null,
       "categoryTag": "NEW RELEASE" | "SCREEN ADAPTATION" | "STAGE & SCREEN" | "INDUSTRY SHIFT" | "AWARDS RESULT" | "AWARDS WATCH" | "AUDIO TECH" | "AUDIO NEWS" | "CREDIT HACK" | "SERIES FINALE" | "SERIES SPOTLIGHT" | "CURATOR SPOTLIGHT" | "UPCOMING FINALE",
       "headline": "Punchy headline (5-11 words)",
@@ -275,12 +315,37 @@ ${catalog.promptCatalog}`;
 
     const liveAdded = [];
     const backlogAdded = [];
+    const sourceDatesById = new Map();
 
     for (const rawStory of candidateStories) {
         if (!rawStory || !rawStory.headline || !rawStory.paragraph) continue;
 
         let id = slugifyId(rawStory.id || rawStory.headline);
         if (!id) continue;
+
+        // Hard freshness guardrail: verify sourcePublishedDate is within the last maxAgeDays
+        const sourcePublishedDate = typeof rawStory.sourcePublishedDate === 'string'
+            ? rawStory.sourcePublishedDate.trim()
+            : '';
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(sourcePublishedDate)) {
+            warnings.push(`Rejected "${rawStory.headline}" — missing/invalid sourcePublishedDate ("${sourcePublishedDate || 'none'}").`);
+            continue;
+        }
+        if (sourcePublishedDate < minSourceDate || sourcePublishedDate > today) {
+            warnings.push(`Rejected stale/out-of-window story "${rawStory.headline}" (sourcePublishedDate=${sourcePublishedDate}, window=${minSourceDate}..${today}).`);
+            continue;
+        }
+
+        const rawSources = Array.isArray(rawStory.sources)
+            ? rawStory.sources.filter(u => typeof u === 'string' && /^https?:\/\//i.test(u.trim())).map(u => u.trim())
+            : [];
+        const staleUrlMatch = rawSources.find(u => detectStaleYearInUrl(u, currentYear));
+        if (staleUrlMatch) {
+            const staleYear = detectStaleYearInUrl(staleUrlMatch, currentYear);
+            warnings.push(`Rejected "${rawStory.headline}" — source URL contains prior year ${staleYear} (${staleUrlMatch}).`);
+            continue;
+        }
+
         if (seenIds.has(id)) {
             warnings.push(`Skipped duplicate story id "${id}".`);
             continue;
@@ -291,6 +356,7 @@ ${catalog.promptCatalog}`;
         }
         seenIds.add(id);
         existingHeadlines.push(rawStory.headline);
+        sourceDatesById.set(id, sourcePublishedDate);
 
         const rawTag = String(rawStory.categoryTag || 'AUDIO NEWS').trim().toUpperCase();
         const categoryTag = ALLOWED_TAGS.has(rawTag) ? rawTag : 'AUDIO NEWS';
@@ -299,9 +365,7 @@ ${catalog.promptCatalog}`;
         let ctaText = String(rawStory.ctaText || 'Explore on The Long Book Club →').trim();
         if (!ctaText.endsWith('→')) ctaText = `${ctaText.replace(/[.\s]+$/, '')} →`;
 
-        const sources = Array.isArray(rawStory.sources)
-            ? rawStory.sources.filter(u => typeof u === 'string' && /^https?:\/\//i.test(u.trim())).map(u => u.trim())
-            : [];
+        const sources = rawSources;
 
         if (rawStory.placement === 'live') {
             liveAdded.push({
@@ -381,6 +445,7 @@ ${catalog.promptCatalog}`;
         model: result.model,
         liveAdded,
         backlogAdded,
+        sourceDatesById,
         trendSignals: cleanedTrendSignals,
         groundingSources: result.sources,
         warnings,
