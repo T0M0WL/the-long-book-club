@@ -359,8 +359,8 @@ export const baseBooks: Book[] = [
         audioPreviewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/fd/ea/d6/fdead65e-da84-0f3f-e39f-5ed24449f0dc/mzaf_11448145514866941022.std.aac.p.m4a",
         relatedBookIds: ["304", "303", "302", "68", "69", "60", "61", "63", "65", "66", "27", "64", "67", "8"],
         affiliateLink: "https://www.amazon.co.uk/dp/B002SQ5UD6?tag=thelongbookclub-21",
-        teaserTitle: "Full-Cast Immersion or Uneven Sound Effects?",
-        teaser: "With alternating voice actors, ambient music, and sound effects across twenty-one hours, does this hybrid cinematic production enhance Frank Herbert’s desert epic or cause jarring distractions? Read our full review and Soundcheck to see our verdict before buying.",
+        teaserTitle: "Full Cast or 2026 Unabridged: Which Is Better?",
+        teaser: "Should you spend your credit on the classic 2007 full-cast Dune or the brand-new 2026 unabridged recording? Read our full review and side-by-side Soundchecks to compare both editions and see our verdict.",
         cardOverview: "21 hours on Arrakis. The sci-fi masterpiece that defined the genre, with a unique full-cast production.",
         narrator: "Scott Brick, Orlagh Cassidy, Euan Morton, Simon Vance"
     },
