@@ -16,7 +16,7 @@ export const Collections = () => {
         activeLinkText: 'var(--color-brand-coral)'
     });
 
-    const trendingSlugs = ['winter-audiobooks', 'best-long-books-2026', 'dark-academia', 'graphic-audio'];
+    const trendingSlugs = ['dune-universe', 'winter-audiobooks', 'best-long-books-2026', 'graphic-audio'];
     const trendingCollections = trendingSlugs
         .map(slug => collections.find(c => c.slug === slug))
         .filter((c): c is NonNullable<typeof c> => Boolean(c));

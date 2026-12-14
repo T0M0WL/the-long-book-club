@@ -1,6 +1,6 @@
 {
   "lastAudited": "2026-12-12",
-  "totalSitemapUrls": 1169,
+  "totalSitemapUrls": 1195,
   "totalDiscoveredInGSC": 52,
   "totalCrawledNotIndexedInGSC": 33,
   "totalSoft404InGSC": 1,
@@ -715,9 +715,28 @@
         "https://thelongbookclub.com/book/other-worlds-than-these-stephen-king-peter-straub/"
       ],
       "note": "children-of-strife-adrian-tchaikovsky moved to Batch 36 due to GSC daily quota (11 submitted today)"
+    },
+    {
+      "date": "2026-12-14",
+      "label": "Batch 36 (Day 36 - Dune Universe Launch Part 1: Collection 023, Journal, Hubs & Series Starters)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/collections/dune-universe/",
+        "https://thelongbookclub.com/journal/dune-part-three-books-in-order-how-the-films-map-to-frank-herberts-audiobooks/",
+        "https://thelongbookclub.com/book/dune-frank-herbert/",
+        "https://thelongbookclub.com/book/dune-messiah-frank-herbert/",
+        "https://thelongbookclub.com/author/brian-herbert/",
+        "https://thelongbookclub.com/author/kevin-j-anderson/",
+        "https://thelongbookclub.com/narrator/scott-brick/",
+        "https://thelongbookclub.com/book/dreamer-of-dune-brian-herbert/",
+        "https://thelongbookclub.com/book/sisterhood-of-dune-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/dune-the-butlerian-jihad-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/dune-house-atreides-brian-herbert-kevin-j-anderson/"
+      ],
+      "note": "11/12 submitted; hunters-of-dune-brian-herbert-kevin-j-anderson rolled over to Batch 37 due to GSC daily quota."
     }
   ],
-  "nextUpcomingBatch": "Batch 36 (Day 36 - Dec 12 Audit: Core Genre Hubs & Blockbuster Fantasy/Romantasy)",
+  "nextUpcomingBatch": "Batch 37 (Day 37 - Dune Universe Launch Part 2: Finale, Interquels, Caladan & Companions)",
   "batches": {
     "Batch 3 (Day 3 - New Editorial, Shelley Hub & Verified Unindexed Marquee Titles)": [
       "https://thelongbookclub.com/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/",
@@ -1168,21 +1187,50 @@
       "https://thelongbookclub.com/book/babel-rf-kuang/",
       "https://thelongbookclub.com/book/other-worlds-than-these-stephen-king-peter-straub/"
     ],
-    "Batch 36 (Day 36 - Dec 12 Audit: Core Genre Hubs & Blockbuster Fantasy/Romantasy)": [
+    "Batch 36 (Day 36 - Dune Universe Launch Part 1: Collection 023, Journal, Hubs & Series Starters)": [
+      "https://thelongbookclub.com/collections/dune-universe/",
       "https://thelongbookclub.com/journal/dune-part-three-books-in-order-how-the-films-map-to-frank-herberts-audiobooks/",
+      "https://thelongbookclub.com/book/dune-frank-herbert/",
+      "https://thelongbookclub.com/book/dune-messiah-frank-herbert/",
+      "https://thelongbookclub.com/author/brian-herbert/",
+      "https://thelongbookclub.com/author/kevin-j-anderson/",
+      "https://thelongbookclub.com/narrator/scott-brick/",
       "https://thelongbookclub.com/book/dreamer-of-dune-brian-herbert/",
       "https://thelongbookclub.com/book/sisterhood-of-dune-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/dune-the-butlerian-jihad-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/dune-house-atreides-brian-herbert-kevin-j-anderson/"
+    ],
+    "Batch 37 (Day 37 - Dune Universe Launch Part 2: Finale, Interquels, Caladan & Companions)": [
+      "https://thelongbookclub.com/book/hunters-of-dune-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/sandworms-of-dune-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/princess-of-dune-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/paul-of-dune-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/the-winds-of-dune-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/dune-the-duke-of-caladan-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/dune-the-lady-of-caladan-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/dune-the-heir-of-caladan-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/the-road-to-dune-frank-herbert-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/a-masterpiece-in-disarray-max-evry/",
+      "https://thelongbookclub.com/book/dune-and-philosophy-kevin-s-decker/",
+      "https://thelongbookclub.com/book/dune-the-machine-crusade-brian-herbert-kevin-j-anderson/"
+    ],
+    "Batch 38 (Day 38 - Final 4 Dune Prequels & Dec 12 Audit Core Hubs)": [
+      "https://thelongbookclub.com/book/dune-the-battle-of-corrin-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/dune-house-harkonnen-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/dune-house-corrino-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/mentats-of-dune-brian-herbert-kevin-j-anderson/",
+      "https://thelongbookclub.com/book/navigators-of-dune-brian-herbert-kevin-j-anderson/",
       "https://thelongbookclub.com/book/children-of-strife-adrian-tchaikovsky/",
       "https://thelongbookclub.com/genre/romance/",
       "https://thelongbookclub.com/genre/gothic/",
       "https://thelongbookclub.com/genre/contemporary-fiction/",
       "https://thelongbookclub.com/genre/military-fantasy/",
       "https://thelongbookclub.com/genre/low-fantasy/",
-      "https://thelongbookclub.com/genre/first-contact/",
-      "https://thelongbookclub.com/genre/family-drama/",
-      "https://thelongbookclub.com/book/a-clash-of-kings-george-rr-martin/"
+      "https://thelongbookclub.com/genre/first-contact/"
     ],
-    "Batch 37 (Day 37 - Dec 12 Audit: 2026 Long List Never-Submitted Releases & Classics)": [
+    "Batch 39 (Day 39 - Dec 12 Audit: 2026 Long List & Blockbusters)": [
+      "https://thelongbookclub.com/genre/family-drama/",
+      "https://thelongbookclub.com/book/a-clash-of-kings-george-rr-martin/",
       "https://thelongbookclub.com/book/the-disappearers-marlon-james/",
       "https://thelongbookclub.com/book/american-hagwon-min-jin-lee/",
       "https://thelongbookclub.com/book/john-of-john-douglas-stuart/",
@@ -1192,11 +1240,11 @@
       "https://thelongbookclub.com/book/the-finest-hotel-in-kabul-lyse-doucet/",
       "https://thelongbookclub.com/book/the-boundless-deep-richard-holmes/",
       "https://thelongbookclub.com/book/alexander-god-king-man-edmund-richardson/",
-      "https://thelongbookclub.com/book/peak-human-johan-norberg/",
-      "https://thelongbookclub.com/book/war-and-peace-leo-tolstoy/",
-      "https://thelongbookclub.com/book/ulysses-james-joyce/"
+      "https://thelongbookclub.com/book/peak-human-johan-norberg/"
     ],
-    "Batch 38 (Day 38 - Dec 12 Audit: High-Demand Sci-Fi, Fantasy & Historical Marathons)": [
+    "Batch 40 (Day 40 - Dec 12 Audit: High-Demand Sci-Fi, Fantasy & Historical)": [
+      "https://thelongbookclub.com/book/war-and-peace-leo-tolstoy/",
+      "https://thelongbookclub.com/book/ulysses-james-joyce/",
       "https://thelongbookclub.com/book/outlander-diana-gabaldon/",
       "https://thelongbookclub.com/book/hyperion-dan-simmons/",
       "https://thelongbookclub.com/book/stranger-in-a-strange-land-robert-a-heinlein/",
@@ -1206,11 +1254,11 @@
       "https://thelongbookclub.com/book/the-atlas-complex-olivie-blake/",
       "https://thelongbookclub.com/book/the-first-fifteen-lives-of-harry-august-claire-north/",
       "https://thelongbookclub.com/book/pandoras-star-peter-f-hamilton/",
-      "https://thelongbookclub.com/book/polostan-neal-stephenson/",
-      "https://thelongbookclub.com/book/the-peripheral-william-gibson/",
-      "https://thelongbookclub.com/book/bleak-house-charles-dickens/"
+      "https://thelongbookclub.com/book/polostan-neal-stephenson/"
     ],
-    "Batch 39 (Day 39 - Dec 12 Audit Final Cleanup: Remaining Books, Authors & Narrators)": [
+    "Batch 41 (Day 41 - Dec 12 Audit Final Cleanup: Remaining Books, Authors & Narrators)": [
+      "https://thelongbookclub.com/book/the-peripheral-william-gibson/",
+      "https://thelongbookclub.com/book/bleak-house-charles-dickens/",
       "https://thelongbookclub.com/book/brimstone-callie-hart/",
       "https://thelongbookclub.com/book/the-complete-chronicles-of-narnia-the-classic-bbc-radio-4-full-cast-dramatisations-c-s-lewis/",
       "https://thelongbookclub.com/book/2666-roberto-bolao/",
@@ -1220,21 +1268,16 @@
       "https://thelongbookclub.com/book/sidetracked-henning-mankell/",
       "https://thelongbookclub.com/author/callie-hart/",
       "https://thelongbookclub.com/author/domagoj-kurmaic/",
-      "https://thelongbookclub.com/author/zogarth/",
-      "https://thelongbookclub.com/narrator/january-lavoy/",
-      "https://thelongbookclub.com/narrator/andrew-cullum/"
+      "https://thelongbookclub.com/author/zogarth/"
     ],
-    "Batch 40 (Day 40 - Queue Spillover)": [
-      "https://thelongbookclub.com/book/mentats-of-dune-brian-herbert-kevin-j-anderson/",
-      "https://thelongbookclub.com/book/navigators-of-dune-brian-herbert-kevin-j-anderson/",
-      "https://thelongbookclub.com/book/dune-the-duke-of-caladan-brian-herbert-kevin-j-anderson/",
-      "https://thelongbookclub.com/book/dune-the-lady-of-caladan-brian-herbert-kevin-j-anderson/",
-      "https://thelongbookclub.com/book/dune-the-heir-of-caladan-brian-herbert-kevin-j-anderson/",
+    "Batch 42 (Day 42 - Queue Spillover)": [
+      "https://thelongbookclub.com/narrator/january-lavoy/",
+      "https://thelongbookclub.com/narrator/andrew-cullum/",
       "https://thelongbookclub.com/book/a-feast-for-crows-george-rr-martin/",
       "https://thelongbookclub.com/book/house-of-earth-and-blood-sarah-j-maas/",
       "https://thelongbookclub.com/book/quicksilver-callie-hart/"
     ]
   },
   "totalIndexedInGSC": 1106,
-  "totalRemainingToSubmit": 56
+  "totalRemainingToSubmit": 65
 }
