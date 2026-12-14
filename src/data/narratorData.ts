@@ -666,12 +666,12 @@ export const narratorData: Record<string, NarratorProfile> = {
     'scott-brick': {
         slug: 'scott-brick',
         name: 'Scott Brick',
-        heroBio: 'One of the most prolific titans in audiobook history, celebrated for his cinematic intensity and emotional gravitas across [Justin Cronin](/author/justin-cronin/)’s [The Passage](/book/the-passage-justin-cronin/) and [Ron Chernow](/author/ron-chernow/)’s [Hamilton](/book/hamilton-ron-chernow/).',
+        heroBio: 'One of the most prolific titans in audiobook history, synonymous with [Frank Herbert](/author/frank-herbert/)’s [Dune](/book/dune-frank-herbert/) and its 400-plus-hour expanded saga alongside [Justin Cronin](/author/justin-cronin/)’s [The Passage](/book/the-passage-justin-cronin/) and [Ron Chernow](/author/ron-chernow/)’s [Hamilton](/book/hamilton-ron-chernow/).',
         styleBadges: ['historical-gravitas', 'propulsive-momentum'],
         audibleUrl: 'https://www.amazon.co.uk/s?k=Scott+Brick&i=audible&tag=thelongbookclub-21',
         referenceUrl: 'https://en.wikipedia.org/wiki/Scott_Brick',
         referenceLabel: 'Scott Brick Wiki',
-        topGenres: ['Science Fiction', 'Post-Apocalyptic', 'Biography', 'Techno-Thriller'],
+        topGenres: ['Science Fiction', 'Space Opera', 'Post-Apocalyptic', 'Biography'],
         vocalHallmarksKeywords: [
             'Cinematic',
             'Tension,',
@@ -686,9 +686,9 @@ export const narratorData: Record<string, NarratorProfile> = {
         },
         soundcheckBookSlug: 'the-passage-justin-cronin',
         topBookSlugs: [
+            'dune-frank-herbert',
             'the-passage-justin-cronin',
-            'hamilton-ron-chernow',
-            'jurassic-park-michael-crichton'
+            'hamilton-ron-chernow'
         ]
     },
     'steven-pacey': {
