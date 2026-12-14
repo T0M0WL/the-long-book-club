@@ -4,7 +4,7 @@ import AudioPlayer from './AudioPlayer';
 import type { GraphicAudioPart } from '../data/books';
 import { slugify } from '../utils/slugify';
 import { resolveAudibleAffiliateUrl } from '../utils/affiliateLinks';
-import { isQualifyingNarrator, cleanNarrators } from '../utils/creatorUtils';
+import { isQualifyingNarrator, parseNarrators } from '../utils/creatorUtils';
 import {
     NARRATOR_BADGES,
     getNarratorVocalStyles,
@@ -31,10 +31,10 @@ interface BadgeDisplayItem {
 }
 
 const renderNarratorWithLinks = (rawNarrator: string) => {
-    const cleaned = cleanNarrators(rawNarrator);
-    if (cleaned.length === 0) return rawNarrator;
+    const parsed = parseNarrators(rawNarrator);
+    if (parsed.length === 0) return rawNarrator;
 
-    const qualifyingNames = cleaned.filter(name => isQualifyingNarrator(name));
+    const qualifyingNames = parsed.filter(name => isQualifyingNarrator(name));
     if (qualifyingNames.length === 0) return rawNarrator;
 
     const escaped = qualifyingNames.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
@@ -87,12 +87,15 @@ const SoundCheckCard: React.FC<SoundCheckCardProps> = ({
     // Look up vocal style badges for all narrators on this audiobook
     // (Multi-book narrators display their curated badges; 1-book narrators display their dominant style from this SoundCheck)
     const uniqueBadges = useMemo<BadgeDisplayItem[]>(() => {
-        const cleaned = cleanNarrators(narrator);
-        if (cleaned.length === 0) return [];
+        const parsed = parseNarrators(narrator);
+        const badgeCandidates = parsed.length >= 4
+            ? parsed.filter(name => isQualifyingNarrator(name))
+            : parsed;
+        if (badgeCandidates.length === 0) return [];
 
         const badgeMap = new Map<string, BadgeDisplayItem>();
 
-        cleaned.forEach(name => {
+        badgeCandidates.forEach(name => {
             const styleIds = getNarratorVocalStyles(name, [{
                 narrator,
                 soundCheck: soundCheckText

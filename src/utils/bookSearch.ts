@@ -229,6 +229,10 @@ const SEARCH_ALIASES: SearchAlias[] = [
         matchBook: e => e.titleNorm.includes('project hail mary')
     },
     {
+        triggers: ['arrakis', 'muaddib', 'paul atreides', 'fremen', 'bene gesserit', 'dune prophecy', 'dune part three', 'dune 3', 'dune 7', 'butlerian jihad', 'kralizec', 'david lynch dune'],
+        matchBook: e => e.titleNorm.includes('dune') || e.seriesNorm.includes('dune') || e.seriesNorm.includes('caladan') || e.authorNorm.includes('frank herbert') || e.authorNorm.includes('brian herbert')
+    },
+    {
         triggers: ['3bp', 'three body', '3 body', 'remembrance of earths past'],
         matchBook: e => e.seriesNorm.includes('remembrance of earths past') || e.titleNorm.includes('three body') || e.authorNorm.includes('cixin liu')
     },

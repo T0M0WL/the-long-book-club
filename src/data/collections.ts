@@ -1,7 +1,34 @@
 export interface CollectionSection {
+    id?: string;
+    eyebrow?: string;
     heading: string;
     description?: string;
     bookIds: string[];
+}
+
+export interface CollectionStat {
+    value: string;
+    label: string;
+}
+
+export interface CollectionFeatureItem {
+    era: string;
+    title: string;
+    format: string;
+    summary: string;
+    bookLink?: {
+        label: string;
+        path: string;
+    };
+}
+
+export interface CollectionFeatureSection {
+    id?: string;
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    items: CollectionFeatureItem[];
+    footerMarkdown?: string;
 }
 
 export interface Collection {
@@ -13,10 +40,13 @@ export interface Collection {
     heroSubtitle: string;
     editorialHeading?: string;
     editorialIntro: string;
+    editorialBody?: string[];
+    stats?: CollectionStat[];
     description?: string; // Kept for backwards compatibility
     coverUrl: string; // Placeholder for now or re-use a book cover
     bookIds: string[];
     sections?: CollectionSection[];
+    featureSection?: CollectionFeatureSection;
     topGraphic?: string; // Card header background graphic
     iconSvg?: string; // Dynamic SVG icon overlaid on topGraphic
     iconColor?: string; // Paired hex color for the SVG icon overlay
@@ -24,6 +54,147 @@ export interface Collection {
 }
 
 export const collections: Collection[] = [
+    {
+        id: 'dune-universe',
+        title: 'The Complete Dune Universe: Every Audiobook in Order',
+        slug: 'dune-universe',
+        coverUrl: '/covers/dune-frank-herbert.jpg',
+        cardOverview: 'From a car-manual publisher’s gamble to 523+ hours of sci-fi audio. Every Frank Herbert classic, expanded prequel, finale, and companion history mapped in order.',
+        heroSubtitle: 'Explore all 27 Dune audiobooks spanning 15,000 in-universe years and 523+ hours of listening, from Frank Herbert’s original six to Brian Herbert’s prequels, finale, and companion histories.',
+        editorialHeading: 'From Car Manuals to a 523-Hour Empire',
+        editorialIntro: 'Rejected by more than twenty publishers before Philadelphia car-manual specialist Chilton Books took a chance in 1965, Frank Herbert’s [Dune](/book/dune-frank-herbert/) has grown into **27 unabridged audiobooks totalling 523 hours and 31 minutes** across 15,000 years of fictional history.',
+        description: 'From a car-manual publisher’s gamble to 523+ hours of sci-fi audio. Every Frank Herbert classic, expanded prequel, finale, and companion history mapped in order.',
+        bookIds: [
+            '20', '68', '69', '302', '303', '304',
+            '728', '729', '730',
+            '722', '723', '724',
+            '731', '732', '733',
+            '739', '725', '726', '727',
+            '740', '741', '734', '735',
+            '721', '736', '737', '738'
+        ],
+        editorialBody: [
+            'Before *Dune* reshaped modern science fiction, more than twenty publishing houses turned Frank Herbert away. Too long at over 215,000 words, too dense, and too expensive to print, one editor famously admitted that passing on it might prove "the mistake of the decade" before rejecting it anyway. Inspired in 1957 while researching a US government project to stop drifting sand dunes from swallowing Florence, Oregon, Herbert finally found a home with Chilton Books, a Philadelphia publisher overwhelmingly famous for automotive repair manuals. Champion editor Sterling Lanier was even fired when initial hardcover sales moved slowly, right before the novel won the inaugural Nebula Award and sold tens of millions of copies.',
+            'Six decades later, that stubborn manuscript has unfurled into one of the largest long-form audio archives in publishing: **23 full-length novels (461h 53m)** and **4 companion biographies, archives, and critical histories (61h 38m)**, adding up to **523 hours and 31 minutes** (nearly 22 straight days of nonstop playback). Veteran narrator Scott Brick alone carries **395+ solo hours** across nineteen expanded-universe titles, creating an astonishingly consistent vocal thread across millennia of lore. *(Completist note: two shorter tie-in collections, Tales of Dune and Sands of Dune, run under six hours each and sit outside our 10+ hour catalog.)*',
+            '**Where should you press play first?** Even though the timeline stretches back ten millennia, always start with **Frank Herbert’s original six novels in publication order** (100h 25m) before branching into Brian Herbert and Kevin J. Anderson’s brisker, blockbuster-paced prequels and finale. Audio heads-up for December 2026: alongside the classic 2007 full-cast edition of [Dune](/book/dune-frank-herbert/), Macmillan Audio quietly released a brand-new 23h 35m recording led by Dylan Reilly Fitzpatrick in late November 2026 (hard to spot in Amazon search!). You can **preview and compare both editions side by side** on our [Dune edition guide](/book/dune-frank-herbert/#alternate-edition).'
+        ],
+        stats: [
+            { value: '27', label: 'Audiobooks' },
+            { value: '523+', label: 'Hours!' },
+            { value: '15,000+', label: 'Years of Lore' },
+            { value: '20+', label: 'Rejections' }
+        ],
+        sections: [
+            {
+                id: 'frank-herbert-core',
+                eyebrow: '1965–1985 · 6 Books · 100h 25m · Start Here',
+                heading: 'Frank Herbert’s Original Six-Book Saga',
+                description: 'The philosophical bedrock of the entire universe, presented in strict publication order. Spanning roughly 5,000 years from Paul Atreides’s arrival on Arrakis to the distant crisis on Chapterhouse, these six novels pair sweeping ecological worldbuilding with sharp warnings against charismatic power. Denis Villeneuve’s cinema trilogy only covers Books 1 and 2, leaving over 70 hours of Frank Herbert’s wildest storytelling completely unadapted on the big screen.',
+                bookIds: ['20', '68', '69', '302', '303', '304'],
+            },
+            {
+                id: 'legends-of-dune',
+                eyebrow: '~10,000 Years Before Dune · 3 Books · 76h 46m',
+                heading: 'Legends of Dune Trilogy: The Butlerian Jihad',
+                description: 'Written by Brian Herbert and Kevin J. Anderson and narrated solo by Scott Brick, this colossal prequel trilogy leaps ten millennia backward to depict humanity’s century-long war against the artificial intelligence Omnius, the cyborg Titans, and the chilling robot Erasmus. It explains why thinking machines were outlawed across the Imperium and dramatises the bitter schism that sparked the Atreides-Harkonnen blood feud.',
+                bookIds: ['728', '729', '730'],
+            },
+            {
+                id: 'great-schools-of-dune',
+                eyebrow: '~10,000 Years Before Dune · 3 Books · 60h 56m · HBO Dune: Prophecy Era',
+                heading: 'Great Schools of Dune Trilogy',
+                description: 'Set roughly eighty years after the Battle of Corrin, this three-book arc chronicles how humanity replaced banned computers with disciplined human orders: the Bene Gesserit Sisterhood, the Mentat computational schools, and the spice-mutated Guild Navigators. Book 1 ([Sisterhood of Dune](/book/sisterhood-of-dune-brian-herbert-kevin-j-anderson/)) directly inspired HBO’s prestige series *Dune: Prophecy*.',
+                bookIds: ['722', '723', '724'],
+            },
+            {
+                id: 'prelude-to-dune',
+                eyebrow: '~35 Years Before Dune · 3 Books · 77h 7m',
+                heading: 'Prelude to Dune: The House Trilogy',
+                description: 'The first expanded-universe trilogy ever published (1999–2001) and still the smoothest entry point into Brian Herbert and Kevin J. Anderson’s catalog once you finish Frank’s core six. Unfolding in the generation before Paul Atreides, these 24-to-26-hour marathons follow young Duke Leto on Ix, Baron Harkonnen’s cursed transformation, Pardot Kynes’s green dream for Arrakis, and Emperor Shaddam IV’s ruthless climb to the throne.',
+                bookIds: ['731', '732', '733'],
+            },
+            {
+                id: 'caladan-and-princess',
+                eyebrow: '~1–5 Years Before Dune · 4 Books · 70h 51m',
+                heading: 'The Road to Arrakis: Princess of Dune & The Caladan Trilogy',
+                description: 'Zooming straight into the final years before House Atreides receives the Emperor’s fatal order to govern Arrakis, these four recent prequels (2020–2023) spotlight the key players right before the curtain rises on *Dune*. Start with [Princess of Dune](/book/princess-of-dune-brian-herbert-kevin-j-anderson/) for young Irulan and Chani, then ride through the stormy ocean-world politics of Duke Leto, Lady Jessica, and fifteen-year-old Paul.',
+                bookIds: ['739', '725', '726', '727'],
+            },
+            {
+                id: 'heroes-and-dune-7',
+                eyebrow: 'Mid-Saga Interquels & Grand Finale · 4 Books · 75h 48m',
+                heading: 'Heroes of Dune & The "Dune 7" Finale',
+                description: 'Two distinct phases close out the fiction timeline. First, [Paul of Dune](/book/paul-of-dune-brian-herbert-kevin-j-anderson/) and [The Winds of Dune](/book/the-winds-of-dune-brian-herbert-kevin-j-anderson/) fill the tumultuous off-page gaps between Frank Herbert’s first three books. Then, drawn from outline notes discovered in Frank Herbert’s safe-deposit box, [Hunters of Dune](/book/hunters-of-dune-brian-herbert-kevin-j-anderson/) and [Sandworms of Dune](/book/sandworms-of-dune-brian-herbert-kevin-j-anderson/) resolve the 1985 *Chapterhouse* cliffhanger and unite all 15,000 years of lore in the final battle of Kralizec.',
+                bookIds: ['740', '741', '734', '735'],
+            },
+            {
+                id: 'biography-and-companions',
+                eyebrow: 'Non-Fiction, Archives & Film History · 4 Books · 61h 38m',
+                heading: 'The Maker & The Myth: Biography, Archives & Philosophy',
+                description: 'Step behind the curtain of Arrakis with four substantial non-fiction and archival listens. From Brian Herbert’s intimate biography of his father and Frank’s own lost proto-novel *Spice Planet* in [The Road to Dune](/book/the-road-to-dune-frank-herbert-brian-herbert-kevin-j-anderson/) to the glorious chaos of David Lynch’s 1984 movie and the deep philosophy powering Herbert’s desert politics, every volume earns its credit.',
+                bookIds: ['721', '736', '737', '738'],
+            },
+        ],
+        featureSection: {
+            id: 'dune-on-screen',
+            eyebrow: 'Cinema & Television Map',
+            heading: 'Dune on Screen: Fifty Years of Trying to Film the Unfilmable',
+            intro: 'Long before *Dune: Part Three* arrived in cinemas in December 2026, directors spent half a century wrestling Frank Herbert’s internal monologues and desert ecology onto screen. Here is how every major film, unmade legend, and TV series connects back to the audiobooks above.',
+            items: [
+                {
+                    era: '1975 (Unmade)',
+                    title: 'Alejandro Jodorowsky’s Dune',
+                    format: 'Unproduced Film · 2013 Documentary',
+                    summary: 'A planned 14-hour psychedelic epic recruiting Pink Floyd, Salvador Dalí, Orson Welles, Moebius, and H.R. Giger. It collapsed before cameras rolled, yet its storyboard bible quietly reshaped Star Wars, Alien, and decades of sci-fi cinema.'
+                },
+                {
+                    era: '1984',
+                    title: 'David Lynch’s Dune',
+                    format: 'Feature Film · Universal / Dino De Laurentiis',
+                    summary: 'Starring Kyle MacLachlan, Patrick Stewart, and Sting, Lynch’s baroque, whispered-monologue adaptation was famously slashed in the editing room into a polarizing cult landmark. Hear the full backstage drama in our 16h 50m oral history pick.',
+                    bookLink: {
+                        label: 'A Masterpiece in Disarray (16h 50m)',
+                        path: '/book/a-masterpiece-in-disarray-max-evry/'
+                    }
+                },
+                {
+                    era: '2000 & 2003',
+                    title: 'Sci-Fi Channel’s Dune & Children of Dune',
+                    format: 'Two Prestige TV Miniseries (6 Episodes Total)',
+                    summary: 'Lower-budget yet impressively faithful to the page, these Emmy-winning miniseries (featuring Alec Newman, Susan Sarandon, and a young James McAvoy) remain the only screen adaptation to dramatise Book 3, Children of Dune.',
+                    bookLink: {
+                        label: 'Children of Dune (19h 42m)',
+                        path: '/book/children-of-dune-frank-herbert/'
+                    }
+                },
+                {
+                    era: '2024–Present',
+                    title: 'HBO’s Dune: Prophecy',
+                    format: 'Television Series · Season 1 Out, Season 2 In Production',
+                    summary: 'Set 10,000 years before Paul Atreides, HBO’s dark political drama draws directly from Brian Herbert and Kevin J. Anderson’s Sisterhood of Dune, charting how Valya Harkonnen forged the Bene Gesserit into the Imperium’s shadow power.',
+                    bookLink: {
+                        label: 'Sisterhood of Dune (20h 36m)',
+                        path: '/book/sisterhood-of-dune-brian-herbert-kevin-j-anderson/'
+                    }
+                },
+                {
+                    era: '2021, 2024 & Dec 2026',
+                    title: 'Denis Villeneuve’s Dune Trilogy (Parts One, Two & Three)',
+                    format: 'Theatrical Trilogy · Warner Bros. & Legendary',
+                    summary: 'Parts One and Two complete Book 1 (Dune), while Dune: Part Three (out Dec 18, 2026) adapts Book 2 (Dune Messiah), starring Timothée Chalamet, Zendaya, Florence Pugh, and Robert Pattinson as Scytale, leaving Books 3 through 6 wide open for audiobook listeners.',
+                    bookLink: {
+                        label: 'Dune Messiah (9h 7m)',
+                        path: '/book/dune-messiah-frank-herbert/'
+                    }
+                }
+            ],
+            footerMarkdown: 'Want a chapter-by-chapter breakdown of how Villeneuve’s three movies line up with Frank Herbert’s books? Read our [Dune: Part Three & Complete Audiobook Listening Guide](/journal/dune-part-three-books-in-order-how-the-films-map-to-frank-herberts-audiobooks/) in the Journal.'
+        },
+        topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Sage-Green.gif',
+        iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/dune-universe-icon.svg',
+        iconColor: '#2c5143',
+        collectionNumber: '023'
+    },
     {
         id: 'winter-audiobooks',
         title: 'Best Long Winter Audiobooks: Folklore, Frost & Fireside Epics',

@@ -37,10 +37,10 @@ export const splitAuthors = (raw?: string): string[] => {
 };
 
 /**
- * Splits and cleans narrator strings into individual narrator names,
- * stripping regional/audio edition tags like (UK), (US), (Unabridged), etc.
+ * Parses and cleans ALL individual narrator names from a narrator credit string,
+ * stripping regional/audio edition tags like (UK), (US), (Unabridged), Full Cast, et al.
  */
-export const cleanNarrators = (raw?: string): string[] => {
+export const parseNarrators = (raw?: string): string[] => {
     if (!raw) return [];
     // Remove (UK), (US), (Unabridged), (GraphicAudio), (Anniversary...)
     let text = raw.replace(/\((UK|US|Unabridged|GraphicAudio|Anniversary[^\)]*)\)/gi, '');
@@ -69,8 +69,16 @@ export const cleanNarrators = (raw?: string): string[] => {
             }
         }
     }
-    // If 4 or more narrators are credited, this is an ensemble cast / full-cast dramatization.
-    // We treat it as a Full Cast ensemble rather than generating individual solo narrator hubs.
+    return results;
+};
+
+/**
+ * Splits and cleans narrator strings for solo / small-cast hub qualification.
+ * Ensemble casts with 4+ narrators do not create standalone hubs from scratch,
+ * though qualifying narrators are still credited for those books in getNarratorStats.
+ */
+export const cleanNarrators = (raw?: string): string[] => {
+    const results = parseNarrators(raw);
     if (results.length >= 4) {
         return [];
     }
@@ -136,6 +144,8 @@ export const getNarratorStats = (
 ): CreatorItem[] => {
     const map = new Map<string, Book[]>();
 
+    // Pass 1: Build qualifying narrator hubs from solo & small-cast (<4) audiobooks
+    // so large ensemble / full-cast dramatizations never spawn thin minor-actor hubs.
     allBooks.forEach(b => {
         const names = cleanNarrators(b.narrator);
         names.forEach(name => {
@@ -147,6 +157,29 @@ export const getNarratorStats = (
                 list.push(b);
             }
         });
+    });
+
+    // Pass 2: Credit multi-cast (4+ narrator) audiobooks (e.g. Dune, Dune Messiah,
+    // Iron Gold, Dracula) onto the hubs of narrators who already qualify from Pass 1.
+    const qualifiedNames = new Set<string>();
+    map.forEach((bookList, name) => {
+        if (bookList.length >= minThreshold) {
+            qualifiedNames.add(name);
+        }
+    });
+
+    allBooks.forEach(b => {
+        const allNames = parseNarrators(b.narrator);
+        if (allNames.length >= 4) {
+            allNames.forEach(name => {
+                if (qualifiedNames.has(name)) {
+                    const list = map.get(name)!;
+                    if (!list.some(existing => existing.id === b.id)) {
+                        list.push(b);
+                    }
+                }
+            });
+        }
     });
 
     const items: CreatorItem[] = [];

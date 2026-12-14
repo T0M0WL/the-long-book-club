@@ -780,8 +780,8 @@ async function prerender() {
     console.log(`✅ Prerendered ${gCount} "Thick" genre pages.`);
 
     // --- Static Hub Prerendering (Enriched) ---
-    // Helper to clean narrators
-    const cleanNarrators = (raw) => {
+    // Helper to parse all narrators vs. solo/small-cast hub qualifiers
+    const parseNarrators = (raw) => {
         if (!raw) return [];
         let text = raw.replace(/\((UK|US|Unabridged|GraphicAudio|Anniversary[^\)]*)\)/gi, '');
         text = text.replace(/\s*\/\s*/g, ',');
@@ -796,6 +796,11 @@ async function prerender() {
                 if (!results.includes(p)) results.push(p);
             }
         }
+        return results;
+    };
+
+    const cleanNarrators = (raw) => {
+        const results = parseNarrators(raw);
         if (results.length >= 4) return [];
         return results;
     };
@@ -819,6 +824,25 @@ async function prerender() {
             const list = narratorsMap.get(name);
             if (!list.some(existing => existing.id === book.id)) {
                 list.push(book);
+            }
+        }
+    }
+
+    // Pass 2: Credit multi-cast (4+ narrator) books onto already-qualifying Narrator Hubs
+    const qualifiedNarratorNames = new Set();
+    narratorsMap.forEach((booksInNarrator, name) => {
+        if (booksInNarrator.length >= 2) qualifiedNarratorNames.add(name);
+    });
+    for (const book of allBooks) {
+        const allNames = parseNarrators(book.narrator);
+        if (allNames.length >= 4) {
+            for (const name of allNames) {
+                if (qualifiedNarratorNames.has(name)) {
+                    const list = narratorsMap.get(name);
+                    if (!list.some(existing => existing.id === book.id)) {
+                        list.push(book);
+                    }
+                }
             }
         }
     }
@@ -1459,6 +1483,7 @@ async function prerender() {
             const heroSubtitle = extractField(block, 'heroSubtitle');
             const editorialHeading = extractField(block, 'editorialHeading');
             const editorialIntro = extractField(block, 'editorialIntro', false);
+            const editorialBody = extractArray(block, 'editorialBody');
             const desc = extractField(block, 'description');
             const coverUrl = extractField(block, 'coverUrl') || '/assets/social-share-2.jpg';
 
@@ -1492,10 +1517,15 @@ async function prerender() {
             }
             bookListHtml += '</ul>';
 
+            const extraBriefingHtml = (editorialBody && editorialBody.length > 0)
+                ? editorialBody.map(p => `<p>${formatRichTextHtml(p)}</p>`).join('')
+                : '';
+
             const briefingHtml = editorialIntro ? `
                 <div class="curator-briefing" style="margin: 20px 0; padding: 15px; background: #fafaf6; border-left: 3px solid #ed835e;">
                     <h2>${escapeHtml(editorialHeading || "Curator's Briefing")}</h2>
                     <p>${formatRichTextHtml(editorialIntro)}</p>
+                    ${extraBriefingHtml}
                 </div>
             ` : '';
 

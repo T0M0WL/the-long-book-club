@@ -37,8 +37,8 @@ export const CollectionDetail = () => {
 
     if (['romantasy', 'graphic-audio', 'litrpg-gamelit', 'space-opera', 'post-apocalyptic-survival'].includes(slug || '')) {
         themeColor = 'var(--color-brand-cloud)'; // White for Dark Heros
-    } else if (['bucket-list', 'dark-academia', 'long-life-stories', 'best-long-books-2025', 'best-long-books-2026', 'nordic-noir', 'grimdark-fantasy', 'mythology-epics', 'british-espionage', 'silkpunk', 'time-travel', 'hard-magic-systems', 'winter-audiobooks'].includes(slug || '')) {
-        themeColor = 'var(--color-brand-sage)'; // Sage for Bucket List, Dark Academia, Long Life, Best of 2025/2026, Nordic Noir, Grimdark, Mythology, British Espionage, Silkpunk, Time Travel, Hard Magic Systems, Winter Audiobooks
+    } else if (['dune-universe', 'bucket-list', 'dark-academia', 'long-life-stories', 'best-long-books-2025', 'best-long-books-2026', 'nordic-noir', 'grimdark-fantasy', 'mythology-epics', 'british-espionage', 'silkpunk', 'time-travel', 'hard-magic-systems', 'winter-audiobooks'].includes(slug || '')) {
+        themeColor = 'var(--color-brand-sage)'; // Sage for Dune Universe, Bucket List, Dark Academia, Long Life, Best of 2025/2026, Nordic Noir, Grimdark, Mythology, British Espionage, Silkpunk, Time Travel, Hard Magic Systems, Winter Audiobooks
     }
 
     // Determine Active Link Text Color based on spec
@@ -46,7 +46,7 @@ export const CollectionDetail = () => {
         if (!s) return 'var(--color-brand-slate)';
         if (['romantasy', 'graphic-audio', 'litrpg-gamelit', 'space-opera', 'post-apocalyptic-survival'].includes(s)) return 'var(--color-brand-coral)';
         if (['longest-ever', 'magical-realism', 'cozy-fantasy', 'cozy-crime'].includes(s)) return 'var(--color-brand-sage)';
-        if (['long-life-stories', 'bucket-list', 'grimdark-fantasy', 'mythology-epics', 'silkpunk', 'time-travel', 'winter-audiobooks'].includes(s)) return 'var(--color-brand-forrest)';
+        if (['dune-universe', 'long-life-stories', 'bucket-list', 'grimdark-fantasy', 'mythology-epics', 'silkpunk', 'time-travel', 'winter-audiobooks'].includes(s)) return 'var(--color-brand-forrest)';
         // Default for others (including dark-academia, nordic-noir, post-apocalyptic-survival which use Slate)
         return 'var(--color-brand-slate)';
     };
@@ -79,6 +79,12 @@ export const CollectionDetail = () => {
         'var(--color-brand-cloud)': '#eae8da'
     };
     const currentThemeColor = brandColors[themeColor] || '#2c5143';
+
+    const formatInlineMarkdown = (text: string) =>
+        text
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color: var(--color-brand-coral); text-decoration: underline; text-underline-offset: 3px; font-weight: 500;">$1</a>');
 
     const renderBookCard = (book: NonNullable<typeof collectionBooks[number]>) => (
         <div key={book.id} style={{ display: 'flex', flexDirection: 'column' }}>
@@ -958,6 +964,39 @@ export const CollectionDetail = () => {
                             chevronOpacity={0.5}
                         />
                     </>
+                ) : collection.slug === 'dune-universe' ? (
+                    <>
+                        <Hero
+                            backgroundImage="/assets/collections-hero-images/LongBookClub-Forrest-Hero-Image-01.gif"
+                            topGraphic="/assets/collections-hero-images/Collections Icons SVGs/dune-universe-icon.svg"
+                            topGraphicDimensions={getBalancedDims('dune-universe')}
+                            title={collection.title}
+                            subtitle={collection.heroSubtitle || collection.description}
+                            sectionHeight="auto"
+                            sectionMinHeight="600px"
+                            sectionPadding="11rem 1rem 8rem 1rem"
+                            contentPaddingTop="0"
+                            titleFontSize="4.5rem"
+                            titleLineHeight={1.05}
+                            subtitleFontSize="1.4rem"
+                            subtitleLineHeight={1.6}
+                            useDynamicColor={false}
+                            titleColor="var(--color-brand-sage)"
+                            subtitleColor="var(--color-brand-sage)"
+                            separatorColor="var(--color-brand-sage)"
+                            showCornerGraphics={false}
+                            overlayOpacity={0}
+                            topGraphicColor="var(--color-brand-sage)"
+                            topGraphicBlendMode="normal"
+                            topGraphicFilter="none"
+                            topGraphicOpacity={0.9}
+                            contentBlendMode="normal"
+                            titleBlendMode="normal"
+                            titleOpacity={1}
+                            chevronColor="var(--color-brand-sage)"
+                            chevronOpacity={0.5}
+                        />
+                    </>
                 ) : collection.slug === 'winter-audiobooks' ? (
                     <>
                         <Hero
@@ -1019,12 +1058,79 @@ export const CollectionDetail = () => {
             <div className="page-container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', maxWidth: '1280px', padding: '0 2rem 6rem 2rem' }}>
                 <div id="scroll-target" style={{ scrollMarginTop: '2rem', height: 0 }} />
 
+                {/* Optional Deep-Dive Stat Circles (Narrator Hub Style) */}
+                {collection.stats && collection.stats.length > 0 && (
+                    <section
+                        aria-label="Collection Highlights"
+                        className="collection-stats-grid"
+                        style={{
+                            width: '100%',
+                            maxWidth: '780px',
+                            margin: '0 auto clamp(2.5rem, 4vw, 3.5rem) auto',
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            gap: 'clamp(1.25rem, 2.8vw, 2.25rem)',
+                            padding: '0.5rem 0'
+                        }}
+                    >
+                        {collection.stats.map((stat, idx) => {
+                            const valLen = stat.value.length;
+                            const numFontSize = valLen >= 7 ? '1.7rem' : valLen >= 4 ? '2.15rem' : '2.45rem';
+                            return (
+                                <div
+                                    key={idx}
+                                    style={{
+                                        width: '154px',
+                                        height: '154px',
+                                        borderRadius: '50%',
+                                        backgroundColor: 'var(--color-brand-forrest)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        flexShrink: 0,
+                                        boxShadow: '0 4px 10px rgba(44, 81, 67, 0.14)',
+                                        textAlign: 'center',
+                                        padding: '1.1rem',
+                                        boxSizing: 'border-box'
+                                    }}
+                                >
+                                    <span style={{
+                                        fontFamily: 'var(--font-serif-accent)',
+                                        fontStyle: 'normal',
+                                        fontWeight: 400,
+                                        fontSize: numFontSize,
+                                        lineHeight: 0.95,
+                                        letterSpacing: '-0.03em',
+                                        color: 'var(--color-brand-coral)'
+                                    }}>
+                                        {stat.value}
+                                    </span>
+                                    <span style={{
+                                        fontFamily: 'var(--font-serif-accent)',
+                                        fontStyle: 'italic',
+                                        fontWeight: 600,
+                                        fontSize: '0.88rem',
+                                        color: '#ffffff',
+                                        marginTop: '0.45rem',
+                                        lineHeight: 1.15
+                                    }}>
+                                        {stat.label}
+                                    </span>
+                                </div>
+                            );
+                        })}
+                    </section>
+                )}
+
                 {/* Curator's Briefing / Editorial Intro */}
                 {collection.editorialIntro && (
                     <section
                         aria-label="Curator's Briefing"
                         style={{
-                            maxWidth: '650px',
+                            maxWidth: collection.editorialBody && collection.editorialBody.length > 0 ? '760px' : '650px',
                             margin: '0 auto',
                             paddingTop: 0,
                             paddingBottom: 'clamp(3rem, 5vw, 4.25rem)',
@@ -1055,24 +1161,102 @@ export const CollectionDetail = () => {
                         <p
                             style={{
                                 fontFamily: 'var(--font-serif-accent)', // Lora
-                                fontSize: 'clamp(1.05rem, 1.8vw, 1.15rem)',
+                                fontSize: 'clamp(1.05rem, 1.8vw, 1.18rem)',
                                 lineHeight: 1.65,
                                 color: 'var(--color-brand-forrest)',
                                 margin: 0,
                                 fontWeight: 400
                             }}
                             dangerouslySetInnerHTML={{
-                                __html: collection.editorialIntro
-                                    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-                                    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color: var(--color-brand-coral); text-decoration: underline; text-underline-offset: 3px; font-weight: 500;">$1</a>')
+                                __html: formatInlineMarkdown(collection.editorialIntro)
                             }}
                         />
+                        {collection.editorialBody && collection.editorialBody.length > 0 && (
+                            <div style={{
+                                marginTop: '1.75rem',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '1.15rem',
+                                textAlign: 'left'
+                            }}>
+                                {collection.editorialBody.map((para, idx) => (
+                                    <p
+                                        key={idx}
+                                        style={{
+                                            fontFamily: 'var(--font-body)',
+                                            fontSize: '1.02rem',
+                                            lineHeight: 1.72,
+                                            color: 'var(--color-brand-slate)',
+                                            margin: 0
+                                        }}
+                                        dangerouslySetInnerHTML={{
+                                            __html: formatInlineMarkdown(para)
+                                        }}
+                                    />
+                                ))}
+                            </div>
+                        )}
+                        {collection.sections && collection.sections.length >= 4 && (
+                            <nav
+                                aria-label="Jump to section"
+                                style={{
+                                    marginTop: '2.25rem',
+                                    display: 'flex',
+                                    flexWrap: 'wrap',
+                                    justifyContent: 'center',
+                                    gap: '0.55rem'
+                                }}
+                            >
+                                {collection.sections.map((sec, idx) => {
+                                    const anchorId = sec.id || `section-${idx + 1}`;
+                                    const shortLabel = sec.heading.split(':')[0];
+                                    return (
+                                        <a
+                                            key={anchorId}
+                                            href={`#${anchorId}`}
+                                            style={{
+                                                fontFamily: 'Inter, sans-serif',
+                                                fontSize: '0.78rem',
+                                                fontWeight: 600,
+                                                color: 'var(--color-brand-forrest)',
+                                                backgroundColor: '#f2f1e7',
+                                                border: '1px solid rgba(44, 81, 67, 0.22)',
+                                                borderRadius: '999px',
+                                                padding: '0.45rem 0.9rem',
+                                                textDecoration: 'none',
+                                                transition: 'all 0.2s ease'
+                                            }}
+                                        >
+                                            {shortLabel}
+                                        </a>
+                                    );
+                                })}
+                                {collection.featureSection && (
+                                    <a
+                                        href={`#${collection.featureSection.id || 'feature-section'}`}
+                                        style={{
+                                            fontFamily: 'Inter, sans-serif',
+                                            fontSize: '0.78rem',
+                                            fontWeight: 700,
+                                            color: 'white',
+                                            backgroundColor: 'var(--color-brand-coral)',
+                                            border: '1px solid var(--color-brand-coral)',
+                                            borderRadius: '999px',
+                                            padding: '0.45rem 0.95rem',
+                                            textDecoration: 'none'
+                                        }}
+                                    >
+                                        {collection.featureSection.heading.split(':')[0]}
+                                    </a>
+                                )}
+                            </nav>
+                        )}
                         {collection.sections && collection.sections.length > 0 && (
                             <div style={{
                                 width: '42px',
                                 height: '1px',
                                 backgroundColor: 'var(--color-brand-forrest)',
-                                margin: '1.5rem auto 0 auto',
+                                margin: '2rem auto 0 auto',
                                 opacity: 0.55
                             }} />
                         )}
@@ -1085,20 +1269,34 @@ export const CollectionDetail = () => {
                 })()}
 
                 {collection.sections && collection.sections.length > 0 ? (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '5rem', width: '100%' }}>
                         {collection.sections.map((section, sectionIdx) => {
                             const sectionBooks = section.bookIds
                                 .map(id => books.find(b => b.id === id))
                                 .filter((b): b is NonNullable<typeof b> => Boolean(b));
+                            const anchorId = section.id || `section-${sectionIdx + 1}`;
 
                             return (
-                                <section key={sectionIdx}>
+                                <section key={sectionIdx} id={anchorId} style={{ scrollMarginTop: '6rem' }}>
                                     <div style={{
                                         marginBottom: '3rem',
                                         paddingBottom: '1.5rem',
                                         borderBottom: '1px solid rgba(44, 81, 67, 0.15)',
                                         textAlign: 'center'
                                     }}>
+                                        {section.eyebrow && (
+                                            <div style={{
+                                                fontFamily: 'Inter, sans-serif',
+                                                fontSize: '0.75rem',
+                                                fontWeight: 700,
+                                                letterSpacing: '0.12em',
+                                                textTransform: 'uppercase',
+                                                color: 'var(--color-brand-coral)',
+                                                marginBottom: '0.6rem'
+                                            }}>
+                                                {section.eyebrow}
+                                            </div>
+                                        )}
                                         <h2 style={{
                                             fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
                                             fontSize: 'clamp(1.75rem, 3vw, 2.35rem)',
@@ -1112,16 +1310,19 @@ export const CollectionDetail = () => {
                                             {section.heading}
                                         </h2>
                                         {section.description && (
-                                            <p style={{
-                                                fontFamily: 'var(--font-body)',
-                                                fontSize: '1.05rem',
-                                                lineHeight: 1.65,
-                                                color: 'var(--color-brand-slate)',
-                                                margin: '0 auto',
-                                                maxWidth: '720px'
-                                            }}>
-                                                {section.description}
-                                            </p>
+                                            <p
+                                                style={{
+                                                    fontFamily: 'var(--font-body)',
+                                                    fontSize: '1.05rem',
+                                                    lineHeight: 1.65,
+                                                    color: 'var(--color-brand-slate)',
+                                                    margin: '0 auto',
+                                                    maxWidth: '760px'
+                                                }}
+                                                dangerouslySetInnerHTML={{
+                                                    __html: formatInlineMarkdown(section.description)
+                                                }}
+                                            />
                                         )}
                                     </div>
                                     <div
@@ -1153,6 +1354,159 @@ export const CollectionDetail = () => {
                     </div>
                 )}
 
+                {/* Optional Feature Section (e.g., Dune on Screen Timeline) */}
+                {collection.featureSection && (
+                    <section
+                        id={collection.featureSection.id || 'feature-section'}
+                        style={{
+                            width: '100%',
+                            marginTop: '6rem',
+                            padding: 'clamp(2.25rem, 4vw, 3.5rem)',
+                            backgroundColor: '#f2f1e7',
+                            borderTop: '3px solid var(--color-brand-forrest)',
+                            scrollMarginTop: '6rem',
+                            boxSizing: 'border-box'
+                        }}
+                    >
+                        <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 2.5rem auto' }}>
+                            <div style={{
+                                fontFamily: 'Inter, sans-serif',
+                                fontSize: '0.78rem',
+                                fontWeight: 700,
+                                letterSpacing: '0.14em',
+                                textTransform: 'uppercase',
+                                color: 'var(--color-brand-coral)',
+                                marginBottom: '0.65rem'
+                            }}>
+                                {collection.featureSection.eyebrow}
+                            </div>
+                            <h2 style={{
+                                fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
+                                fontSize: 'clamp(1.75rem, 3vw, 2.35rem)',
+                                fontStyle: 'italic',
+                                fontWeight: 400,
+                                color: 'var(--color-brand-forrest)',
+                                margin: '0 0 1rem 0',
+                                lineHeight: 1.2
+                            }}>
+                                {collection.featureSection.heading}
+                            </h2>
+                            <p
+                                style={{
+                                    fontFamily: 'var(--font-body)',
+                                    fontSize: '1.05rem',
+                                    lineHeight: 1.65,
+                                    color: 'var(--color-brand-slate)',
+                                    margin: 0
+                                }}
+                                dangerouslySetInnerHTML={{
+                                    __html: formatInlineMarkdown(collection.featureSection.intro)
+                                }}
+                            />
+                        </div>
+
+                        <div
+                            className="feature-timeline-grid"
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                                gap: '1.5rem'
+                            }}
+                        >
+                            {collection.featureSection.items.map((item, idx) => (
+                                <article
+                                    key={idx}
+                                    style={{
+                                        backgroundColor: 'var(--color-brand-cloud)',
+                                        padding: '1.5rem',
+                                        borderLeft: '3px solid var(--color-brand-coral)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '0.55rem'
+                                    }}
+                                >
+                                    <div style={{
+                                        fontFamily: 'Inter, sans-serif',
+                                        fontSize: '0.72rem',
+                                        fontWeight: 700,
+                                        letterSpacing: '0.1em',
+                                        textTransform: 'uppercase',
+                                        color: 'var(--color-brand-coral)'
+                                    }}>
+                                        {item.era}
+                                    </div>
+                                    <h3 style={{
+                                        fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
+                                        fontSize: '1.3rem',
+                                        fontWeight: 500,
+                                        color: 'var(--color-brand-forrest)',
+                                        margin: 0,
+                                        lineHeight: 1.25
+                                    }}>
+                                        {item.title}
+                                    </h3>
+                                    <div style={{
+                                        fontFamily: 'Inter, sans-serif',
+                                        fontSize: '0.8rem',
+                                        color: 'var(--color-brand-slate)',
+                                        opacity: 0.78,
+                                        marginBottom: '0.2rem'
+                                    }}>
+                                        {item.format}
+                                    </div>
+                                    <p style={{
+                                        fontFamily: 'var(--font-body)',
+                                        fontSize: '0.95rem',
+                                        lineHeight: 1.6,
+                                        color: 'var(--color-brand-slate)',
+                                        margin: 0,
+                                        flex: 1
+                                    }}>
+                                        {item.summary}
+                                    </p>
+                                    {item.bookLink && (
+                                        <div style={{ marginTop: '0.75rem' }}>
+                                            <Link
+                                                to={item.bookLink.path}
+                                                style={{
+                                                    display: 'inline-flex',
+                                                    alignItems: 'center',
+                                                    gap: '0.35rem',
+                                                    fontFamily: 'Inter, sans-serif',
+                                                    fontSize: '0.82rem',
+                                                    fontWeight: 700,
+                                                    color: 'var(--color-brand-forrest)',
+                                                    textDecoration: 'underline',
+                                                    textUnderlineOffset: '3px'
+                                                }}
+                                            >
+                                                Listen next: {item.bookLink.label} &rarr;
+                                            </Link>
+                                        </div>
+                                    )}
+                                </article>
+                            ))}
+                        </div>
+
+                        {collection.featureSection.footerMarkdown && (
+                            <p
+                                style={{
+                                    marginTop: '2.25rem',
+                                    marginBottom: 0,
+                                    textAlign: 'center',
+                                    fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
+                                    fontSize: '1.05rem',
+                                    lineHeight: 1.6,
+                                    color: 'var(--color-brand-forrest)'
+                                }}
+                                dangerouslySetInnerHTML={{
+                                    __html: formatInlineMarkdown(collection.featureSection.footerMarkdown)
+                                }}
+                            />
+                        )}
+                    </section>
+                )}
+
                 {/* Subtle Google Favorites Text Link */}
                 <div style={{
                     marginTop: '5rem',
@@ -1172,6 +1526,10 @@ export const CollectionDetail = () => {
                 .collection-grid {
                     grid-template-columns: 1fr !important;
                     gap: 5rem !important; /* Larger gap for vertical scroll feel */
+                }
+
+                .collection-stats-grid {
+                    gap: 1.25rem !important;
                 }
                 
                 .page-container {

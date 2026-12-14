@@ -11,6 +11,8 @@ import { isQualifyingAuthor, splitAuthors } from '../utils/creatorUtils';
 import { useSetHeaderTheme } from '../context/HeaderContext';
 import { reviews } from '../data/reviews';
 import SoundCheckCard from '../components/SoundCheckCard';
+import AlternateEditionCard from '../components/AlternateEditionCard';
+import { alternateEditionsBySlug } from '../data/alternateEditions';
 import Breadcrumbs from '../components/Breadcrumbs';
 import AudiobookCommuteCalculator from '../components/AudiobookCommuteCalculator';
 import AudiobookValueCalculator from '../components/AudiobookValueCalculator';
@@ -246,11 +248,129 @@ export const BookDetails = () => {
                             ))}
                         </div>
 
-                        {/* Audible Special Offer Promo Banner */}
-                        {book.affiliateLink && !book.affiliateLink.includes('libro.fm') && (
+                        {/* Audible Special Offer Promo Banner (moved beneath 2nd edition when alternateEdition is present) */}
+                        {book.affiliateLink && !book.affiliateLink.includes('libro.fm') && !(book.slug && alternateEditionsBySlug[book.slug]) && (
                             <AudiblePromoBanner />
                         )}
                     </div>
+
+                    {/* Optional Second Edition Packshot & CTA (e.g., Dune 2026 New Recording) */}
+                    {book.slug && alternateEditionsBySlug[book.slug] && (() => {
+                        const altEd = alternateEditionsBySlug[book.slug!];
+                        return (
+                            <div
+                                className="book-alt-packshot-block"
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    width: '100%',
+                                    marginTop: '1rem',
+                                    paddingTop: '1.75rem',
+                                    borderTop: '1px solid rgba(44, 81, 67, 0.14)'
+                                }}
+                            >
+                                <span style={{
+                                    display: 'inline-block',
+                                    backgroundColor: 'var(--color-brand-coral)',
+                                    color: '#ffffff',
+                                    fontFamily: 'Inter, sans-serif',
+                                    fontSize: '0.7rem',
+                                    fontWeight: 700,
+                                    letterSpacing: '0.09em',
+                                    textTransform: 'uppercase',
+                                    padding: '0.32rem 0.8rem',
+                                    borderRadius: '999px',
+                                    marginBottom: '1rem'
+                                }}>
+                                    {altEd.badge}
+                                </span>
+
+                                <div style={{ position: 'relative', width: '100%' }}>
+                                    <img
+                                        src={altEd.coverUrl}
+                                        alt={`Cover of ${altEd.title}`}
+                                        loading="lazy"
+                                        style={{
+                                            width: '100%',
+                                            borderRadius: '0',
+                                            border: '1px solid rgba(0,0,0,0.05)',
+                                            display: 'block'
+                                        }}
+                                    />
+                                    <div style={{
+                                        position: 'absolute',
+                                        bottom: 0,
+                                        left: '50%',
+                                        transform: 'translate(-50%, 50%)',
+                                        width: '100px',
+                                        height: '100px',
+                                        background: 'var(--color-brand-forrest)',
+                                        border: '8px solid var(--color-brand-coral)',
+                                        borderRadius: '50%',
+                                        color: 'var(--color-brand-cloud)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        zIndex: 10,
+                                        lineHeight: 1
+                                    }}>
+                                        <FaClock size={12} style={{ opacity: 0.9, marginBottom: '4px' }} />
+                                        <span style={{
+                                            fontSize: '2rem',
+                                            fontWeight: 400,
+                                            fontFamily: 'var(--font-serif-accent)',
+                                            letterSpacing: '-0.03em',
+                                            lineHeight: '0.9',
+                                            marginTop: '0'
+                                        }}>{getRoundedHours(altEd.length)}</span>
+                                        <span style={{
+                                            fontSize: '0.75rem',
+                                            fontWeight: 500,
+                                            fontFamily: 'Inter, sans-serif',
+                                            opacity: 0.9,
+                                            marginTop: '2px'
+                                        }}>hours</span>
+                                    </div>
+                                </div>
+
+                                <a
+                                    href={resolveAudibleAffiliateUrl(altEd.affiliateLink)}
+                                    target="_blank"
+                                    rel="noopener noreferrer nofollow"
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '0.5rem',
+                                        backgroundColor: 'var(--color-primary)',
+                                        color: '#fff',
+                                        padding: '1rem 1.5rem',
+                                        borderRadius: '2rem',
+                                        fontSize: '1.05rem',
+                                        fontWeight: 600,
+                                        textDecoration: 'none',
+                                        transition: 'background-color 0.2s',
+                                        width: '100%',
+                                        boxSizing: 'border-box',
+                                        marginTop: '4rem'
+                                    }}
+                                    onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--color-primary-hover)'}
+                                    onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--color-primary)'}
+                                >
+                                    Listen on Audible (2026)
+                                    <img src="/audible-chevron.png" alt="" style={{ width: '21px', height: 'auto' }} />
+                                </a>
+
+                                {!altEd.affiliateLink.includes('libro.fm') && (
+                                    <div style={{ width: '100%', marginTop: '0.85rem' }}>
+                                        <AudiblePromoBanner />
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })()}
 
                     {/* Interactive Calculators Block (Reordered below Review on Mobile) */}
                     <div className="book-calculators-block" style={{ marginTop: book.affiliateLink ? '0.5rem' : '2rem', width: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -396,6 +516,11 @@ export const BookDetails = () => {
                                     audioPreviewUrl={book.audioPreviewUrl}
                                     graphicAudioParts={book.graphicAudioParts}
                                 />
+                            )}
+
+                            {/* Alternate Audiobook Edition Spotlight (e.g., Dune 2026 Recording) */}
+                            {book.slug && alternateEditionsBySlug[book.slug] && (
+                                <AlternateEditionCard edition={alternateEditionsBySlug[book.slug]} />
                             )}
 
                             <p className="curator-note-content" style={{
@@ -561,8 +686,15 @@ export const BookDetails = () => {
                     width: 100%;
                 }
 
-                .book-calculators-block {
+                .book-alt-packshot-block {
                     order: 3;
+                    width: 100%;
+                    margin-top: 0.5rem !important;
+                    margin-bottom: 2.5rem !important;
+                }
+
+                .book-calculators-block {
+                    order: 4;
                     width: 100%;
                     margin-top: 0.25rem !important;
                 }

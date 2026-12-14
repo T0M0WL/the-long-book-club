@@ -57,6 +57,8 @@ Villeneuve's first two films divide Herbert's 1965 landmark [Dune](/book/dune-fr
 
 If you have only seen the films, listening to [Dune](/book/dune-frank-herbert/) is still a revelation. Villeneuve deliberately trimmed several major book threads (including Thufir Hawat's Harkonnen captivity, the full political dinner scene on Arrakis, and Princess Irulan's historical chapter epigraphs) to keep the films lean and visual. In the 21-hour audio edition, Herbert's dense internal monologues, feudal scheming, and desert ecology unfold in full, anchored by [Simon Vance](/narrator/simon-vance/) and [Scott Brick](/narrator/scott-brick/) alongside a supporting voice cast.
 
+**Which *Dune* Audiobook Edition Should You Choose? (2007 Full Cast vs. New Nov 2026 Recording):** In late November 2026, Macmillan Audio quietly released the first brand-new unabridged recording of *Dune* in nearly twenty years (**23h 35m**), led by Dylan Reilly Fitzpatrick with Imani Jade Powers reading Princess Irulan's epigraphs and [Scott Brick](/narrator/scott-brick/) on the appendices. Because the classic 2007 recording famously switches unpredictably between full-cast scenes and solo narration, the new 2026 edition finally gives listeners a smooth, consistent single-lead performance. You can **preview both editions side by side** on our dedicated [Dune review & Soundcheck page](/book/dune-frank-herbert/#alternate-edition).
+
 [Book: dune-frank-herbert]
 
 
@@ -151,9 +153,9 @@ If you want a prequel set right next to Denis Villeneuve's films rather than 10,
 
 [Book: dune-the-heir-of-caladan-brian-herbert-kevin-j-anderson]
 
-*(Want the big-picture chronological map of the entire expanded universe? In-universe order runs: **Legends of Dune** [10,000 years before Dune] → **Great Schools of Dune** [the Dune: Prophecy era above] → **Prelude to Dune** [35 years before Dune] → **The Caladan Trilogy** [1 year before Dune, above] → **Frank Herbert's 6 Original Novels** → Brian Herbert & Kevin J. Anderson's 2-book conclusion, Hunters of Dune and Sandworms of Dune. As always, we recommend listening to Frank Herbert's core six first!)*
+*(Want the complete chronological map of all 27 books and **523+ hours** of Dune audio—spanning Frank Herbert's original six, **Legends of Dune**, **Great Schools of Dune**, **Prelude to Dune**, **Princess of Dune**, **The Caladan Trilogy**, **Heroes of Dune**, **Hunters & Sandworms of Dune**, plus the biography, lost drafts, philosophy, and film history? Explore our brand-new [Complete Dune Universe Curated Collection](/collections/dune-universe/).)*
 
-Ready to start your own desert marathon? Browse all six full reviews and narrator Soundchecks on our [Frank Herbert](/author/frank-herbert/) author page, or explore more sprawling galactic sagas in our [Space Opera](/collections/space-opera/) collection.`
+Ready to start your own desert marathon? Dive into the full 27-book hub in our [Complete Dune Universe Collection](/collections/dune-universe/), browse all six core reviews on our [Frank Herbert](/author/frank-herbert/) author page, or explore more sprawling galactic sagas in our [Space Opera](/collections/space-opera/) collection.`
     },
     {
         id: '1796343000000',
