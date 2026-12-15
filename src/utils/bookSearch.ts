@@ -197,6 +197,14 @@ const SEARCH_ALIASES: SearchAlias[] = [
         matchBook: e => e.titleNorm.includes('mother of learning') || e.seriesNorm.includes('mother of learning')
     },
     {
+        triggers: ['rpo', 'rp1', 'ready player 1', 'oasis'],
+        matchBook: e => e.titleNorm.includes('ready player one') || e.seriesNorm.includes('ready player one')
+    },
+    {
+        triggers: ['rp2', 'ready player 2'],
+        matchBook: e => e.titleNorm.includes('ready player two')
+    },
+    {
         triggers: ['hwfwm'],
         matchBook: e => e.titleNorm.includes('he who fights with monsters') || e.seriesNorm.includes('he who fights with monsters')
     },

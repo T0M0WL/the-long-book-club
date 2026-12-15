@@ -12744,8 +12744,8 @@ export const baseBooks: Book[] = [
         genre: ["Literary Fiction", "Family Saga", "Full-Cast", "Drama", "Mystery"],
         description: "Named Audible's 2026 Audiobook of the Year, Patmeena Sabit's riveting debut unfolds through an ensemble of neighbors, friends, and relatives piecing together the shockwaves after tragedy strikes a seemingly ideal Afghan-American family in Virginia.",
         cardOverview: "Over 10 hours of full-cast family suspense. Audible's 2026 Audiobook of the Year unravels a tragedy in Virginia.",
-        teaserTitle: "Why Did This Ten-Hour Debut Win Audible's Audiobook of the Year?",
-        teaser: "Constructed like an addictive oral-history documentary packed with gossip, blind spots, and quiet devastation, does its full-cast audio production outshine the printed page? Read our full review and Soundcheck to see our verdict.",
+        teaserTitle: "Only 10 Hours Long: Worth the Audiobook of the Year Crown?",
+        teaser: "At just 10 hours and 7 minutes, Audible's 2026 Audiobook of the Year is our shortest 2026 pick, so does its full-cast documentary performance earn a full credit? Read our full review and Soundcheck to see our verdict.",
         audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ff/0f/56/ff0f5680-ece6-e524-3790-e95936045914/mzaf_14038451838274371451.std.aac.p.m4a',
         affiliateLink: "https://www.amazon.co.uk/dp/B0FDR17KB5?tag=thelongbookclub-21",
         relatedBookIds: ["659", "660", "668", "658", "669", "97"]
@@ -14088,6 +14088,46 @@ export const baseBooks: Book[] = [
         affiliateLink: "https://www.amazon.co.uk/dp/B09L1NZRFH?tag=thelongbookclub-21",
         relatedBookIds: ["68", "69", "740", "739", "20", "726"],
         series: "Heroes of Dune"
+    },
+    {
+        id: "742",
+        firstPublished: 2011,
+        slug: "ready-player-one-ernest-cline",
+        title: "Ready Player One",
+        author: "Ernest Cline",
+        narrator: "Wil Wheaton",
+        coverUrl: "/covers/ready-player-one-ernest-cline.jpg",
+        length: "15h 40m",
+        lengthHours: 15.7,
+        genre: ["Science Fiction", "Cyberpunk", "GameLit", "Dystopian", "Adventure"],
+        description: "In a bleak 2045 where humanity escapes into a vast virtual universe called the OASIS, broke teenager Wade Watts hunts for a dead billionaire's hidden Easter egg, racing rival gunters and a ruthless corporate army for total control.",
+        cardOverview: "15+ hours of high-stakes virtual-reality questing and 1980s nostalgia, narrated with geeky zest by Wil Wheaton.",
+        teaserTitle: "Does the 1980s Nostalgia Still Hold Up?",
+        teaser: "With fifteen hours packed to the brim with retro arcade lore and geek trivia, does Wil Wheaton keep the pace electric or does the reference-dropping wear thin? Read our full review and Soundcheck to see our verdict.",
+        audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/85/b6/28/85b628e8-fe82-43db-63ec-cbec10ad4c6c/mzaf_9565222051339702793.std.aac.p.m4a',
+        affiliateLink: "https://www.amazon.co.uk/dp/B007ROETX6?tag=thelongbookclub-21",
+        relatedBookIds: ["743", "166", "223", "140", "690", "171", "172", "206", "522"],
+        series: "Ready Player One"
+    },
+    {
+        id: "743",
+        firstPublished: 2020,
+        slug: "ready-player-two-ernest-cline",
+        title: "Ready Player Two",
+        author: "Ernest Cline",
+        narrator: "Wil Wheaton",
+        coverUrl: "/covers/ready-player-two-ernest-cline.jpg",
+        length: "13h 46m",
+        lengthHours: 13.8,
+        genre: ["Science Fiction", "Cyberpunk", "GameLit", "Dystopian", "Adventure"],
+        description: "Days after winning the OASIS, Wade Watts uncovers a revolutionary brain-interface headset hidden in James Halliday's vault, launching a perilous new quest across seven virtual shards with millions of real-world lives suddenly hanging in the balance.",
+        cardOverview: "Nearly 14 hours back inside the OASIS as a neural headset turns a new pop-culture quest into a fight for survival.",
+        teaserTitle: "Can Lightning Strike the OASIS Twice?",
+        teaser: "Returning to a beloved virtual world nine years later is a high-wire act, so can Wil Wheaton's brisk narration carry a darker, more polarizing sequel across nearly fourteen hours? Read our full review and Soundcheck to see our verdict.",
+        audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/47/a3/0f/47a30f0c-be45-e2d3-ed32-a7c4af068c3e/mzaf_17995210984455970922.std.aac.p.m4a',
+        affiliateLink: "https://www.amazon.co.uk/dp/B08CN1W6LZ?tag=thelongbookclub-21",
+        relatedBookIds: ["742", "166", "223", "140", "690", "171", "172", "206", "522"],
+        series: "Ready Player One"
     }
 ];
 
@@ -14690,6 +14730,8 @@ export const seriesBySlug: Record<string, string> = {
     'beware-of-chicken-6-casualfarmer': "Beware of Chicken",
     'columbus-day-craig-alanson': "Expeditionary Force",
     'sunrise-on-the-reaping-suzanne-collins': "The Hunger Games",
+    'ready-player-one-ernest-cline': "Ready Player One",
+    'ready-player-two-ernest-cline': "Ready Player One",
 };
 
 // Merge curator reviews and series from reviews.ts / seriesBySlug

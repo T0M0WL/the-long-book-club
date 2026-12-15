@@ -3721,6 +3721,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thelongbookclub.com/book/ready-player-one-ernest-cline/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thelongbookclub.com/book/ready-player-two-ernest-cline/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thelongbookclub.com/genre/classics/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -5171,6 +5181,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thelongbookclub.com/author/ernest-cline/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thelongbookclub.com/narrator/frederick-davidson/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -5792,6 +5807,11 @@
   </url>
   <url>
     <loc>https://thelongbookclub.com/narrator/john-sackville/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thelongbookclub.com/narrator/wil-wheaton/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

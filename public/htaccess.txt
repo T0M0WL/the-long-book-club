@@ -1501,6 +1501,10 @@ Redirect 301 /book/740 /book/paul-of-dune-brian-herbert-kevin-j-anderson/
 Redirect 301 /book/740/ /book/paul-of-dune-brian-herbert-kevin-j-anderson/
 Redirect 301 /book/741 /book/the-winds-of-dune-brian-herbert-kevin-j-anderson/
 Redirect 301 /book/741/ /book/the-winds-of-dune-brian-herbert-kevin-j-anderson/
+Redirect 301 /book/742 /book/ready-player-one-ernest-cline/
+Redirect 301 /book/742/ /book/ready-player-one-ernest-cline/
+Redirect 301 /book/743 /book/ready-player-two-ernest-cline/
+Redirect 301 /book/743/ /book/ready-player-two-ernest-cline/
 
   
   # --- Book Alias Redirects (Manual) ---

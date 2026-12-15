@@ -252,9 +252,9 @@ export const collections: Collection[] = [
         cardOverview: 'Our definitive showcase of 2026’s finest long audiobooks—from 20+ hour Booker finalists and space-opera titans to Baillie Gifford–winning history and breakout dark fantasy.',
         heroSubtitle: 'Discover the standout long audiobooks of 2026, uniting 20+ hour literary, fantasy, and sci-fi titans with prize-winning histories, biographies, and breakout audio gems.',
         editorialHeading: '2026’s Definitive Marathon Listens',
-        editorialIntro: '2026 delivered extraordinary range for marathon listeners—from Kathryn Stockett’s 28-hour [The Calamity Club](/book/the-calamity-club-kathryn-stockett/) and Booker-shortlisted [The Disappearers](/book/the-disappearers-marlon-james/) to Adrian Tchaikovsky’s [Children of Strife](/book/children-of-strife-adrian-tchaikovsky/) and Baillie Gifford winner [Alexander: God, King, Man](/book/alexander-god-king-man-edmund-richardson/). Explore our 20+ hour titans alongside 2026’s sharpest 15–17 hour non-fiction and breakout gems.',
+        editorialIntro: '2026 delivered extraordinary range for marathon listeners—from Kathryn Stockett’s 28-hour [The Calamity Club](/book/the-calamity-club-kathryn-stockett/) and Booker-shortlisted [The Disappearers](/book/the-disappearers-marlon-james/) to Adrian Tchaikovsky’s [Children of Strife](/book/children-of-strife-adrian-tchaikovsky/) and Baillie Gifford winner [Alexander: God, King, Man](/book/alexander-god-king-man-edmund-richardson/). Explore our 20+ hour titans alongside 2026’s sharpest 10–17 hour non-fiction and breakout gems.',
         description: 'Our definitive showcase of 2026’s finest long audiobooks—from 20+ hour Booker finalists and space-opera titans to Baillie Gifford–winning history and breakout dark fantasy.',
-        bookIds: ['658', '659', '660', '661', '662', '663', '159', '258', '389', '664', '665', '666', '667', '668'],
+        bookIds: ['658', '659', '660', '661', '662', '663', '159', '258', '389', '664', '665', '666', '667', '668', '671'],
         sections: [
             {
                 heading: 'The 20+ Hour Titans of 2026',
@@ -262,9 +262,9 @@ export const collections: Collection[] = [
                 bookIds: ['658', '659', '660', '661', '662', '663', '159', '258', '389'],
             },
             {
-                heading: 'Standout Non-Fiction, Biographies & Breakout Gems (15–17h)',
+                heading: 'Standout Non-Fiction, Biographies & Breakout Gems (10–17h)',
                 description: '2026’s sharpest prize-winning narrative histories, Victorian biographies, and critically acclaimed breakout fiction that punch far above their runtime.',
-                bookIds: ['664', '665', '666', '667', '668'],
+                bookIds: ['664', '665', '666', '667', '668', '671'],
             },
         ],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Green.gif',
@@ -458,7 +458,7 @@ export const collections: Collection[] = [
         editorialHeading: 'The Credit-Value Heavyweights',
         editorialIntro: 'LitRPG has transformed modern audiobooks into high-octane gaming marathons. Blending dungeon crawls, snarky sentient weapons, and satisfying level-ups, series like Matt Dinniman’s [Dungeon Crawler Carl](/book/dungeon-crawler-carl-matt-dinniman/) deliver unmatched runtime value. Powered by vocal chameleons like Jeff Hays, these 20-to-45+ hour epics turn RPG stat blocks into theatrical, laugh-out-loud auditory spectacle.',
         description: 'Stat screens, dungeon crawls, sentient gear, and zero-to-godhood progression. The undisputed champions of Audible credit value, offering 15 to 45+ hours per credit.',
-        bookIds: ['712', '166', '167', '122', '168', '169', '170', '171', '172'],
+        bookIds: ['742', '712', '166', '167', '122', '168', '169', '170', '171', '172'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Coral-Red.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/litrpg-icon.svg',
         iconColor: '#c0c39a',
@@ -490,7 +490,7 @@ export const collections: Collection[] = [
         editorialHeading: 'A Movie In Your Mind',
         editorialIntro: 'Cinematic audiobooks transcend traditional single-narrator reads to create fully staged theatre for the ears. Pioneered by GraphicAudio and premier dramatized ensembles, these productions fuse diverse voice casts, bespoke orchestral scores, and meticulous Foley sound effects. From fantasy blockbusters like [Fourth Wing](/book/fourth-wing-rebecca-yarros/) to expansive space adventures, they offer pure auditory spectacle.',
         description: 'Experience audiobooks like movies for your ears. Our curated collection of the best, most immersive cinematic audio productions featuring full casts, sound effects, and scoring.',
-        bookIds: ['708', '224', '20', '152', '157', '158', '29', '153', '154', '156', '150', '151', '155', '223'],
+        bookIds: ['671', '708', '224', '20', '152', '157', '158', '29', '153', '154', '156', '150', '151', '155', '223'],
         topGraphic: '/assets/Collections-Cards-Gfx/cc2-cinematic-top-gfx.gif'
     },
     {
