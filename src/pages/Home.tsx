@@ -13,6 +13,7 @@ import { LongBookLedger } from '../components/LongBookLedger';
 import { NarratorsNook } from '../components/NarratorsNook';
 import { TwoWorldsFeature } from '../components/TwoWorldsFeature';
 import { QuickBookFinder } from '../components/QuickBookFinder';
+import { FeaturedJournal } from '../components/FeaturedJournal';
 
 export const Home = () => {
     useSetHeaderTheme({
@@ -252,6 +253,9 @@ export const Home = () => {
                     </Link>
                 </div>
             </div>
+
+            {/* Featured Journal Section */}
+            <FeaturedJournal />
 
             <div className="page-container">
                 {/* Content removed (Moved to Finder page) */}

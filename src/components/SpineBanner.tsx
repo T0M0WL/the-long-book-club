@@ -16,6 +16,9 @@ interface SpineBannerProps {
     children?: ReactNode;
 }
 
+const TOP_CURVE_MASK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -10 380.5 71.8'%3E%3Crect x='-2' y='-10' width='384.5' height='10.2' fill='%23000'/%3E%3Cpath fill='%23000' d='M123.9,17.8c19.2,6,34.6,12.8,45.3,20.3,10.9,7.7,16.4,15.6,16.7,23.7h8.5c.2-8.1,5.8-16,16.7-23.7,10.7-7.7,25.8-14.5,45.3-20.3C291.1,7.2,335.8.8,380.8-.2H-.1c44.7,1,89.3,7.4,124,18Z'/%3E%3C/svg%3E")`;
+const BOTTOM_CURVE_MASK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380.5 71.8'%3E%3Crect x='-2' y='61.6' width='384.5' height='10.2' fill='%23000'/%3E%3Cpath fill='%23000' transform='rotate(180 190.25 30.9)' d='M123.9,17.8c19.2,6,34.6,12.8,45.3,20.3,10.9,7.7,16.4,15.6,16.7,23.7h8.5c.2-8.1,5.8-16,16.7-23.7,10.7-7.7,25.8-14.5,45.3-20.3C291.1,7.2,335.8.8,380.8-.2H-.1c44.7,1,89.3,7.4,124,18Z'/%3E%3C/svg%3E")`;
+
 export const SpineBanner = ({
     backgroundImage,
     title,
@@ -50,18 +53,18 @@ export const SpineBanner = ({
 
                 maskImage: `
                     linear-gradient(black, black),
-                    url(/assets/homepage-banner-components/feature-curve.svg),
-                    url(/assets/homepage-banner-components/feature-curve-inverted.svg)
+                    ${TOP_CURVE_MASK},
+                    ${BOTTOM_CURVE_MASK}
                 `,
                 WebkitMaskImage: `
                     linear-gradient(black, black),
-                    url(/assets/homepage-banner-components/feature-curve.svg),
-                    url(/assets/homepage-banner-components/feature-curve-inverted.svg)
+                    ${TOP_CURVE_MASK},
+                    ${BOTTOM_CURVE_MASK}
                 `,
-                maskPosition: 'center, top center, bottom center',
-                WebkitMaskPosition: 'center, top center, bottom center',
-                maskSize: '100% 100%, 356px auto, 356px auto',
-                WebkitMaskSize: '100% 100%, 356px auto, 356px auto',
+                maskPosition: 'center, 50% -10px, 50% calc(100% + 10px)',
+                WebkitMaskPosition: 'center, 50% -10px, 50% calc(100% + 10px)',
+                maskSize: '100% 100%, 356px 67px, 356px 67px',
+                WebkitMaskSize: '100% 100%, 356px 67px, 356px 67px',
                 maskRepeat: 'no-repeat',
                 WebkitMaskRepeat: 'no-repeat',
                 maskComposite: 'exclude',
