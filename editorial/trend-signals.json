@@ -1,5 +1,34 @@
 [
   {
+    "date": "2026-12-15",
+    "missingBooks": [
+      {
+        "title": "No Safe Harbor",
+        "author": "Dakota Krout",
+        "narrator": "Justin Thomas James",
+        "approxLength": "13h 34m",
+        "reason": "Released on 8 December 2026, this 13-hour post-apocalyptic LitRPG sequel expands the fast-paced Chance Encounter series."
+      },
+      {
+        "title": "Yesteryear",
+        "author": "Caro Claire Burke",
+        "narrator": "Rebecca Lowman",
+        "approxLength": "13h 47m",
+        "reason": "The 13-hour satirical debut topped Spotify's global charts and was named among Libro.fm's top audiobooks of 2026."
+      }
+    ],
+    "risingSubgenres": [
+      "Multicast domestic suspense",
+      "Post-apocalyptic LitRPG invasions",
+      "Satirical speculative fiction"
+    ],
+    "industryTopics": [
+      "Default-on AI recap tools and author opt-out rights across major audio platforms",
+      "Multicast ensemble casting vs solo narration economics in award-winning fiction",
+      "Subscription hour allowances and unlimited catalog streaming splits"
+    ]
+  },
+  {
     "date": "2026-12-12",
     "missingBooks": [
       {

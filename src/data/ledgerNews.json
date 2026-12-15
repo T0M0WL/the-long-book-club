@@ -1,5 +1,19 @@
 [
   {
+    "id": "audible-acx-ai-recaps-opt-out-december-2026",
+    "categoryTag": "AUDIO TECH",
+    "headline": "Audible Expands In-App AI Recaps Across ACX Audiobooks",
+    "publishedDate": "2026-12-15",
+    "dateString": "TUES DEC 15th | 2026",
+    "subHeadline": "Rights holders face synthetic audio summaries across US titles unless they manually opt out.",
+    "paragraph": "Audible has officially broadened its in-app AI features, Ask a Question and Recaps, across eligible US titles produced through ACX. The Recaps tool generates synthetic text-to-speech summaries up to a listener's current pause point, while Ask a Question delivers instant contextual answers to character queries. Although Audible confirms source text is not retained to train underlying models, the default activation has sparked debate among independent rights holders who must manually submit product codes to opt out. As streaming platforms accelerate AI trials alongside subscription shifts examined in [Spotify vs. Audible for 40-hour audiobooks](/journal/spotify-vs-audible-for-40-hour-audiobooks/), debates surrounding [speculative fiction](/genre/speculative-fiction/) and [AI](/genre/ai/) narration continue to stir creator communities.",
+    "ctaText": "Compare Spotify vs. Audible for long audiobooks →",
+    "ctaLink": "/journal/spotify-vs-audible-for-40-hour-audiobooks/",
+    "sources": [
+      "https://publishingmap.com/news/acx-audible-ai-recaps-opt-out-2026-12"
+    ]
+  },
+  {
     "id": "dune-part-three-book-mapping-listening-guide-december-2026",
     "categoryTag": "SCREEN ADAPTATION",
     "headline": "Dune: Part Three Arrives This Week: Which Book Does It Actually Adapt?",
