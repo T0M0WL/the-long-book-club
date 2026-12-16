@@ -1,6 +1,6 @@
 {
   "lastAudited": "2026-12-12",
-  "totalSitemapUrls": 1195,
+  "totalSitemapUrls": 1199,
   "totalDiscoveredInGSC": 52,
   "totalCrawledNotIndexedInGSC": 33,
   "totalSoft404InGSC": 1,
@@ -734,9 +734,47 @@
         "https://thelongbookclub.com/book/dune-house-atreides-brian-herbert-kevin-j-anderson/"
       ],
       "note": "11/12 submitted; hunters-of-dune-brian-herbert-kevin-j-anderson rolled over to Batch 37 due to GSC daily quota."
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Batch 37 (Day 37 - Dune Universe Launch Part 2: Finale, Interquels, Caladan & Companions)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/hunters-of-dune-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/sandworms-of-dune-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/princess-of-dune-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/paul-of-dune-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/the-winds-of-dune-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/dune-the-duke-of-caladan-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/dune-the-lady-of-caladan-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/dune-the-heir-of-caladan-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/the-road-to-dune-frank-herbert-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/a-masterpiece-in-disarray-max-evry/",
+        "https://thelongbookclub.com/book/dune-and-philosophy-kevin-s-decker/",
+        "https://thelongbookclub.com/book/dune-the-machine-crusade-brian-herbert-kevin-j-anderson/"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "label": "Batch 38 (Day 38 - Final 4 Dune Prequels & Dec 12 Audit Core Hubs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/dune-the-battle-of-corrin-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/dune-house-harkonnen-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/dune-house-corrino-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/mentats-of-dune-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/navigators-of-dune-brian-herbert-kevin-j-anderson/",
+        "https://thelongbookclub.com/book/children-of-strife-adrian-tchaikovsky/",
+        "https://thelongbookclub.com/genre/romance/",
+        "https://thelongbookclub.com/genre/gothic/",
+        "https://thelongbookclub.com/genre/contemporary-fiction/",
+        "https://thelongbookclub.com/genre/military-fantasy/",
+        "https://thelongbookclub.com/genre/low-fantasy/",
+        "https://thelongbookclub.com/genre/first-contact/"
+      ]
     }
   ],
-  "nextUpcomingBatch": "Batch 37 (Day 37 - Dune Universe Launch Part 2: Finale, Interquels, Caladan & Companions)",
+  "nextUpcomingBatch": "Batch 39 (Day 39 - Dec 12 Audit: 2026 Long List & Blockbusters)",
   "batches": {
     "Batch 3 (Day 3 - New Editorial, Shelley Hub & Verified Unindexed Marquee Titles)": [
       "https://thelongbookclub.com/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/",
@@ -1279,5 +1317,5 @@
     ]
   },
   "totalIndexedInGSC": 1106,
-  "totalRemainingToSubmit": 65
+  "totalRemainingToSubmit": 41
 }
