@@ -291,12 +291,12 @@ Explore all twenty-six 10-to-48-hour recommendations, organised by mood, inside 
         slug: 'spotify-vs-audible-for-40-hour-audiobooks',
         title: "Spotify vs. Audible: Which Is Actually Better for 40+ Hour Audiobooks?",
         date: '2026-11-29',
-        updatedDate: '2026-12-13',
+        updatedDate: '2026-12-16',
         author: 'The Long Book Club',
         coverUrl: '/assets/journal/spotify-vs-audible-long-books.jpg',
-        excerpt: "Updated for December 2026: Spotify just launched a 10,000-title Unlimited Listening Catalog for Audiobooks+ subscribers. Does it finally beat Audible for 40+ hour epics, or do add-on fees, exclusions, and hourly caps still tip the scales? We break down the real math.",
+        excerpt: "Updated December 16, 2026: Spotify just launched a new 30-hour Audiobooks+ add-on (lifting caps to 45 hours/month), Family tiers, and a 10,000-title Unlimited Listening Catalog. Does it finally beat Audible for 40+ hour epics, or do add-on fees and exclusions still tip the scales? We break down the real math.",
         tags: ["Audible Value", "Spotify vs Audible", "Long Audiobooks", "Listening Guides", "Credit Strategy"],
-        content: `> **Updated December 2026:** Spotify has just rolled out a **10,000-title Unlimited Listening Catalog** for paid **Audiobooks+** add-on subscribers across the UK, US, Canada, Australia, and New Zealand, and YouTube has launched its first US-only Books hub. We have updated the math, caveats, and verdict below to reflect how the platforms stack up right now.
+        content: `> **Updated December 16, 2026:** Spotify has just rolled out a major December expansion to **Audiobooks+**, launching a brand-new **30-hour monthly add-on (£13.99/mo UK, $19.99/mo US)** that lifts total listening caps to **45 hours per month**, alongside **Audiobooks+ for Family**, student discounts, and its **10,000-title Unlimited Listening Catalog** (while YouTube also debuted its first US-only Books hub). We have fact-checked and updated all pricing, math, and verdicts across this guide to reflect the exact December 2026 lineup.
 
 If you already pay for Spotify Premium, discovering that audiobooks are sitting right inside your music app feels like finding a forgotten £20 note in your winter coat.
 
@@ -304,7 +304,7 @@ For millions of casual listeners, Spotify’s audiobook push has been a genuine 
 
 **Until you try to listen to a long book.**
 
-The moment you step past the 15-hour mark—and especially when you love the 25-to-68-hour doorstoppers we champion at The Long Book Club—the economics of hourly streaming flip completely upside down. What looks "free" on paper quickly becomes the most frustrating, expensive way to finish an epic.
+The moment you step past the 15-hour mark, and especially when you love the 25-to-72-hour doorstoppers we champion at The Long Book Club, the economics of hourly streaming flip upside down. Even with Spotify’s new December 2026 add-ons, what looks "free" on paper quickly becomes an expensive way to rent an epic.
 
 Here is the honest, side-by-side breakdown of **Spotify vs. Audible** when your reading list is measured in dozens of hours.
 
@@ -314,50 +314,54 @@ Here is the honest, side-by-side breakdown of **Spotify vs. Audible** when your 
 
 ## The 15-Hour Wall (And the Cliffhanger Trap)
 
-The fundamental difference between the two platforms isn’t catalogue polish or app design—it is **how they meter your listening**:
+The core difference between the two platforms comes down to **how they meter your listening**:
 
-* **Spotify Premium (Metered by the Hour):** Most individual Premium plans include **15 hours of audiobook listening per billing month**. Unused hours do not roll over. If you hit zero mid-chapter, playback stops cold until next month—unless you buy a **10-hour top-up block** (or add an *Audiobooks+* add-on for extra monthly hours). Even more painfully, re-listening to a chapter you missed while driving still burns your clock.
-* **Audible (Metered by the Book):** One monthly credit unlocks **one complete audiobook—whether it lasts 8 hours or 68 hours—to keep permanently in your library**, with zero monthly hour cap and unlimited re-listening. Plus, Audible’s Plus Catalogue offers thousands of extra titles with no hourly stopwatch.
+* **Spotify Premium (Metered by the Hour):** Most individual Premium plans include **15 hours of audiobook listening per billing month**. Unused hours do not roll over. If you hit zero mid-chapter, playback stops cold until next month unless you buy a **10-hour top-up block** or pay extra each month for an **Audiobooks+ add-on** (15 extra hours for 30 total, or the new 30-hour tier for 45 total). Even more painfully, re-listening to a chapter you missed while driving still burns your clock.
+* **Audible (Metered by the Book):** One monthly credit (**£8.99/month UK · $14.95/month US** on Premium Plus) unlocks **one complete audiobook, whether it lasts 8 hours or 72 hours, to keep permanently in your library**, with zero monthly hour cap and unlimited re-listening. Audible’s Plus Catalogue also includes thousands of extra titles with no hourly stopwatch.
 
-You don’t even need a 50-hour fantasy brick to slam into Spotify’s wall. Take one of the most beloved sci-fi audiobooks of the decade:
+You do not even need a 50-hour fantasy brick to slam into Spotify’s standard wall. Take one of the most beloved sci-fi audiobooks of the decade:
 
 [Book: project-hail-mary]
 
-Andy Weir’s [Project Hail Mary](/book/project-hail-mary/) clocks in at **16 hours and 10 minutes**. On Spotify Premium’s standard 15-hour allowance, you get completely hooked on Ryland Grace’s interstellar survival puzzle—only for the stopwatch to freeze **one hour and ten minutes before the finale**. Your choice? Sit on a cliffhanger for three weeks waiting for your billing cycle to reset, or pay roughly the price of a full Audible credit just to buy a 10-hour top-up block to hear the last three chapters.
+Andy Weir’s [Project Hail Mary](/book/project-hail-mary/) clocks in at **16 hours and 10 minutes**. On Spotify Premium’s standard 15-hour allowance (even before factoring in Audible exclusivity), a 16-hour thriller stops the stopwatch **one hour and ten minutes before the finale**. On any non-exclusive 16-to-20-hour novel, your choice is sitting on a cliffhanger for three weeks waiting for your billing cycle to reset, or paying roughly the price of an Audible credit for a 10-hour top-up just to hear the last three chapters.
 
 
 ---
 
 
-## The Real Math on a 45-to-68-Hour Epic
+## The Real Math on a 45-to-72-Hour Epic
 
-Now scale that up to the kind of marathon listens that define [The Long Book Club](/long-book-finder/). Suppose you want to sink into a genuine 45+ hour masterpiece:
+Now scale that up to the kind of marathon listens that define [The Long Book Club](/long-book-finder/). Suppose you want to sink into a genuine 45+ hour masterpiece outside Spotify’s infinity-tagged shelf:
 
-* **On Spotify Premium (15 hours/month):**
-  * **Option A (Wait it out):** Finishing a 45-hour epic takes **three full billing months** (and a 68-hour epic takes **nearly five months**)—assuming you don’t listen to a single other audiobook during that entire stretch.
-  * **Option B (Buy Top-Ups):** Finishing that 45-hour book in a single month requires **three 10-hour top-up blocks** on top of your subscription—often costing **£25–£30+ / $35+** for a book you still don’t own if you ever cancel Premium.
+* **On Spotify Premium (15 hours/month included):**
+  * **Option A (Wait it out):** Finishing a 45-hour epic takes **three full billing months** (and a 72-hour omnibus takes **nearly five months**), assuming you listen to no other audiobook during that entire stretch.
+  * **Option B (Buy Top-Ups):** Finishing a 45-hour book in one month requires **three 10-hour top-up blocks** on top of your subscription, often costing **£25–£30+ / $35+** for a book you still lose access to if you cancel Premium.
+  * **Option C (The New 30-Hour Audiobooks+ Add-On):** Paying **£13.99/month (UK) or $19.99/month (US)** *on top of* Spotify Premium raises your ceiling to **45 hours per month**. That finally covers a 40-hour listen in a single month, yet it costs **£5/month more than a full Audible UK membership (£8.99)** and **$5/month more than Audible US ($14.95)**, still runs dry on any book past 45 hours, and remains a rental.
 * **On Audible (1 Credit = 1 Book):**
-  * That exact same 45-hour, 52-hour, or 68-hour audiobook costs **one single credit**—driving your real cost down to roughly **12p–18p per hour of prestige narration**, and the audiobook remains in your library forever even if you pause your membership.
+  * That exact same 45-hour, 53-hour, or 72-hour audiobook costs **one single credit**, driving your real cost down to roughly **12p–20p per hour of prestige narration**, and the audiobook stays in your library permanently even if you pause or cancel your membership.
 
 > "Hourly streaming punishes you for loving big stories. Credit-based ownership rewards you for choosing the longest, richest worlds ever recorded."
 
-And if you want to stretch your credit strategy even further—stacking free trials, seasonal promotions, and pause windows—we broke down every trick in [How to Squeeze Every Drop of Value Out of Your Audible Credits](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/).
+And if you want to stretch your credit strategy even further, stacking free trials, seasonal promotions, and pause windows, we broke down every trick in [How to Squeeze Every Drop of Value Out of Your Audible Credits](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/).
 
 
 ---
 
 
-## December 2026 Update: Does Spotify’s New “Unlimited Listening Catalog” Change the Math?
+## December 2026 Update: Spotify’s New 30-Hour Tier, Family Plans & Unlimited Catalog
 
-In early December 2026, Spotify made its boldest move yet for marathon listeners: rolling out an **Unlimited Listening Catalog of 10,000+ audiobooks** across the UK, US, Canada, Australia, and New Zealand. Eligible books are marked with an **infinity symbol (∞)** inside the Spotify app and stream freely without burning a single minute of your monthly hour allowance.
+December 2026 brought Spotify’s biggest push yet to win over heavy audiobook listeners, rolling out in two waves:
 
-To Spotify’s credit, this is a genuine upgrade over the old 15-hour brick wall. Backed heavily by major audio publishers such as RBmedia, the unlimited shelf includes several sprawling fan-favourite series that used to chew through monthly caps in days: J.R.R. Tolkien’s [The Fellowship of the Ring](/book/the-fellowship-of-the-ring-jrr-tolkien/) (*The Lord of the Rings*), Sarah J. Maas’s [A Court of Thorns and Roses](/book/a-court-of-thorns-and-roses-sarah-j-maas/), Rebecca Yarros’s [Fourth Wing](/book/fourth-wing-rebecca-yarros/), and Pierce Brown’s [Red Rising](/book/red-rising/) series. If those specific sagas sit at the top of your queue, bingeing them back-to-back with no stopwatch is a big win.
+1. **The 10,000-Title Unlimited Listening Catalog:** Available to paid Audiobooks+ subscribers across the UK, US, Canada, Australia, and New Zealand. Eligible books carry an **infinity symbol (∞)** inside the Spotify app and stream freely without touching your monthly hour allowance. Backed heavily by publishers such as RBmedia, the unlimited shelf includes several sprawling fan-favourite series: J.R.R. Tolkien’s [The Fellowship of the Ring](/book/the-fellowship-of-the-ring-jrr-tolkien/) (*The Lord of the Rings*), Sarah J. Maas’s [A Court of Thorns and Roses](/book/a-court-of-thorns-and-roses-sarah-j-maas/), Rebecca Yarros’s [Fourth Wing](/book/fourth-wing-rebecca-yarros/), and Pierce Brown’s [Red Rising](/book/red-rising/) series.
+2. **The New 30-Hour Audiobooks+ Add-On & Family Tier (Launched Dec 15, 2026):** Alongside the existing **15-hour add-on (£8.99/mo UK · $11.99/mo US = 30 hours total)**, Spotify launched a heavier **30-hour add-on (£13.99/mo UK · $19.99/mo US)** across the UK, US, Germany, and France, raising the monthly ceiling to **45 total hours** when combined with a base Premium plan. Spotify also added **Audiobooks+ for Family** (giving individual household members their own listening hours) and student discounts.
 
-**Before you cancel Audible, however, three major catches still shape the real value for 40+ hour listeners:**
+To Spotify’s credit, both moves are genuine upgrades over the old 15-hour brick wall. If your queue is packed with infinity-tagged romantasy or sci-fi series, or you share a Family plan where multiple people want monthly hours inside one app, the new lineup is far more competitive.
 
-1. **You do not get it with standard Spotify Premium.** The Unlimited Listening Catalog is locked strictly behind the paid **Audiobooks+ add-on**, which costs **£8.99/month in the UK** or **$11.99/month in the US** on top of your existing Premium subscription (pushing a combined US individual bill to roughly **$24.98/month**, and UK totals past **£20/month**). Even looking at the add-on fee on its own in the UK, £8.99/month is the exact same price as a standard Audible membership.
-2. **Only ~10,000 titles carry the infinity symbol.** Every audiobook outside that curated shelf still draws straight from your monthly clock (15 hours on standard Premium, or 30 hours total with Audiobooks+). That excludes Audible Originals and exclusives such as [Project Hail Mary](/book/project-hail-mary/), [Dungeon Crawler Carl](/book/dungeon-crawler-carl-matt-dinniman/), [The Primal Hunter](/book/the-primal-hunter-zogarth/), and Stephen Fry’s [Sherlock Holmes: The Definitive Collection](/book/sherlock-holmes-the-definitive-collection-arthur-conan-doyle/), alongside huge swathes of 45-to-68-hour frontlist fantasy and history. Even with Audiobooks+’s 30-hour pool, a 48-to-72-hour epic outside the infinity tier still cuts you off halfway through.
-3. **Rental access vs. permanent ownership.** Spotify’s unlimited tier behaves like video streaming: cancel Audiobooks+, drop Spotify Premium, or see a publisher rotate a series out of the unlimited catalogue, and your library disappears. An Audible credit buys the audiobook permanently.
+**Before you cancel Audible, however, three major catches still tip the scales for 40+ hour listeners:**
+
+1. **The add-on alone now costs more than Audible.** Neither the Unlimited Listening Catalog nor the 45-hour cap comes with standard Spotify Premium. The 15-hour Audiobooks+ add-on (**£8.99/mo UK · $11.99/mo US**) already matches Audible UK’s entire £8.99 membership. Step up to the new **30-hour add-on (£13.99/mo UK · $19.99/mo US)** and you are paying **£5 more per month than Audible UK (£8.99)** and **$5 more per month than Audible US ($14.95)** *before* even counting your base Spotify Premium music subscription (pushing combined monthly totals past **£25/month in the UK** and **$32/month in the US**).
+2. **Only ~10,000 titles carry the infinity symbol, and big exclusives remain missing.** Every audiobook outside that curated shelf still drains your monthly clock (15 hours on base Premium, 30 hours on 15h Audiobooks+, or 45 hours on the £13.99/$19.99 tier). That excludes Audible Originals and exclusives such as [Project Hail Mary](/book/project-hail-mary/), [Dungeon Crawler Carl](/book/dungeon-crawler-carl-matt-dinniman/), [The Primal Hunter](/book/the-primal-hunter-zogarth/), and Stephen Fry’s [Sherlock Holmes: The Definitive Collection](/book/sherlock-holmes-the-definitive-collection-arthur-conan-doyle/), alongside vast swathes of frontlist fantasy and history. Even on Spotify’s pricey **45-hour ceiling**, every 46-to-72-hour titan outside the infinity tier still cuts you off before the ending.
+3. **Rental access vs. permanent ownership.** Spotify’s Audiobooks+ tiers behave like video streaming: cancel your add-on, drop Spotify Premium, or watch a publisher rotate a series out of the unlimited catalogue, and your library disappears. An Audible Premium Plus credit buys the audiobook permanently.
 
 
 ---
@@ -365,55 +369,55 @@ To Spotify’s credit, this is a genuine upgrade over the old 15-hour brick wall
 
 ## Six Blockbuster 40-to-72-Hour Epics: How Many Months of Spotify Do They Actually Take?
 
-Want to see just how dramatically the single-credit advantage still plays out on the **most in-demand long audiobooks outside Spotify’s infinity-tagged shelf**? Here are six listener-favourite doorstoppers, along with the exact number of **standard Spotify Premium billing months** (at 15 hours/month, assuming you listen to *nothing else* and never rewind a chapter) required to finish each one, compared to **1 Audible credit** (note that even with the paid 30-hour Audiobooks+ add-on, every single title below still spills across **2 to 3 billing months**):
+Want to see how the single-credit advantage plays out on six of the **most in-demand long audiobooks outside Spotify’s infinity-tagged shelf**? Below is the exact number of **standard Spotify Premium billing months** (at 15 hours/month, assuming you listen to *nothing else* and never rewind) required to finish each title, compared to **1 Audible credit**. Even if you pay £13.99/$19.99 extra for Spotify’s new **45-hour tier**, **five of the six books below still spill into a second billing month** (only *The Pillars of the Earth* now fits inside a single 45-hour cycle):
 
 ### 1. *Sherlock Holmes: The Definitive Collection* by Arthur Conan Doyle (71h 57m)
 
 [Book: sherlock-holmes-the-definitive-collection-arthur-conan-doyle]
 
-Easily one of the most searched, highest-rated audiobook productions ever recorded. **Stephen Fry’s** warm, witty **seventy-two-hour** complete Sherlock Holmes omnibus gathers all four novels and fifty-six short stories—plus Fry’s own affectionate introductions. Listening through [Sherlock Holmes: The Definitive Collection](/book/sherlock-holmes-the-definitive-collection-arthur-conan-doyle/) on Spotify Premium’s 15-hour monthly limit would stretch across **nearly five full months** of subscriptions. On Audible, you can pick up the entire box set with a single monthly credit—and keep it in your library forever.
+Easily one of the most searched, highest-rated audiobook productions ever recorded. **Stephen Fry’s** warm, witty **seventy-two-hour** complete Sherlock Holmes omnibus gathers all four novels and fifty-six short stories, plus Fry’s own affectionate introductions. Listening through [Sherlock Holmes: The Definitive Collection](/book/sherlock-holmes-the-definitive-collection-arthur-conan-doyle/) on Spotify Premium’s 15-hour monthly limit would stretch across **nearly five full months** of subscriptions (and still take two full months even on the new 45-hour tier, if it were not an Audible exclusive). On Audible, you pick up the entire box set with a single monthly credit and keep it forever.
 
-**5 Months of Spotify Premium Membership vs. 1 Audible Credit**
+**5 Months of Spotify Premium (15h) vs. 1 Audible Credit**
 
 ### 2. *Shōgun* by James Clavell (53h 33m)
 
 [Book: shogun-james-clavell]
 
-Supercharged by the Emmy-sweeping television adaptation, James Clavell’s feudal Japan masterwork is one of the most in-demand [Historical Fiction](/genre/historical-fiction/) epics in audio. **Ralph Lister’s** riveting **fifty-three-and-a-half-hour** recording of [Shōgun](/book/shogun-james-clavell/) pulls you deep into Lord Toranaga’s lethal court intrigue—yet on Spotify’s monthly cap, finishing it would take **four separate months** of waiting for your hours to reset. Trade one Audible credit instead, and you can listen straight through without ever getting locked out mid-chapter.
+Supercharged by the Emmy-sweeping television adaptation, James Clavell’s feudal Japan masterwork is one of the most in-demand [Historical Fiction](/genre/historical-fiction/) epics in audio. **Ralph Lister’s** riveting **fifty-three-and-a-half-hour** recording of [Shōgun](/book/shogun-james-clavell/) pulls you deep into Lord Toranaga’s lethal court intrigue, yet on Spotify’s standard monthly cap finishing it takes **four separate months** of waiting for your hours to reset (and still crosses into Month 2 on the £13.99/$19.99 45-hour add-on). Trade one Audible credit instead, and you can listen straight through without getting locked out mid-chapter.
 
-**4 Months of Spotify Premium Membership vs. 1 Audible Credit**
+**4 Months of Spotify Premium (15h) vs. 1 Audible Credit**
 
 ### 3. *The Count of Monte Cristo* by Alexandre Dumas (52h 41m)
 
 [Book: the-count-of-monte-cristo-alexandre-dumas]
 
-The perennial #1 recommendation on Reddit and the crown jewel of our [Bucket List Classics](/collections/bucket-list/) collection. **Bill Homewood’s** theatrical **fifty-two-hour** recording of [The Count of Monte Cristo](/book/the-count-of-monte-cristo-alexandre-dumas/) is pure revenge-thriller perfection. Trying to finish Edmond Dantès’s saga on Spotify Premium means rationing your listening across **almost four months** (or paying extra for top-up hours)—whereas a single Audible credit unlocks the whole masterpiece permanently.
+The perennial #1 recommendation on Reddit and the crown jewel of our [Bucket List Classics](/collections/bucket-list/) collection. **Bill Homewood’s** theatrical **fifty-two-hour** recording of [The Count of Monte Cristo](/book/the-count-of-monte-cristo-alexandre-dumas/) is pure revenge-thriller perfection. Trying to finish Edmond Dantès’s saga on Spotify Premium means rationing your listening across **almost four months** (or overflowing even Spotify’s new 45-hour tier by nearly eight hours), whereas a single Audible credit unlocks the whole masterpiece permanently.
 
-**4 Months of Spotify Premium Membership vs. 1 Audible Credit**
+**4 Months of Spotify Premium (15h) vs. 1 Audible Credit**
 
 ### 4. *The Stand* by Stephen King (47h 47m)
 
 [Book: the-stand-stephen-king]
 
-Stephen King’s uncut, nearly **forty-eight-hour** post-apocalyptic juggernaut—performed with iconic American grit by **Grover Gardner**—is built for uninterrupted late-night immersion. Under Spotify’s 15-hour monthly allowance, [The Stand](/book/the-stand-stephen-king/) won’t just fill a weekend; it spills all the way into a **fourth month of membership** before you ever reach the finale. With one Audible credit, you own all forty-eight hours outright from day one.
+Stephen King’s uncut, nearly **forty-eight-hour** post-apocalyptic juggernaut, performed with iconic American grit by **Grover Gardner**, is built for uninterrupted late-night immersion. Under Spotify’s 15-hour monthly allowance, [The Stand](/book/the-stand-stephen-king/) spills all the way into a **fourth month of membership**, and even on the brand-new 45-hour tier it cuts you off with nearly three hours left before the climax. With one Audible credit, you own all forty-eight hours outright from day one.
 
-**4 Months of Spotify Premium Membership vs. 1 Audible Credit**
+**4 Months of Spotify Premium (15h) vs. 1 Audible Credit**
 
 ### 5. *The Way of Kings* by Brandon Sanderson (45h 37m)
 
 [Book: the-way-of-kings-brandon-sanderson]
 
-The undisputed titan of modern [Epic Fantasy](/genre/epic-fantasy/) and [Hard Magic Systems](/collections/hard-magic-systems/), voiced by legendary duo **Michael Kramer and Kate Reading**. At **45 hours and 37 minutes**, [The Way of Kings](/book/the-way-of-kings-brandon-sanderson/) exposes the flaw in hourly caps better than almost any book alive: even after **three full months** of Spotify listening, you’d still be cut off **37 minutes before the ending**, pushing you into a fourth month—and that’s just Book 1 of five. One Audible credit hands you the whole journey with no stopwatch attached.
+The undisputed titan of modern [Epic Fantasy](/genre/epic-fantasy/) and [Hard Magic Systems](/collections/hard-magic-systems/), voiced by legendary duo **Michael Kramer and Kate Reading**. At **45 hours and 37 minutes**, [The Way of Kings](/book/the-way-of-kings-brandon-sanderson/) exposes the flaw in hourly caps better than almost any book alive: even after **three full months** of standard Spotify listening, or a **full single month on Spotify’s brand-new £13.99/$19.99 45-hour tier**, you still get cut off **37 minutes before the ending**. And that is just Book 1 of five. One Audible credit hands you the whole journey with no stopwatch attached.
 
-**4 Months of Spotify Premium Membership vs. 1 Audible Credit**
+**4 Months of Spotify Premium (15h) vs. 1 Audible Credit**
 
 ### 6. *The Pillars of the Earth* by Ken Follett (40h 55m)
 
 [Book: the-pillars-of-the-earth-ken-follett]
 
-One of the most beloved long audiobooks of the last thirty years. **John Lee’s** magisterial **forty-one-hour** narration of [The Pillars of the Earth](/book/the-pillars-of-the-earth-ken-follett/) brings twelfth-century cathedral building, ambition, and betrayal vividly to life. It would take **nearly three months** of a Spotify Premium membership to hear the whole story—while on Audible, a single credit makes it yours to revisit whenever you like.
+One of the most beloved long audiobooks of the last thirty years. **John Lee’s** magisterial **forty-one-hour** narration of [The Pillars of the Earth](/book/the-pillars-of-the-earth-ken-follett/) brings twelfth-century cathedral building, ambition, and betrayal vividly to life. On standard Spotify Premium it takes **nearly three months** to hear the whole story, and while Spotify’s new 45-hour tier finally fits it into one billing cycle, you still pay £13.99/$19.99 extra just to rent it, whereas a single £8.99/$14.95 Audible credit makes it yours to revisit forever.
 
-**3 Months of Spotify Premium Membership vs. 1 Audible Credit**
+**3 Months of Spotify Premium (15h) vs. 1 Audible Credit**
 
 
 ---
@@ -421,7 +425,7 @@ One of the most beloved long audiobooks of the last thirty years. **John Lee’s
 
 ## A New Wildcard on the Horizon: YouTube’s Free Books Hub (US Only)
 
-Just as Spotify unveiled its unlimited add-on tier, a third giant stepped onto the pitch. In mid-December 2026, YouTube launched a dedicated Books hub at **youtube.com/books** (rolling out in the **US first**), partnering with digital audio publishers including Podium and INaudio to stream ad-supported, full-length audiobooks with playback resume and library shelf tracking.
+Just as Spotify unveiled its expanded Audiobooks+ tiers, a third giant stepped onto the pitch. In mid-December 2026, YouTube launched a dedicated Books hub at **youtube.com/books** (rolling out in the **US first**), partnering with digital audio publishers including Podium and INaudio to stream ad-supported, full-length audiobooks with playback resume and library shelf tracking.
 
 For now, YouTube’s offering is early-stage, US-only, and far smaller than Audible or Spotify’s catalogues, with ad breaks replacing subscription fees. Still, a zero-cost ad-supported tier for indie genre fiction is worth watching closely. Once YouTube’s catalogue matures and expands internationally in early 2027, we will publish a full three-way **Audible vs. Spotify vs. YouTube** breakdown right here in the Journal. In the meantime, you can track every platform shift as it happens in [The Long Book Ledger](/ledger/).
 
@@ -434,10 +438,10 @@ For now, YouTube’s offering is early-stage, US-only, and far smaller than Audi
 You do not actually have to pick sides in a tribal war. The smartest listeners treat these tiers as **complementary tools**:
 
 * **Use standard Spotify Premium (15 hours/month) for:** Short-to-medium listens (**under 12 hours**), casual non-fiction, or sampling the opening hour of a book before committing. If you already pay for Spotify for music, those 15 hours remain a genuinely nice bonus for shorter titles.
-* **Consider Spotify Audiobooks+ (£8.99 UK / $11.99 US add-on) if:** Your reading list is packed with infinity-tagged series inside the 10,000-title Unlimited Listening Catalog (such as *ACOTAR*, *Fourth Wing*, *Red Rising*, or *The Lord of the Rings*), you want 30 monthly hours for other non-exclusive releases, and you do not mind streaming access rather than permanent ownership.
-* **Use Audible for:** Anything **over 15–30 hours** outside Spotify’s unlimited shelf, Audible exclusives (from *Project Hail Mary* to marathon [LitRPG & GameLit](/collections/litrpg-gamelit/) series), full-cast [Cinematic Audio](/collections/graphic-audio/) productions, and 40-to-70+ hour classics you want to own permanently with zero monthly stopwatch.
+* **Consider Spotify Audiobooks+ (£8.99/$11.99 for 30h total, or £13.99/$19.99 for 45h total, plus Family plans) if:** Your reading list is packed with infinity-tagged series inside the 10,000-title Unlimited Listening Catalog (such as *ACOTAR*, *Fourth Wing*, *Red Rising*, or *The Lord of the Rings*), you listen to multiple 10-to-15-hour books every month, or your household wants shared listening inside one app and does not mind streaming access over ownership.
+* **Use Audible (£8.99/mo UK · $14.95/mo US) for:** Anything **over 30–45 hours** outside Spotify’s unlimited shelf, Audible exclusives (from *Project Hail Mary* to marathon [LitRPG & GameLit](/collections/litrpg-gamelit/) series), full-cast [Cinematic Audio](/collections/graphic-audio/) productions, and any 40-to-72-hour classic you want to own permanently for less than Spotify’s 30-hour add-on fee alone.
 
-Ready to put your next credit to work on a book that will last you all month? Explore our [Longest Audiobooks Ever Recorded](/collections/longest-ever/) collection, or filter our full 700+ book library by exact runtime inside the [Long Book Finder](/long-book-finder/).`
+Ready to put your next credit to work on a book that will last you all month? Explore our [Longest Audiobooks Ever Recorded](/collections/longest-ever/) collection, or filter our full 720+ book library by exact runtime inside the [Long Book Finder](/long-book-finder/).`
     },
     {
         id: '1795783800000',
