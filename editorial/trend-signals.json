@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-16",
+    "missingBooks": [
+      {
+        "title": "Come and Get It",
+        "author": "Kiley Reid",
+        "narrator": "Nicole Lewis",
+        "approxLength": "13h 0m",
+        "reason": "Recognised in premier year-end roundups for Nicole Lewis's exceptional vocal characterisation and biting collegiate social dialogue."
+      },
+      {
+        "title": "Secrets",
+        "author": "Bob Woodward",
+        "narrator": "Robert Petkoff",
+        "approxLength": "16h 25m",
+        "reason": "Climbing non-fiction audio charts following heavy winter listening and political reporting retrospectives."
+      },
+      {
+        "title": "The Nvidia Way: Jensen Huang and the Making of a Tech Giant",
+        "author": "Tae Kim",
+        "narrator": "Michael Braun",
+        "approxLength": "11h 10m",
+        "reason": "Surging across business and technology audiobook leaderboards as listeners seek deep biographical insights into the AI hardware boom."
+      }
+    ],
+    "risingSubgenres": [
+      "Extended-cap audiobook streaming",
+      "Family-tiered audio subscriptions",
+      "Collegiate social drama"
+    ],
+    "industryTopics": [
+      "Spotify's 45-hour monthly ceiling and the disruption of Audible's single-credit model",
+      "Individual family member allocations and parental controls in streaming audio",
+      "Hourly consumption economics versus ownership credits for 40+ hour fantasy doorstoppers"
+    ]
+  },
+  {
     "date": "2026-12-15",
     "missingBooks": [
       {
