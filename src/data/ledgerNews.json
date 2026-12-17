@@ -1,5 +1,33 @@
 [
   {
+    "id": "nypl-top-audiobook-checkouts-2026",
+    "categoryTag": "CURATOR SPOTLIGHT",
+    "headline": "NYPL Reveals Audiobooks Represent Over One Third of Top Checkouts",
+    "publishedDate": "2026-12-17",
+    "dateString": "THURS DEC 17th | 2026",
+    "subHeadline": "The New York Public Library reports digital audio surging across urban borrowers as classics hold strong.",
+    "paragraph": "The New York Public Library has released its annual lending report, revealing that digital audiobooks accounted for more than one third of the thousands of loans across its top adult titles this year. While buzzy contemporary thrillers moved quickly through digital queues, perennial gothic doorstoppers maintained their hold over metropolitan listeners, with [Wuthering Heights](/book/wuthering-heights-emily-bront/) climbing to seventh place overall. The data underscores how public library lending continues to absorb massive demand for immersive literature as commutes rebound. For listeners keen to skip library hold lists entirely and savour uninterrupted runtime, our curated guide to [bucket list classic long listens](/collections/bucket-list/) tracks the finest unabridged productions.",
+    "ctaText": "Browse bucket list classics →",
+    "ctaLink": "/collections/bucket-list/",
+    "sources": [
+      "https://www.nypl.org/blog/2026/12/17/nypls-top-audiobook-checkouts-2026"
+    ]
+  },
+  {
+    "id": "publishing-perspectives-audiobook-industry-survey-2026",
+    "categoryTag": "INDUSTRY SHIFT",
+    "headline": "Industry Survey Finds AI Production Tools Embedded Across Publishing Workflows",
+    "publishedDate": "2026-12-17",
+    "dateString": "THURS DEC 17th | 2026",
+    "subHeadline": "Publishing Perspectives reports eighty-five per cent of audio professionals utilized production artificial intelligence during 2026.",
+    "paragraph": "In a year-end retrospective published today on Publishing Perspectives, host Christopher Kenneally and Dosdoce analyst Javier Celaya evaluated the major shifts transforming spoken-word publishing. Research highlighted from the Frankfurt Book Fair revealed that eighty-five per cent of surveyed audio professionals now incorporate artificial intelligence tools somewhere within their production flow, marking a sharp pivot from the resistance seen two years ago. While backroom mastering and workflow automation expanded rapidly, human narrator craft remains essential to preserving emotional heft in ambitious twenty-hour sagas. Listeners navigating the platform divide between credit stores and streaming catalogues can compare credit economics in our breakdown of [Spotify versus Audible](/journal/spotify-vs-audible-for-40-hour-audiobooks/).",
+    "ctaText": "Read the platform streaming comparison →",
+    "ctaLink": "/journal/spotify-vs-audible-for-40-hour-audiobooks/",
+    "sources": [
+      "https://publishingperspectives.com/2026/12/a-look-back-at-another-big-year-for-the-audiobook-industry/"
+    ]
+  },
+  {
     "id": "spotify-audiobooks-plus-30-hour-tier-family-plan-2026",
     "categoryTag": "INDUSTRY SHIFT",
     "headline": "Spotify Expands Audiobooks+ With 30-Hour Plan and Family Tier",

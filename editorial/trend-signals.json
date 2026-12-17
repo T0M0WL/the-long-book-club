@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-17",
+    "missingBooks": [
+      {
+        "title": "Beacon of Light in the Dark Sea Vol. 1",
+        "author": "Softcoral",
+        "narrator": "James Aaron Oh",
+        "approxLength": "11h 55m",
+        "reason": "Launched in English audio on 17 December 2026 by Seven Seas, bringing claustrophobic undersea survival fiction to audio."
+      },
+      {
+        "title": "In Every Future, It's Us",
+        "author": "Katie Naymon",
+        "narrator": "Sarah Beth Goer",
+        "approxLength": "11h 10m",
+        "reason": "Picked as Reese's Book Club selection for December 2026 and charting strongly across monthly retail platforms."
+      },
+      {
+        "title": "Yesteryear",
+        "author": "Caro Claire Burke",
+        "narrator": "Rebecca Lowman",
+        "approxLength": "10h 30m",
+        "reason": "Ranked as Spotify's number one most-streamed audiobook globally in 2026 and second in NYPL library checkouts."
+      }
+    ],
+    "risingSubgenres": [
+      "Submerged and deep-sea survival sci-fi",
+      "Pioneer time-slip psychological thrillers",
+      "Progression fantasy diplomatic storylines"
+    ],
+    "industryTopics": [
+      "Streaming allowance ceilings versus credit ownership for 20+ hour fantasy series",
+      "Public library digital hold volume and the enduring circulation of unabridged classics",
+      "Backroom AI production workflows versus human voice preservation in multi-cast epics"
+    ]
+  },
+  {
     "date": "2026-12-16",
     "missingBooks": [
       {
