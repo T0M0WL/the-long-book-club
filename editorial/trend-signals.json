@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-18",
+    "missingBooks": [
+      {
+        "title": "Whistler",
+        "author": "Ann Patchett",
+        "narrator": "Ann Patchett",
+        "approxLength": "10h 44m",
+        "reason": "Crowned the number-one consensus audiobook of 2026 after appearing on six major national year-end lists."
+      },
+      {
+        "title": "Kin",
+        "author": "Tayari Jones",
+        "narrator": "Angel Pean and Ashley J. Hobbs",
+        "approxLength": "13h 10m",
+        "reason": "Featured across five prominent year-end critical ballots as one of the definitive Southern family sagas of the year."
+      },
+      {
+        "title": "The Keeper",
+        "author": "Tana French",
+        "narrator": "Roger Clark",
+        "approxLength": "14h 15m",
+        "reason": "Widely cited in year-end crime roundups as a benchmark rural noir finale and a masterclass in atmospheric narration."
+      }
+    ],
+    "risingSubgenres": [
+      "Classic Victorian Gothic Commuter Listens",
+      "Multi-Generational Immigrant Family Sagas",
+      "Submerged Deep-Sea Survival Sci-Fi"
+    ],
+    "industryTopics": [
+      "Public library digital checkouts crossing the 35% threshold for audiobooks over print",
+      "The durability of 20+ hour literary fiction doorstoppers on critical best-of tallies",
+      "Aggregated year-end consensus reporting replacing single-outlet awards prestige"
+    ]
+  },
+  {
     "date": "2026-12-16",
     "missingBooks": [
       {
