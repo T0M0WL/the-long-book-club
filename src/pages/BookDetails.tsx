@@ -379,9 +379,14 @@ export const BookDetails = () => {
                             <AudiobookCommuteCalculator initialBookLength={book.length} />
                         </div>
 
-                        {/* Audiobook Value Calculator Widget */}
+                        {/* Where to Listen: Audible vs. Spotify Cost & Value Card */}
                         <div style={{ width: '100%' }}>
-                            <AudiobookValueCalculator initialBookLength={book.length} />
+                            <AudiobookValueCalculator
+                                initialBookLength={book.length}
+                                bookTitle={book.title}
+                                bookSlug={book.slug}
+                                affiliateLink={book.affiliateLink}
+                            />
                         </div>
 
                         {/* Book Origin Genre DNA Widget (Dev Preview Only until UI redesign completes) */}

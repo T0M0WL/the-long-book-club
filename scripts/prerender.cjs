@@ -344,8 +344,8 @@ async function prerender() {
                 </div>
                 ` : ''}
                 <div class="interactive-listening-tools" style="background: #fafaf6; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px solid #e2dec9;">
-                    <h3 style="margin-top: 0; color: #2c5143;">Interactive Listening Tools</h3>
-                    <p style="margin-bottom: 0;">This page features our interactive <strong>Audiobook Commute Calculator</strong> (calculating commute weeks based on daily travel time) and <strong>Credit Value Calculator</strong> (cost-per-hour credit breakdown for ${escapeHtml(length)} of audio), alongside verified narrator soundchecks${audioPreviewUrl ? ' and audio sample previews' : ''}.</p>
+                    <h3 style="margin-top: 0; color: #2c5143;">Where to Listen &amp; Interactive Calculators</h3>
+                    <p style="margin-bottom: 0;">At ${escapeHtml(length)}, ${escapeHtml(title)} works out to <strong>£${(8.99 / (book.lengthHours > 0 ? book.lengthHours : 1)).toFixed(2)}/hr</strong> with one Audible credit (permanent ownership). Compare Audible vs. Spotify monthly plans and calculate your daily commute duration above, or read our <a href="/journal/spotify-vs-audible-for-40-hour-audiobooks/">Spotify vs. Audible long-audiobook guide</a>${audioPreviewUrl ? ' alongside verified audio sample previews' : ''}.</p>
                 </div>
             </div>
         `;
