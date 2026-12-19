@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-19",
+    "missingBooks": [
+      {
+        "title": "Twisted Love",
+        "author": "Ana Huang",
+        "narrator": "Cindy Kay and Aiden Snow",
+        "approxLength": "10h 34m",
+        "reason": "Trending across entertainment media following Netflix's official greenlight for a seven-episode series adaptation."
+      },
+      {
+        "title": "Exit Party",
+        "author": "Emily St. John Mandel",
+        "narrator": "Peter Ganim, Kirsten Potter, Kimberly Farr, Catherine Ho, and James Aaron Oh",
+        "approxLength": "12h 29m",
+        "reason": "Selected by Slate and Kirkus Reviews as one of the standout multicast literary audiobooks of 2026."
+      },
+      {
+        "title": "Whistler",
+        "author": "Ann Patchett",
+        "narrator": "Ann Patchett",
+        "approxLength": "10h 44m",
+        "reason": "Highlighted across major year-end 2026 lists for outstanding author-led solo narration."
+      }
+    ],
+    "risingSubgenres": [
+      "Viral BookTok Contemporary Romance",
+      "Author-Narrated Literary Fiction",
+      "Multicast Ensemble Dramas"
+    ],
+    "industryTopics": [
+      "The Global Catalogue Deficit: Closing the 2-Million Audio vs 150-Million Print Gap",
+      "Screen Adaptations Driving Multi-Book Romance Audio Marathons",
+      "Fair Use Scrutiny Over Mass Print Book Digitisation for AI Training"
+    ]
+  },
+  {
     "date": "2026-12-18",
     "missingBooks": [
       {
