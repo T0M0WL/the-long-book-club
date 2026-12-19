@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-18",
+    "missingBooks": [
+      {
+        "title": "Whistler",
+        "author": "Ann Patchett",
+        "narrator": "Ann Patchett",
+        "approxLength": "10h 44m",
+        "reason": "Crowned the number-one consensus audiobook of 2026 after appearing on six major national year-end lists."
+      },
+      {
+        "title": "Kin",
+        "author": "Tayari Jones",
+        "narrator": "Angel Pean and Ashley J. Hobbs",
+        "approxLength": "13h 10m",
+        "reason": "Featured across five prominent year-end critical ballots as one of the definitive Southern family sagas of the year."
+      },
+      {
+        "title": "The Keeper",
+        "author": "Tana French",
+        "narrator": "Roger Clark",
+        "approxLength": "14h 15m",
+        "reason": "Widely cited in year-end crime roundups as a benchmark rural noir finale and a masterclass in atmospheric narration."
+      }
+    ],
+    "risingSubgenres": [
+      "Classic Victorian Gothic Commuter Listens",
+      "Multi-Generational Immigrant Family Sagas",
+      "Submerged Deep-Sea Survival Sci-Fi"
+    ],
+    "industryTopics": [
+      "Public library digital checkouts crossing the 35% threshold for audiobooks over print",
+      "The durability of 20+ hour literary fiction doorstoppers on critical best-of tallies",
+      "Aggregated year-end consensus reporting replacing single-outlet awards prestige"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "missingBooks": [
+      {
+        "title": "Beacon of Light in the Dark Sea Vol. 1",
+        "author": "Softcoral",
+        "narrator": "James Aaron Oh",
+        "approxLength": "11h 55m",
+        "reason": "Launched in English audio on 17 December 2026 by Seven Seas, bringing claustrophobic undersea survival fiction to audio."
+      },
+      {
+        "title": "In Every Future, It's Us",
+        "author": "Katie Naymon",
+        "narrator": "Sarah Beth Goer",
+        "approxLength": "11h 10m",
+        "reason": "Picked as Reese's Book Club selection for December 2026 and charting strongly across monthly retail platforms."
+      },
+      {
+        "title": "Yesteryear",
+        "author": "Caro Claire Burke",
+        "narrator": "Rebecca Lowman",
+        "approxLength": "10h 30m",
+        "reason": "Ranked as Spotify's number one most-streamed audiobook globally in 2026 and second in NYPL library checkouts."
+      }
+    ],
+    "risingSubgenres": [
+      "Submerged and deep-sea survival sci-fi",
+      "Pioneer time-slip psychological thrillers",
+      "Progression fantasy diplomatic storylines"
+    ],
+    "industryTopics": [
+      "Streaming allowance ceilings versus credit ownership for 20+ hour fantasy series",
+      "Public library digital hold volume and the enduring circulation of unabridged classics",
+      "Backroom AI production workflows versus human voice preservation in multi-cast epics"
+    ]
+  },
+  {
     "date": "2026-12-16",
     "missingBooks": [
       {

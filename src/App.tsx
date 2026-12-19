@@ -39,6 +39,7 @@ const DevGenreAtlas = import.meta.env.DEV
 const DevGenreDna = import.meta.env.DEV
   ? lazy(() => import('./pages/GenreDna').then((m) => ({ default: m.GenreDna })))
   : null;
+const NewsDesk = lazy(() => import('./pages/NewsDesk').then((m) => ({ default: m.NewsDesk })));
 
 import { SEO } from './components/SEO';
 import { HeaderThemeProvider } from './context/HeaderContext';
@@ -69,8 +70,9 @@ const NoiseOverlay = () => {
   const location = useLocation();
   const isCollectionsPage = location.pathname === '/collections' || location.pathname === '/collections/';
   const isDnaPage = location.pathname.startsWith('/dna/');
+  const isDeskPage = location.pathname === '/desk' || location.pathname.startsWith('/desk/');
 
-  if (isCollectionsPage || isDnaPage) return null;
+  if (isCollectionsPage || isDnaPage || isDeskPage) return null;
 
   return <div className="noise-overlay" />;
 };
@@ -79,19 +81,20 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const isLinksPage = location.pathname === '/links' || location.pathname === '/links/';
   const isDnaPage = location.pathname.startsWith('/dna/');
+  const isDeskPage = location.pathname === '/desk' || location.pathname.startsWith('/desk/');
 
   return (
     <>
       <ScrollToTop />
-      <AnalyticsTracker />
+      {!isDeskPage && <AnalyticsTracker />}
       <SEO />
       <NoiseOverlay />
-      {!isLinksPage && !isDnaPage && <Header />}
+      {!isLinksPage && !isDnaPage && !isDeskPage && <Header />}
       <main>
         {children}
       </main>
-      {!isLinksPage && <Footer />}
-      {!isLinksPage && !isDnaPage && <StickyNewsletter />}
+      {!isLinksPage && !isDeskPage && <Footer />}
+      {!isLinksPage && !isDnaPage && !isDeskPage && <StickyNewsletter />}
     </>
   );
 };
@@ -172,6 +175,24 @@ function App() {
                 
                 {/* Social Hub Links Page */}
                 <Route path="/links" element={<Links />} />
+
+                {/* Private Editorial News Desk (noindex, token-gated, lazy-loaded) */}
+                <Route
+                  path="/desk"
+                  element={
+                    <Suspense fallback={null}>
+                      <NewsDesk />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/desk/"
+                  element={
+                    <Suspense fallback={null}>
+                      <NewsDesk />
+                    </Suspense>
+                  }
+                />
 
                 {/* 404 Lost in the Library Catch-All */}
                 <Route path="/404" element={<NotFound />} />

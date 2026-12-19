@@ -6,14 +6,17 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Preview output in logs without opening a Pull Request'
+        description: 'Preview output in logs without saving drafts to News Desk inbox'
         required: false
         default: false
         type: boolean
 
 permissions:
   contents: write
-  pull-requests: write
+
+concurrency:
+  group: tlbc-scout-main
+  cancel-in-progress: false
 
 jobs:
   scout-news:
@@ -41,32 +44,22 @@ jobs:
             node scripts/ledger-scout.mjs
           fi
 
-      - name: Validate drafted Ledger JSON & links
+      - name: Validate Ledger JSON & links
         if: steps.scout.outputs.HAS_CHANGES == 'true' && inputs.dry_run != true
         run: node scripts/validate-ledger.cjs
 
-      - name: Create or update Draft Pull Request
+      - name: Commit drafted stories to News Desk inbox (main, no site deploy)
         if: steps.scout.outputs.HAS_CHANGES == 'true' && inputs.dry_run != true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TODAY="${{ steps.scout.outputs.TODAY }}"
-          BRANCH="ledger/daily-${TODAY}"
+          COUNT="${{ steps.scout.outputs.STORY_COUNT }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$BRANCH"
-          git add src/data/ledgerNews.json src/data/ledgerBacklog.json editorial/trend-signals.json
+          git add src/data/ledgerDrafts.json editorial/trend-signals.json
           if git diff --cached --quiet; then
             echo "No tracked file changes to commit."
             exit 0
           fi
-          git commit -m "Ledger scout: draft stories & signals for ${TODAY}"
-          git push -f origin "$BRANCH"
-
-          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
-          TITLE="Daily Ledger Drafts — ${TODAY} (${{ steps.scout.outputs.LIVE_COUNT }} live, ${{ steps.scout.outputs.BACKLOG_COUNT }} backlog)"
-          if [ -n "$EXISTING_PR" ]; then
-            gh pr edit "$EXISTING_PR" --title "$TITLE" --body-file /tmp/ledger-pr-body.md
-          else
-            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file /tmp/ledger-pr-body.md
-          fi
+          git commit -m "Ledger scout: queue ${COUNT} draft(s) & signals for ${TODAY}"
+          git pull --rebase origin main
+          git push origin main

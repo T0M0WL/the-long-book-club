@@ -11,6 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const LEDGER_NEWS_PATH = path.join(ROOT_DIR, 'src/data/ledgerNews.json');
 const LEDGER_BACKLOG_PATH = path.join(ROOT_DIR, 'src/data/ledgerBacklog.json');
+const LEDGER_DRAFTS_PATH = path.join(ROOT_DIR, 'src/data/ledgerDrafts.json');
 const TREND_SIGNALS_PATH = path.join(ROOT_DIR, 'editorial/trend-signals.json');
 
 const ALLOWED_TAGS = new Set([
@@ -142,6 +143,18 @@ function loadJsonArray(filePath) {
     if (!fs.existsSync(filePath)) return [];
     const raw = fs.readFileSync(filePath, 'utf8').trim();
     return raw ? JSON.parse(raw) : [];
+}
+
+function loadDraftStore(filePath) {
+    if (!fs.existsSync(filePath)) return { drafts: [], dismissedIds: [] };
+    const raw = fs.readFileSync(filePath, 'utf8').trim();
+    if (!raw) return { drafts: [], dismissedIds: [] };
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return { drafts: parsed, dismissedIds: [] };
+    return {
+        drafts: Array.isArray(parsed.drafts) ? parsed.drafts : [],
+        dismissedIds: Array.isArray(parsed.dismissedIds) ? parsed.dismissedIds : []
+    };
 }
 
 function buildPrBody({ today, model, liveAdded, backlogAdded, sourceDatesById, trendSignals, groundingSources, warnings, searchQueries }) {
@@ -309,12 +322,32 @@ ${catalog.promptCatalog}`;
 
     const existingNews = loadJsonArray(LEDGER_NEWS_PATH);
     const existingBacklog = loadJsonArray(LEDGER_BACKLOG_PATH);
-    const seenIds = new Set([...existingNews, ...existingBacklog].map(i => i.id));
-    const existingHeadlines = [...existingNews, ...existingBacklog].map(i => i.headline);
+    const existingDraftStore = loadDraftStore(LEDGER_DRAFTS_PATH);
+    const draftRetentionCutoff = subtractDaysIso(today, 14);
+    const retainedDrafts = existingDraftStore.drafts.filter(d => {
+        if (!d || !d.id) return false;
+        if (d.expiresAfter && d.expiresAfter < today) return false;
+        if (d.addedAt && d.addedAt < draftRetentionCutoff) return false;
+        return true;
+    });
+    const prunedDraftCount = existingDraftStore.drafts.length - retainedDrafts.length;
+
+    const seenIds = new Set([
+        ...existingNews.map(i => i.id),
+        ...existingBacklog.map(i => i.id),
+        ...retainedDrafts.map(i => i.id),
+        ...existingDraftStore.dismissedIds
+    ]);
+    const existingHeadlines = [
+        ...existingNews,
+        ...existingBacklog,
+        ...retainedDrafts
+    ].map(i => i.headline);
     const warnings = [];
 
-    const liveAdded = [];
-    const backlogAdded = [];
+    const draftedAdded = [];
+    const liveSuggested = [];
+    const backlogSuggested = [];
     const sourceDatesById = new Map();
 
     for (const rawStory of candidateStories) {
@@ -347,7 +380,7 @@ ${catalog.promptCatalog}`;
         }
 
         if (seenIds.has(id)) {
-            warnings.push(`Skipped duplicate story id "${id}".`);
+            warnings.push(`Skipped duplicate or previously dismissed story id "${id}".`);
             continue;
         }
         if (isNearDuplicateHeadline(rawStory.headline, existingHeadlines)) {
@@ -366,37 +399,32 @@ ${catalog.promptCatalog}`;
         if (!ctaText.endsWith('→')) ctaText = `${ctaText.replace(/[.\s]+$/, '')} →`;
 
         const sources = rawSources;
+        const expiresAfter = rawStory.expiresAfter && /^\d{4}-\d{2}-\d{2}$/.test(rawStory.expiresAfter)
+            ? rawStory.expiresAfter
+            : undefined;
+        const suggestedPlacement = rawStory.placement === 'live' ? 'live' : 'backlog';
 
-        if (rawStory.placement === 'live') {
-            liveAdded.push({
-                id,
-                categoryTag,
-                headline: String(rawStory.headline).trim(),
-                publishedDate: today,
-                dateString,
-                subHeadline: String(rawStory.subHeadline || '').trim(),
-                paragraph,
-                ctaText,
-                ctaLink,
-                ...(sources.length > 0 ? { sources } : {})
-            });
+        const draftItem = {
+            id,
+            categoryTag,
+            headline: String(rawStory.headline).trim(),
+            subHeadline: String(rawStory.subHeadline || '').trim(),
+            paragraph,
+            ctaText,
+            ctaLink,
+            suggestedPlacement,
+            timeliness: rawStory.timeliness === 'breaking' ? 'breaking' : 'evergreen',
+            sourcePublishedDate,
+            ...(expiresAfter ? { expiresAfter } : {}),
+            addedAt: today,
+            ...(sources.length > 0 ? { sources } : {})
+        };
+
+        draftedAdded.push(draftItem);
+        if (suggestedPlacement === 'live') {
+            liveSuggested.push(draftItem);
         } else {
-            const expiresAfter = rawStory.expiresAfter && /^\d{4}-\d{2}-\d{2}$/.test(rawStory.expiresAfter)
-                ? rawStory.expiresAfter
-                : undefined;
-            backlogAdded.push({
-                id,
-                categoryTag,
-                headline: String(rawStory.headline).trim(),
-                subHeadline: String(rawStory.subHeadline || '').trim(),
-                paragraph,
-                ctaText,
-                ctaLink,
-                timeliness: rawStory.timeliness === 'breaking' ? 'breaking' : 'evergreen',
-                ...(expiresAfter ? { expiresAfter } : {}),
-                addedAt: today,
-                ...(sources.length > 0 ? { sources } : {})
-            });
+            backlogSuggested.push(draftItem);
         }
     }
 
@@ -419,17 +447,16 @@ ${catalog.promptCatalog}`;
         }
     }
 
-    const totalStories = liveAdded.length + backlogAdded.length;
-    const hasChanges = totalStories > 0 || cleanedTrendSignals !== null;
+    const totalStories = draftedAdded.length;
+    const hasChanges = totalStories > 0 || prunedDraftCount > 0 || cleanedTrendSignals !== null;
 
     if (!isDryRun && hasChanges) {
-        if (liveAdded.length > 0) {
-            const updatedNews = [...liveAdded, ...existingNews];
-            fs.writeFileSync(LEDGER_NEWS_PATH, `${JSON.stringify(updatedNews, null, 2)}\n`, 'utf8');
-        }
-        if (backlogAdded.length > 0) {
-            const updatedBacklog = [...existingBacklog, ...backlogAdded];
-            fs.writeFileSync(LEDGER_BACKLOG_PATH, `${JSON.stringify(updatedBacklog, null, 2)}\n`, 'utf8');
+        if (totalStories > 0 || prunedDraftCount > 0) {
+            const updatedDraftStore = {
+                drafts: [...draftedAdded, ...retainedDrafts],
+                dismissedIds: existingDraftStore.dismissedIds.slice(0, 150)
+            };
+            fs.writeFileSync(LEDGER_DRAFTS_PATH, `${JSON.stringify(updatedDraftStore, null, 2)}\n`, 'utf8');
         }
         if (cleanedTrendSignals) {
             const cutoffDate = new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -443,8 +470,8 @@ ${catalog.promptCatalog}`;
     const prBody = buildPrBody({
         today,
         model: result.model,
-        liveAdded,
-        backlogAdded,
+        liveAdded: liveSuggested,
+        backlogAdded: backlogSuggested,
         sourceDatesById,
         trendSignals: cleanedTrendSignals,
         groundingSources: result.sources,
@@ -456,12 +483,12 @@ ${catalog.promptCatalog}`;
     fs.writeFileSync(prBodyPath, `${prBody}\n`, 'utf8');
 
     writeGithubOutput('STORY_COUNT', String(totalStories));
-    writeGithubOutput('LIVE_COUNT', String(liveAdded.length));
-    writeGithubOutput('BACKLOG_COUNT', String(backlogAdded.length));
+    writeGithubOutput('LIVE_COUNT', String(liveSuggested.length));
+    writeGithubOutput('BACKLOG_COUNT', String(backlogSuggested.length));
     writeGithubOutput('HAS_CHANGES', hasChanges ? 'true' : 'false');
     writeGithubOutput('TODAY', today);
 
-    console.log(`✅ Scout complete (${result.model}): ${liveAdded.length} live, ${backlogAdded.length} backlog, signals=${Boolean(cleanedTrendSignals)}.`);
+    console.log(`✅ Scout complete (${result.model}): ${totalStories} draft(s) queued in News Desk (${liveSuggested.length} live-suggested, ${backlogSuggested.length} backlog-suggested, pruned=${prunedDraftCount}), signals=${Boolean(cleanedTrendSignals)}.`);
     if (warnings.length > 0) {
         console.log('⚠️ Warnings:', warnings.join(' | '));
     }
