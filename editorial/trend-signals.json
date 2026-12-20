@@ -1,5 +1,34 @@
 [
   {
+    "date": "2026-12-20",
+    "missingBooks": [
+      {
+        "title": "In Every Future, It's Us",
+        "author": "Katie Naymon",
+        "narrator": "Sarah Beth Goer",
+        "approxLength": "11h 10m",
+        "reason": "Selected as Reese's Book Club December pick and driving major new-release audio engagement."
+      },
+      {
+        "title": "Yesteryear",
+        "author": "Caro Claire Burke",
+        "narrator": "Rebecca Lowman",
+        "approxLength": "10h 30m",
+        "reason": "Finished as Spotify's number one most-streamed audiobook globally for 2026."
+      }
+    ],
+    "risingSubgenres": [
+      "Cross-platform consensus meta-charting",
+      "Time-loop second-chance fantasy epics",
+      "Cold War nuclear survival backlist revivals"
+    ],
+    "industryTopics": [
+      "The stalling of prestige television fantasy adaptations and the resulting reliance on audio",
+      "How consensus meta-rankings counteract platform-specific promotional bias in year-end lists",
+      "Standalone Cosmere novels as manageable credit alternatives to hundred-hour fantasy series"
+    ]
+  },
+  {
     "date": "2026-12-19",
     "missingBooks": [
       {

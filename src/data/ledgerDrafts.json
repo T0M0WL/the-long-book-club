@@ -1,6 +1,54 @@
 {
   "drafts": [
     {
+      "id": "audiobookrush-meta-ranking-best-of-2026",
+      "categoryTag": "AWARDS WATCH",
+      "headline": "Consensus Meta-Ranking Collates 35 Best Audiobook Lists",
+      "subHeadline": "Industry tracker AudiobookRush synthesises top critical charts into a single listener consensus.",
+      "paragraph": "On 18 December 2026, independent audio industry monitor AudiobookRush unveiled its Best of the Best ranking, synthesising 35 distinct year-end roundups across major retail platforms and literary outlets into an authoritative consensus. Rather than reflecting an individual editorial board, the data collates placements from Audible, Spotify, Apple, and national press. The findings confirm that established performers such as [January LaVoy](/narrator/january-lavoy/) and [Travis Baldree](/narrator/travis-baldree/) drove unprecedented critical unity across 2026. For listeners seeking guaranteed pedigree before staking monthly credits, our curated [best long audiobooks of 2026](/collections/best-long-books-2026/) and the [narrator leaderboard](/narrators/leaderboard/) offer immediate entry points into the year’s finest listening.",
+      "ctaText": "Explore the Narrator Leaderboard →",
+      "ctaLink": "/narrators/leaderboard/",
+      "suggestedPlacement": "live",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2026-12-18",
+      "addedAt": "2026-12-20",
+      "sources": [
+        "https://audiobookrush.com/news/audiobookrush-best-of-the-year-2026-consensus/"
+      ]
+    },
+    {
+      "id": "swan-song-screen-adaptation-shelved-december-2026",
+      "categoryTag": "SCREEN ADAPTATION",
+      "headline": "Swan Song Television Adaptation Shelved by Studios",
+      "subHeadline": "Author Robert McCammon confirms Greg Nicotero’s screen adaptation has been indefinitely paused.",
+      "paragraph": "In a production dispatch published on 14 December 2026, horror master Robert McCammon confirmed that the planned television adaptation of [Swan Song](/book/swan-song-robert-mccammon/) has been back-burnered due to an absence of network and studio interest. The project had been developing under executive producer Greg Nicotero and Monarch Media, aiming to bring the 1987 Bram Stoker Award-winning nuclear wasteland epic to streaming television. While screen commissioners retreat from large-scale nuclear dread, the unabridged 34-hour recording remains an unassailable classic of audio stamina. Explore bleak nuclear vistas in our [post-apocalyptic survival collection](/collections/post-apocalyptic-survival/) or discover similar survivals across the wider [post-apocalyptic](/genre/post-apocalyptic/) library.",
+      "ctaText": "Listen to Swan Song on Audio →",
+      "ctaLink": "/book/swan-song-robert-mccammon/",
+      "suggestedPlacement": "backlog",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2026-12-14",
+      "addedAt": "2026-12-20",
+      "sources": [
+        "https://www.robertmccammon.com/news/december-2026-updates/"
+      ]
+    },
+    {
+      "id": "brandon-sanderson-fires-of-december-holds-surge-2026",
+      "categoryTag": "SERIES SPOTLIGHT",
+      "headline": "The Fires of December Tops National Library Queues",
+      "subHeadline": "Brandon Sanderson’s standalone Cosmere adventure surges across library holds and retail charts.",
+      "paragraph": "Following its hardback arrival and dedicated presentations at Dragonsteel Nexus, [Brandon Sanderson](/author/brandon-sanderson/)’s newest standalone Cosmere release, [The Fires of December](/book/the-fires-of-december-brandon-sanderson/), surged to the summit of national library reserve queues. Voiced by veteran collaborator [Michael Kramer](/narrator/michael-kramer/), the novel unfolds a time-loop journey along the River Violet on the planet Miral. Where massive fantasy sagas can require dozens of listening hours just to set the stage, Sanderson crafts a self-contained entry point rich with [cosmere](/genre/cosmere/) resonance. For readers balancing credits against sweeping worldbuilding, explore our guide to [epic fantasy](/genre/epic-fantasy/) doorstoppers and examine our [best long audiobooks of 2026](/collections/best-long-books-2026/).",
+      "ctaText": "Explore The Fires of December →",
+      "ctaLink": "/book/the-fires-of-december-brandon-sanderson/",
+      "suggestedPlacement": "backlog",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2026-12-13",
+      "addedAt": "2026-12-20",
+      "sources": [
+        "https://www.dragonsteelbooks.com/blogs/news/stepping-through-the-pages-fires-of-december"
+      ]
+    },
+    {
       "id": "netflix-greenlights-ana-huang-twisted-love-series-2026",
       "categoryTag": "SCREEN ADAPTATION",
       "headline": "Netflix Greenlights Seven-Episode Adaptation of Ana Huang's Twisted Love",
