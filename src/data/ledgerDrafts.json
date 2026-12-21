@@ -1,6 +1,54 @@
 {
   "drafts": [
     {
+      "id": "speakies-2026-five-books-showcase-john-of-john",
+      "categoryTag": "AWARDS RESULT",
+      "headline": "The Speakies 2026: Five Books Spotlights the Year's Standout Audio",
+      "subHeadline": "Douglas Stuart and Cameron Sullivan lead a celebrated crop of British Audio Award winners.",
+      "paragraph": "A newly published retrospective by Five Books has highlighted the defining audio triumphs of the 2026 British Audio Awards, affectionately known as the Speakies. Picador captured top honours, with Douglas Stuart securing Audio of the Year for [John of John](/book/john-of-john-douglas-stuart/), brought to life by narrator Lorne MacFadyen in an authentic, evocative Hebridean performance. Meanwhile, Cameron Sullivan took home the Science Fiction and Fantasy crown for [The Red Winter](/book/the-red-winter-cameron-sullivan/). For listeners seeking substantial artistic merit over pure celebrity casting, these celebrated productions showcase how regional vocal nuance and immersive sound design elevate long-form literary fiction into unforgettable listening experiences.",
+      "ctaText": "Explore the Best Long Audiobooks of 2026 →",
+      "ctaLink": "/collections/best-long-books-2026/",
+      "suggestedPlacement": "backlog",
+      "timeliness": "evergreen",
+      "sourcePublishedDate": "2026-12-20",
+      "addedAt": "2026-12-21",
+      "sources": [
+        "https://fivebooks.com/best-books/the-best-audiobooks-of-2026-the-british-audio-awards/"
+      ]
+    },
+    {
+      "id": "audible-brazil-transit-qr-initiative-commute-audio-2026",
+      "categoryTag": "INDUSTRY SHIFT",
+      "headline": "Audible Expands Free Transit Listening Across São Paulo Railway",
+      "subHeadline": "The Ouvindo Histórias initiative brings scannable full-length audiobooks to daily two-hour rail commutes.",
+      "paragraph": "Audible has partnered with Brazilian railway operator TIC Trens and transit ticketing service Mobifácil to launch Ouvindo Histórias, bringing free streaming audiobooks directly to daily transit corridors. Through scannable QR codes installed along São Paulo rail lines, millions of daily passengers navigating packed two-hour commutes can access rotating unabridged titles without financial barriers, spanning classic fiction and contemporary [biography](/genre/biography/). Where physical books prove unwieldy on crowded carriages, audio offers an effortless cultural escape. The initiative demonstrates how public infrastructure partnerships are expanding the reach of spoken word entertainment, turning exhausting travel hours into dedicated spaces for narrative exploration.",
+      "ctaText": "Discover Audiobooks That Last an Entire Month →",
+      "ctaLink": "/journal/the-single-credit-survival-kit-audiobooks-that-last-an-entire-month/",
+      "suggestedPlacement": "backlog",
+      "timeliness": "evergreen",
+      "sourcePublishedDate": "2026-12-18",
+      "addedAt": "2026-12-21",
+      "sources": [
+        "https://www.aboutaudible.com/news/audible-creates-greater-access-to-literature-for-brazils-listeners"
+      ]
+    },
+    {
+      "id": "google-play-books-focus-mode-distraction-free-listening-2026",
+      "categoryTag": "AUDIO TECH",
+      "headline": "Google Play Books Tests In-App Focus Mode for Immersive Audio",
+      "subHeadline": "An upcoming feature silences incoming notifications directly within the app during long listening sessions.",
+      "paragraph": "Android app teardowns have revealed that Google Play Books is actively testing a dedicated in-app Focus Mode designed to mute incoming notifications during reading and listening sessions. While modern smartphones feature system-wide toggles, this bespoke implementation prevents disruptive alerts from shattering the delicate atmosphere of an intricate [sci-fi](/genre/sci-fi/) doorstopper or multi-generational saga. Paired with customisable progress tracking indicators, the utility reflects a growing platform awareness of sustained listening habits. For patrons tackling thirty-hour sagas, insulating playback from daily digital chatter makes the difference between casual background noise and genuine deep immersion.",
+      "ctaText": "Find Your Next Deep-Dive Audiobook →",
+      "ctaLink": "/long-book-finder/",
+      "suggestedPlacement": "backlog",
+      "timeliness": "evergreen",
+      "sourcePublishedDate": "2026-12-15",
+      "addedAt": "2026-12-21",
+      "sources": [
+        "https://www.androidauthority.com/google-play-books-focus-mode-progress-indicators-3507963/"
+      ]
+    },
+    {
       "id": "audiobookrush-meta-ranking-best-of-2026",
       "categoryTag": "AWARDS WATCH",
       "headline": "Consensus Meta-Ranking Collates 35 Best Audiobook Lists",

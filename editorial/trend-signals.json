@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-21",
+    "missingBooks": [
+      {
+        "title": "Atmosphere",
+        "author": "Taylor Jenkins Reid",
+        "narrator": "Julia Whelan and Kristen DiMercurio",
+        "approxLength": "12h 15m",
+        "reason": "Ranked among the New York Public Library's top ten most-borrowed adult audiobooks of the year."
+      },
+      {
+        "title": "Yesteryear",
+        "author": "Caro Claire Burke",
+        "narrator": "Caro Claire Burke",
+        "approxLength": "11h 20m",
+        "reason": "Recognised as Spotify Wrapped's number-one streamed debut audiobook globally."
+      },
+      {
+        "title": "Chain Reaction",
+        "author": "Lee Child and Andrew Child",
+        "narrator": "Scott Brick",
+        "approxLength": "12h 40m",
+        "reason": "Surging across public library CD checkouts and digital download bestseller charts."
+      }
+    ],
+    "risingSubgenres": [
+      "Distraction-Free Focus Listening",
+      "Hebridean and Regional Scottish Sagas",
+      "Transit and Commute Curated Audio"
+    ],
+    "industryTopics": [
+      "Native listening focus modes as an antidote to mobile notification fatigue",
+      "Public transit partnerships as an emerging funnel for mass audiobook literacy",
+      "Regional vocal authenticity triumphing over celebrity stunt casting in major audio awards"
+    ]
+  },
+  {
     "date": "2026-12-20",
     "missingBooks": [
       {
