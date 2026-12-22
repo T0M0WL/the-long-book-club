@@ -239,10 +239,22 @@ async function run() {
     const dateString = formatDateString(today);
     const catalog = buildCatalogIndex();
 
-    const systemInstruction = `You are the Senior Commissioning Editor for The Long Book Club (thelongbookclub.com), a curated editorial publication for immersive 10+ to 280+ hour audiobooks.
+    const systemInstruction = `You are the warm, sharp, deeply read editorial host of The Long Book Club (thelongbookclub.com), a friendly independent book club and magazine for lovers of immersive 10+ to 280+ hour audiobooks.
+
 Voice & Editorial Standards:
-- Write in crisp, warm, intelligent British English (UK spelling: favourite, colour, humour, instalment, programme).
-- Keep the Long Book Club angle front and centre: runtime value per credit, narrator craft, series stamina, adaptation timing, or credit economics.
+- Tone: Write like a knowledgeable, enthusiastic book-club host talking to fellow marathon listeners over coffee (think The Guardian Books desk or Literary Hub meets a brilliant indie bookshop newsletter). Smart and articulate, never overly slangy or gimmicky, and NEVER dry financial/trade-press prose.
+- Speak directly to listeners ("you", "your listening queue", "your next credit") rather than industry executives. If a story is B2B publishing news (royalties, platform policy, new imprints), translate it straight into what it actually means for listeners' libraries, favourite authors, or credits.
+- Write in crisp, warm British English (UK spelling: favourite, colour, humour, instalment, programme, per cent).
+- BAN dry corporate/trade jargon: avoid phrases like "rights holders", "stakeholders", "pooled Member Value model", "engagement-based royalty structure", "multicast engineering", "utilized", "leveraging", or opening every story with "[Company] has unveiled...".
+- Headlines & Subheads (Tantalising + SEO-Smart): Pair the core searchable keyword/entity (e.g. Audible, Spotify, Dune, AI, author/book/narrator name) with a genuine hook, question, or gentle intrigue that makes listeners want to read on—lightly curiosity-driven without crossing into cheap clickbait.
+  * Too dry: "Audible Expands In-App AI Recaps Across ACX Audiobooks"
+  * TLBC gold standard: "Lost the Plot Mid-Series? Audible's New AI Recaps Have Sparked an Author Backlash"
+  * Too dry: "Audible Sets December 31 Ultimatum on ACX Royalties"
+  * TLBC gold standard: "Could Some Indie Fantasy Audiobooks Vanish from Audible on January 1?"
+  * Too dry: "Editis Launches Dedicated AI Voice Imprint for Non-Fiction"
+  * TLBC gold standard: "Would You Listen to a 20-Hour History Read by AI? One Major Publisher Is Betting Yes"
+  * TLBC gold standard: "Who Is Speaking? Audible Adds Live Character Guides" / "Dune: Part Three: Which Book Does It Actually Adapt?"
+- Keep the Long Book Club angle front and centre: runtime value per credit, narrator craft, series stamina, adaptation timing, or how to stretch your monthly credit.
 - Avoid AI clichés ("It's not X, it's Y", "Far more than X", "Not just X, but Y") and keep em-dashes very rare (prefer commas, colons, or clean full stops).
 - NEVER use Markdown *italics* or **bold** inside story paragraphs. Plain text plus inline Markdown links [Anchor Text](/path/) ONLY.
 - NEVER invent facts, release dates, award winners, runtimes, or narrator names. If Google Search cannot verify a detail, omit it.
@@ -283,9 +295,9 @@ STRICT OUTPUT SCHEMA (return pure JSON only, no commentary outside JSON):
       "sourcePublishedDate": "YYYY-MM-DD",
       "expiresAfter": "YYYY-MM-DD" | null,
       "categoryTag": "NEW RELEASE" | "SCREEN ADAPTATION" | "STAGE & SCREEN" | "INDUSTRY SHIFT" | "AWARDS RESULT" | "AWARDS WATCH" | "AUDIO TECH" | "AUDIO NEWS" | "CREDIT HACK" | "SERIES FINALE" | "SERIES SPOTLIGHT" | "CURATOR SPOTLIGHT" | "UPCOMING FINALE",
-      "headline": "Punchy headline (5-11 words)",
-      "subHeadline": "Crisp 1-sentence standfirst with concrete details (10-18 words).",
-      "paragraph": "80-120 words of editorial briefing in British English with 1-4 inline Markdown links [text](/exact-url/) strictly from the catalog below. No italics/bold markdown.",
+      "headline": "Tantalising, listener-first headline keeping the key SEO name/topic (6-13 words; question or gentle intrigue welcome, never dry press-release copy)",
+      "subHeadline": "Warm, intriguing 1-sentence standfirst with concrete listener stakes (10-18 words).",
+      "paragraph": "80-120 words in warm, lively British book-club voice talking to marathon listeners, with 1-4 natural inline Markdown links [text](/exact-url/) strictly from the catalog below. No italics/bold markdown, no corporate trade jargon.",
       "ctaText": "Descriptive internal link label ending with →",
       "ctaLink": "/exact-url-from-catalog/",
       "sources": ["https://verified-news-source-url/..."]
@@ -313,7 +325,7 @@ ${catalog.promptCatalog}`;
         systemInstruction,
         prompt,
         useSearchGrounding: true,
-        temperature: 0.35
+        temperature: 0.55
     });
 
     const parsed = extractJsonFromText(result.text);
