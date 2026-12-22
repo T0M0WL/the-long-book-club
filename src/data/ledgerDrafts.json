@@ -1,22 +1,6 @@
 {
   "drafts": [
     {
-      "id": "google-play-books-focus-mode-distraction-free-listening-2026",
-      "categoryTag": "AUDIO TECH",
-      "headline": "Google Play Books Tests In-App Focus Mode for Immersive Audio",
-      "subHeadline": "An upcoming feature silences incoming notifications directly within the app during long listening sessions.",
-      "paragraph": "Android app teardowns have revealed that Google Play Books is actively testing a dedicated in-app Focus Mode designed to mute incoming notifications during reading and listening sessions. While modern smartphones feature system-wide toggles, this bespoke implementation prevents disruptive alerts from shattering the delicate atmosphere of an intricate [sci-fi](/genre/sci-fi/) doorstopper or multi-generational saga. Paired with customisable progress tracking indicators, the utility reflects a growing platform awareness of sustained listening habits. For patrons tackling thirty-hour sagas, insulating playback from daily digital chatter makes the difference between casual background noise and genuine deep immersion.",
-      "ctaText": "Find Your Next Deep-Dive Audiobook →",
-      "ctaLink": "/long-book-finder/",
-      "suggestedPlacement": "backlog",
-      "timeliness": "evergreen",
-      "sourcePublishedDate": "2026-12-15",
-      "addedAt": "2026-12-21",
-      "sources": [
-        "https://www.androidauthority.com/google-play-books-focus-mode-progress-indicators-3507963/"
-      ]
-    },
-    {
       "id": "audiobookrush-meta-ranking-best-of-2026",
       "categoryTag": "AWARDS WATCH",
       "headline": "Consensus Meta-Ranking Collates 35 Best Audiobook Lists",
