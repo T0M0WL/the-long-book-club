@@ -2364,5 +2364,34 @@ export const narratorData: Record<string, NarratorProfile> = {
             'mother-of-learning-arc-3-domagoj-kurmaic',
             'mother-of-learning-arc-4-domagoj-kurmaic'
         ]
+    },
+    'roger-clark': {
+        slug: 'roger-clark',
+        name: 'Roger Clark',
+        heroBio: 'BAFTA-winning Irish-American voice actor famed as Arthur Morgan in Red Dead Redemption 2 and acclaimed for anchoring [Tana French](/author/tana-french/)’s entire 50-hour Cal Hooper rural Irish crime trilogy with effortless Midwest-to-Connemara dialect mastery.',
+        styleBadges: ['dialect-immersion', 'fireside-warmth'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Roger+Clark&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://en.wikipedia.org/wiki/Roger_Clark_(actor)',
+        referenceLabel: 'Roger Clark Profile',
+        topGenres: ['Mystery', 'Crime', 'Noir Thriller', 'Literary Fiction'],
+        vocalHallmarksKeywords: [
+            'Irish-American',
+            'Dialect',
+            'Mastery,',
+            'Gravelled',
+            'Gravitas'
+        ],
+        vocalHallmarksSummary: 'Clark shifts seamlessly between Cal Hooper’s dry Chicago drawl and authentic western Irish village cadences, turning slow-burn pub dialogue into taut atmospheric drama.',
+        archiveQuote: {
+            quote: 'Roger Clark delivers a career-best performance to close out the trilogy, holding nearly twenty hours of slow-burning Irish noir with effortless poise.',
+            bookTitle: 'The Keeper',
+            bookSlug: 'the-keeper-tana-french'
+        },
+        soundcheckBookSlug: 'the-keeper-tana-french',
+        topBookSlugs: [
+            'the-keeper-tana-french',
+            'the-hunter-tana-french',
+            'the-searcher-tana-french'
+        ]
     }
 };

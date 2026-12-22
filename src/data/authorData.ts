@@ -857,5 +857,23 @@ export const authorProfiles: Record<string, AuthorProfile> = {
         referenceUrl: 'https://www.jeffshaara.com/',
         referenceLabel: 'Official Website',
         startHereSlug: 'gods-and-generals-jeff-shaara'
+    },
+    'tana-french': {
+        slug: 'tana-french',
+        name: 'Tana French',
+        editorialBio: "Bestselling Irish crime novelist Tana French brings literary depth, razor-sharp dialogue, and brooding small-town atmosphere to her acclaimed *Cal Hooper* trilogy (*The Searcher*, *The Hunter*, and the 2026 finale *The Keeper*). Performed across more than fifty gripping hours by Roger Clark, French's rural western Irish mysteries trade procedural cliches for unforgettable character study and slow-burning suspense.",
+        referenceUrl: 'https://tanafrench.com/',
+        referenceLabel: 'Official Website',
+        startHereSlug: 'the-searcher-tana-french',
+        relatedCollectionSlugs: ['best-long-books-2026']
+    },
+    'emily-st-john-mandel': {
+        slug: 'emily-st-john-mandel',
+        name: 'Emily St. John Mandel',
+        editorialBio: "Award-winning Canadian novelist Emily St. John Mandel weaves haunting post-collapse worlds, interconnected timelines, and quiet human grace across modern speculative classics like *Station Eleven* and her 2026 multiverse thriller *Exit Party*. Brought to life by Kirsten Potter and standout ensemble casts, her audiobooks pair page-turning mystery with luminous literary atmosphere.",
+        referenceUrl: 'https://www.emilymandel.com/',
+        referenceLabel: 'Official Website',
+        startHereSlug: 'station-eleven-emily-st-john-mandel',
+        relatedCollectionSlugs: ['best-long-books-2026', 'post-apocalyptic-survival']
     }
 };

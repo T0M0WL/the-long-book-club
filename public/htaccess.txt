@@ -1505,6 +1505,20 @@ Redirect 301 /book/742 /book/ready-player-one-ernest-cline/
 Redirect 301 /book/742/ /book/ready-player-one-ernest-cline/
 Redirect 301 /book/743 /book/ready-player-two-ernest-cline/
 Redirect 301 /book/743/ /book/ready-player-two-ernest-cline/
+Redirect 301 /book/744 /book/the-searcher-tana-french/
+Redirect 301 /book/744/ /book/the-searcher-tana-french/
+Redirect 301 /book/745 /book/the-hunter-tana-french/
+Redirect 301 /book/745/ /book/the-hunter-tana-french/
+Redirect 301 /book/746 /book/the-keeper-tana-french/
+Redirect 301 /book/746/ /book/the-keeper-tana-french/
+Redirect 301 /book/747 /book/yesteryear-caro-claire-burke/
+Redirect 301 /book/747/ /book/yesteryear-caro-claire-burke/
+Redirect 301 /book/748 /book/whistler-ann-patchett/
+Redirect 301 /book/748/ /book/whistler-ann-patchett/
+Redirect 301 /book/749 /book/kin-tayari-jones/
+Redirect 301 /book/749/ /book/kin-tayari-jones/
+Redirect 301 /book/750 /book/exit-party-emily-st-john-mandel/
+Redirect 301 /book/750/ /book/exit-party-emily-st-john-mandel/
 
   
   # --- Book Alias Redirects (Manual) ---

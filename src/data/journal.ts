@@ -448,11 +448,14 @@ Ready to put your next credit to work on a book that will last you all month? Ex
         slug: 'the-best-long-audiobooks-of-2026',
         title: "The Best Long Audiobooks of 2026: The Year the Doorstopper Fought Back",
         date: '2026-11-27',
+        updatedDate: '2026-12-22',
         author: 'The Long Book Club',
         coverUrl: '/assets/journal/the-2026-long-list.jpg',
-        excerpt: "In the year a 3-hour-50-minute novel won the Booker Prize, audiobook listeners quietly staged a counter-revolution. Explore The 2026 Long List: 14 unforgettable marathon audiobooks across literary fiction, sci-fi, fantasy, history, and biography—plus 6 worthy Honorable Mentions.",
+        excerpt: "Updated December 22, 2026 (Final Awards Edition): With the Goodreads, Audie, Speakies, Audible, and Spotify Wrapped results all in, explore our expanded 21-title 2026 Long List—now featuring Tana French's The Keeper, Yesteryear, Whistler, Kin, Exit Party, and Sunrise on the Reaping.",
         tags: ["Best of 2026", "Long Audiobooks", "Curator Deep Dive", "Audiobook Recommendations", "Historical Fiction", "Non-Fiction", "Sci-Fi & Fantasy"],
-        content: `There is a delicious piece of literary irony sitting right at the centre of 2026.
+        content: `> **Updated December 22, 2026 (Final Awards Edition):** Now that the **Goodreads Choice Awards**, **Audie Awards**, **British Audio Awards (The Speakies)**, **Audible Best of 2026**, and **Spotify Wrapped** charts are all official, we have expanded The 2026 Long List to **21 flagship listens**. We have updated every confirmed December trophy below and added seven major 2026 heavyweights: [The Keeper](/book/the-keeper-tana-french/), [Yesteryear](/book/yesteryear-caro-claire-burke/), [Whistler](/book/whistler-ann-patchett/), [Kin](/book/kin-tayari-jones/), [Exit Party](/book/exit-party-emily-st-john-mandel/), [Sunrise on the Reaping](/book/sunrise-on-the-reaping-suzanne-collins/), and Audible Audiobook of the Year [Good People](/book/good-people-patmeena-sabit/).
+
+There is a delicious piece of literary irony sitting right at the centre of 2026.
 
 When the **2026 Booker Prize** was awarded earlier this autumn, the winning novel—M. John Harrison’s acclaimed *The End of Everything*—clocked in on audio at a whisper-thin **3 hours and 50 minutes**. You could finish it on a single train ride from London to Edinburgh and still have time for a podcast before reaching Waverley Station.
 
@@ -460,9 +463,9 @@ Yet if you looked closely at what readers actually pressed play on throughout 20
 
 **2026 was the year the doorstopper fought back.**
 
-In a cultural moment flooded with thirty-second vertical clips and algorithmic distraction, audiobook listeners voted with their monthly credits for the exact opposite: **sprawling, 20-to-48-hour worlds you can inhabit for weeks**. Prestige six-voice ensembles, author-narrated investigative histories, long-awaited literary returns, and monumental sci-fi and fantasy sequels turned daily commutes and winter walks into deeply rewarding long-form sanctuaries.
+In a cultural moment flooded with thirty-second vertical clips and algorithmic distraction, audiobook listeners voted with their monthly credits for the exact opposite: **sprawling, 10-to-48-hour worlds you can inhabit for weeks**. Prestige multi-voice ensembles, author-narrated literary reunions, long-awaited crime finales, and monumental sci-fi and fantasy sequels turned daily commutes and winter walks into deeply rewarding long-form sanctuaries.
 
-To celebrate the very best of the year, we have assembled **The 2026 Long List**—spanning **14 flagship listens** inside our brand-new [Best Long Audiobooks of 2026](/collections/best-long-books-2026/) collection, plus **6 standout Honorable Mentions** that punched well above their runtime.
+To celebrate the very best of the year, we have assembled **The 2026 Long List**—spanning **21 flagship listens** inside our [Best Long Audiobooks of 2026](/collections/best-long-books-2026/) collection, plus **5 standout Honorable Mentions** that punched well above their runtime.
 
 
 ---
@@ -488,7 +491,7 @@ These nine heavyweights form the backbone of our [Best Long Audiobooks of 2026](
 
 [Book: the-calamity-club-kathryn-stockett]
 
-More than fifteen years after *The Help*, Kathryn Stockett returned to 1930s Oxford, Mississippi with a sprawling Depression-era ensemble that earned Goodreads Choice finalist buzz and dominated independent audiobook charts. At nearly twenty-nine hours—performed with sparkling warmth and quiet steel by audio royalty **Jenna Lamia and January LaVoy**—[The Calamity Club](/book/the-calamity-club-kathryn-stockett/) is 2026’s gold standard for immersive [Historical Fiction](/genre/historical-fiction/).
+More than fifteen years after *The Help*, Kathryn Stockett returned to 1930s Oxford, Mississippi with a sprawling Depression-era ensemble that went on to win the **2026 Goodreads Choice Award for Best Audiobook** with 118,604 reader votes. At nearly twenty-nine hours—performed with sparkling warmth and quiet steel by audio royalty **Jenna Lamia and January LaVoy**—[The Calamity Club](/book/the-calamity-club-kathryn-stockett/) is 2026’s gold standard for immersive [Historical Fiction](/genre/historical-fiction/).
 
 ### 2. The Booker-Shortlisted Storm: *The Disappearers* by Marlon James (22h 55m)
 
@@ -542,9 +545,9 @@ No 2026 long list is complete without tipping our hat to the sheer staggering sc
 ---
 
 
-## Part 2: Standout Non-Fiction, Biographies & Breakout Gems (15–17 Hours)
+## Part 2: Award Winners, Non-Fiction & Breakout Gems (10–20 Hours)
 
-While our baseline marathon threshold sits at twenty hours, 2026 produced a cluster of extraordinary **15-to-17-hour** histories, biographies, and breakout novels that punched far above their weight—earning full spots in our [Best Long Audiobooks of 2026](/collections/best-long-books-2026/) collection.
+While our baseline marathon threshold sits at twenty hours, 2026 produced an extraordinary wave of **10-to-20-hour** trophy winners, chart-toppers, histories, and literary standouts that earned full flagship spots in our [Best Long Audiobooks of 2026](/collections/best-long-books-2026/) collection.
 
 ### 10. *Alexander: God, King, Man* by Edmund Richardson (15h 04m)
 
@@ -568,21 +571,63 @@ Sweeping across seven legendary golden ages—from classical Athens and Abbasid 
 
 [Book: the-red-winter-cameron-sullivan]
 
-Audible’s breakout dark fantasy debut of 2026 drops listeners straight into snowbound 1785 France, where an immortal monster-slayer and an enigmatic demon hunt the Beast of Gévaudan on the eve of revolution. Blending gothic [Folk Horror](/genre/folk-horror/) with sharp dark wit, **Imogen Church and Rory Barnett** make [The Red Winter](/book/the-red-winter-cameron-sullivan/) impossible to pause.
+Crowned **Sci-Fi & Fantasy Audiobook of the Year at the 2026 British Audio Awards (The Speakies)**, Cameron Sullivan’s breakout dark fantasy debut drops listeners straight into snowbound 1785 France, where an immortal monster-slayer and an enigmatic demon hunt the Beast of Gévaudan on the eve of revolution. Blending gothic [Folk Horror](/genre/folk-horror/) with sharp dark wit, **Imogen Church and Rory Barnett** make [The Red Winter](/book/the-red-winter-cameron-sullivan/) impossible to pause.
 
 ### 14. *John of John* by Douglas Stuart (15h 30m)
 
 [Book: john-of-john-douglas-stuart]
 
-Joining *The Disappearers* on the **2026 Booker Prize Shortlist**, Douglas Stuart’s aching Scottish family drama follows a young artist returning home to the Outer Hebrides to confront his taciturn crofter father. **Lorne MacFadyen’s** deeply authentic Hebridean narration turns [John of John](/book/john-of-john-douglas-stuart/) into one of the year’s most moving listens.
+Winner of **Audio of the Year at the 2026 British Audio Awards (The Speakies)** and shortlisted for the **2026 Booker Prize**, Douglas Stuart’s aching Scottish family drama follows a young artist returning home to the Outer Hebrides to confront his taciturn crofter father. **Lorne MacFadyen’s** deeply authentic Hebridean narration turns [John of John](/book/john-of-john-douglas-stuart/) into one of the year’s most moving listens.
+
+### 15. *The Keeper* by Tana French (19h 45m)
+
+[Book: the-keeper-tana-french]
+
+At just fifteen minutes shy of twenty hours, Tana French closes her acclaimed Cal Hooper trilogy (following [The Searcher](/book/the-searcher-tana-french/) and [The Hunter](/book/the-hunter-tana-french/)) with a masterwork of rural Irish [Crime](/genre/crime/) and small-town silence. Anchored by **Roger Clark’s** career-best narration—switching effortlessly between Cal’s dry Chicago drawl and authentic western Irish cadences—[The Keeper](/book/the-keeper-tana-french/) stood tall on nearly every year-end mystery roundup.
+
+### 16. *Yesteryear* by Caro Claire Burke (13h 47m)
+
+[Book: yesteryear-caro-claire-burke]
+
+Finished as **Spotify’s #1 most-streamed audiobook globally in 2026**, #2 in NYPL library checkouts, and a Libro.fm Best of 2026 pick. Caro Claire Burke’s razor-sharp [Satire](/genre/satire/) drops a viral tradwife influencer straight into the unforgiving nineteenth century with zero cameras and zero running water, delivered with wicked comic bite and genuine survival grit by **Rebecca Lowman** in [Yesteryear](/book/yesteryear-caro-claire-burke/).
+
+### 17. *Whistler* by Ann Patchett (10h 44m)
+
+[Book: whistler-ann-patchett]
+
+Crowned the **#1 critics’ consensus audiobook of 2026** after appearing on six major national year-end lists, Ann Patchett’s luminous reunion novel begins with a chance encounter at the Metropolitan Museum of Art between a fifty-three-year-old teacher and the stepfather she has not seen in forty years. Read with quiet, unforgettable warmth by **Ann Patchett** herself, [Whistler](/book/whistler-ann-patchett/) is author-led literary audio at its finest.
+
+### 18. *Kin* by Tayari Jones (13h 11m)
+
+[Book: kin-tayari-jones]
+
+Featured across five major 2026 year-end ballots, Tayari Jones’s sweeping Southern [Family Saga](/genre/family-saga/) traces two motherless childhood friends from late Jim Crow Louisiana down starkly different paths through Atlanta and beyond. Dual narrators **Angel Pean and Ashley J. Hobbs** give both women vivid, distinct emotional electricity across thirteen hours in [Kin](/book/kin-tayari-jones/).
+
+### 19. *Exit Party* by Emily St. John Mandel (12h 29m)
+
+[Book: exit-party-emily-st-john-mandel]
+
+Selected by *Slate* and *Kirkus* among the standout multicast audiobooks of 2026, Emily St. John Mandel expands the haunting speculative sensibility of [Station Eleven](/book/station-eleven-emily-st-john-mandel/) into a fractured 2031 America bleeding into a parallel surveillance state. A stellar **five-narrator ensemble** led by **Kirsten Potter** gives every timeline crystal clarity in [Exit Party](/book/exit-party-emily-st-john-mandel/).
+
+### 20. *Sunrise on the Reaping* by Suzanne Collins (12h 48m)
+
+[Book: sunrise-on-the-reaping-suzanne-collins]
+
+Winner of the **2026 Audie Award for Audiobook of the Year**, Suzanne Collins’s tense return to Panem follows sixteen-year-old Haymitch Abernathy into the brutal Second Quarter Quell. **Jefferson White’s** raw, grounded delivery turns [Sunrise on the Reaping](/book/sunrise-on-the-reaping-suzanne-collins/) into one of the most gripping [Dystopian](/genre/dystopian/) listens of the decade.
+
+### 21. *Good People* by Patmeena Sabit (10h 07m)
+
+[Book: good-people-patmeena-sabit]
+
+Crowned **Audible’s 2026 Audiobook of the Year**, Patmeena Sabit’s electric oral-history debut dissects community gossip, immigrant ambition, and a buried family tragedy in Northern Virginia through a powerhouse **nineteen-actor full cast**. Built from the ground up for headphones, [Good People](/book/good-people-patmeena-sabit/) proved why ensemble audio owned 2026.
 
 
 ---
 
 
-## Part 3: Six Worthy 2026 Honorable Mentions
+## Part 3: Five Worthy 2026 Honorable Mentions
 
-Not every great 2026 listen needed twenty hours—or wanted to crowd out fresh standalones inside our flagship list. These six **10-to-15-hour** standouts won major prizes, dominated audio conversations, or delivered peak series payoffs worth your credit:
+Not every standout 2026 release wanted to crowd our flagship twenty-one. These five **12-to-15-hour** gems won major prizes, topped library queues, or delivered peak series payoffs worth your credit:
 
 * **2026 Women’s Prize for Non-Fiction Winner — [The Finest Hotel in Kabul](/book/the-finest-hotel-in-kabul-lyse-doucet/) by Lyse Doucet (13h 52m):** Narrated by the iconic BBC correspondent herself, this deeply humane people’s history of modern Afghanistan unfolds through the staff and corridors of Kabul’s Inter-Continental Hotel.
 
@@ -592,11 +637,7 @@ Not every great 2026 listen needed twenty hours—or wanted to crowd out fresh s
 
 [Book: london-falling-patrick-radden-keefe]
 
-* **Audible’s 2026 Audiobook of the Year — [Good People](/book/good-people-patmeena-sabit/) by Patmeena Sabit (10h 07m):** A gripping full-cast oral-history debut dissecting community gossip, immigrant ambition, and buried tragedy in Northern Virginia—built from the ground up to be experienced in headphones.
-
-[Book: good-people-patmeena-sabit]
-
-* **Cosmere Standalone Comfort — [The Fires of December](/book/the-fires-of-december-brandon-sanderson/) by Brandon Sanderson (12h 42m):** Narrated with wicked sparkle by **Michael Kramer**, Sanderson hands the mic back to Hoid for a brisk, inventive standalone packed with classic Cosmere charm.
+* **Cosmere Standalone Comfort — [The Fires of December](/book/the-fires-of-december-brandon-sanderson/) by Brandon Sanderson (12h 42m):** Narrated with wicked sparkle by **Michael Kramer**, Sanderson hands the mic back to Hoid for a brisk, inventive standalone packed with classic Cosmere charm that topped national library queues.
 
 [Book: the-fires-of-december-brandon-sanderson]
 
@@ -614,10 +655,10 @@ Not every great 2026 listen needed twenty hours—or wanted to crowd out fresh s
 
 ## Ready to Build Your Winter Listening Queue?
 
-Across our fourteen flagship picks alone, **The 2026 Long List** represents **over 300 hours** of award-winning storytelling, masterclass narration, and unbeatable single-credit value.
+Across our twenty-one flagship picks alone, **The 2026 Long List** represents **over 390 hours** of award-winning storytelling, masterclass narration, and unbeatable single-credit value.
 
 * Browse every flagship pick side-by-side in our curated [Best Long Audiobooks of 2026](/collections/best-long-books-2026/) collection.
-* Want to filter all 650+ curated marathons by genre, narrator, or exact runtime? Jump straight into the [Long Book Finder](/long-book-finder/) to plan your next month in headphones.
+* Want to filter all 730+ curated marathons by genre, narrator, or exact runtime? Jump straight into the [Long Book Finder](/long-book-finder/) to plan your next month in headphones.
 `,
     },
     {
