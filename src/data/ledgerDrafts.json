@@ -1,21 +1,4 @@
 {
-  "drafts": [
-    {
-      "id": "publishing-perspectives-audiobook-industry-survey-2026",
-      "categoryTag": "INDUSTRY SHIFT",
-      "headline": "Industry Survey Finds AI Production Tools Embedded Across Publishing Workflows",
-      "subHeadline": "Publishing Perspectives reports eighty-five per cent of audio professionals utilized production artificial intelligence during 2026.",
-      "paragraph": "In a year-end retrospective published on Publishing Perspectives, host Christopher Kenneally and Dosdoce analyst Javier Celaya evaluated the major shifts transforming spoken-word publishing. Research highlighted from the Frankfurt Book Fair revealed that eighty-five per cent of surveyed audio professionals now incorporate artificial intelligence tools somewhere within their production flow, marking a sharp pivot from the resistance seen two years ago. While backroom mastering and workflow automation expanded rapidly, human narrator craft remains essential to preserving emotional heft in ambitious twenty-hour sagas. Listeners navigating the platform divide between credit stores and streaming catalogues can compare credit economics in our breakdown of [Spotify versus Audible](/journal/spotify-vs-audible-for-40-hour-audiobooks/).",
-      "ctaText": "Read the platform streaming comparison →",
-      "ctaLink": "/journal/spotify-vs-audible-for-40-hour-audiobooks/",
-      "suggestedPlacement": "live",
-      "timeliness": "breaking",
-      "sourcePublishedDate": "2026-12-17",
-      "addedAt": "2026-12-17",
-      "sources": [
-        "https://publishingperspectives.com/2026/12/a-look-back-at-another-big-year-for-the-audiobook-industry/"
-      ]
-    }
-  ],
+  "drafts": [],
   "dismissedIds": []
 }
