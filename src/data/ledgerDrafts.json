@@ -1,4 +1,54 @@
 {
-  "drafts": [],
+  "drafts": [
+    {
+      "id": "readiolist-longest-audiobooks-audible-value-2026",
+      "categoryTag": "CURATOR SPOTLIGHT",
+      "headline": "Audible's Longest Hits: Which 60-Hour Doorstoppers Are Actually Worth Your Credit?",
+      "subHeadline": "A fresh audit of Audible's weightiest single titles reveals the listening epics listeners finish most.",
+      "paragraph": "If you have ever stared at a solitary monthly token wondering how to extract maximum storytelling mileage, you are hardly alone. A fresh analysis from reading tracker Readiolist has mapped the single-volume behemoths that listeners truly finish, led by Robert Caro's 66-hour masterpiece [The Power Broker](/book/the-power-broker-robert-a-caro/). Fantasy doorstoppers hold immense ground too, with Brandon Sanderson's 62-hour epic [Wind and Truth](/book/wind-and-truth-brandon-sanderson/) proving that stamina pays dividends. With beloved voices like [George Guidall](/narrator/george-guidall/) turning massive tomes into intimate winter journeys, picking an undisputed heavyweight from our [longest ever listens](/collections/longest-ever/) turns one credit into two solid months of sheer audio immersion.",
+      "ctaText": "Explore the Longest Audiobooks Ever Recorded →",
+      "ctaLink": "/collections/longest-ever/",
+      "suggestedPlacement": "live",
+      "timeliness": "evergreen",
+      "sourcePublishedDate": "2026-12-21",
+      "addedAt": "2026-12-22",
+      "sources": [
+        "https://readiolist.com/longest-audiobooks-on-audible/"
+      ]
+    },
+    {
+      "id": "audible-holiday-gift-credit-bonus-december-2026",
+      "categoryTag": "CREDIT HACK",
+      "headline": "Gifting Audiobooks This Christmas? Audible Will Hand You Bonus Credit Back",
+      "subHeadline": "A limited holiday perk rewards existing subscribers with bonus cash for sharing audiobook memberships.",
+      "paragraph": "If you are planning to share the gift of spoken stories this festive season, a timely December promotion offers a rather cheeky reward. Through 31 December, active members who spend 45 dollars on gift memberships receive a 10 dollar bonus reward added to their own accounts. For anyone running low on credits before January, swapping subscriptions with a fellow book lover turns holiday generosity into a tidy discount for your own queue. Before splashing out, consult our [Audible credit survival guide](/journal/the-single-credit-survival-kit-audiobooks-that-last-an-entire-month/) to make sure every penny stretches, alongside our insider tricks on [squeezing maximum value from credits](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/).",
+      "ctaText": "Learn How to Stretch Every Audible Credit →",
+      "ctaLink": "/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/",
+      "suggestedPlacement": "live",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2026-12-20",
+      "expiresAfter": "2026-12-31",
+      "addedAt": "2026-12-22",
+      "sources": [
+        "https://mashable.com/article/audible-gift-membership-holiday-deal-2026"
+      ]
+    },
+    {
+      "id": "lex-audio-ai-narration-store-rules-audit-december-2026",
+      "categoryTag": "AUDIO TECH",
+      "headline": "Spotting the Robot: Can You Trust Store Labels for AI Narration?",
+      "subHeadline": "A fresh retail audit exposes patchy metadata and hidden synthetic voices across major audiobook platforms.",
+      "paragraph": "Knowing whether the voice whispering in your headphones belongs to a flesh-and-blood human or a synthetic model has become surprisingly tricky. A comprehensive retail audit published today by Lex Audio reveals that digital storefronts handle disclosure in radically inconsistent ways, often burying machine narration deep inside technical metadata. While curiosity around [AI fiction](/genre/ai/) continues to expand, automated demos rarely reveal how synthetic pacing buckles during complex 20-hour epics. For marathon listeners who treasure vocal nuance, emotional range, and character stamina, human performance remains untouchable. Check our [narrator leaderboard](/narrators/leaderboard/) to explore the masterful voices who bring genuine soul to every chapter.",
+      "ctaText": "Browse the Top-Rated Audiobook Narrators →",
+      "ctaLink": "/narrators/leaderboard/",
+      "suggestedPlacement": "backlog",
+      "timeliness": "evergreen",
+      "sourcePublishedDate": "2026-12-22",
+      "addedAt": "2026-12-22",
+      "sources": [
+        "https://lexaudio.com/ai-audiobook-narration-store-rules-2026"
+      ]
+    }
+  ],
   "dismissedIds": []
 }

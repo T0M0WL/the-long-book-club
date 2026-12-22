@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-22",
+    "missingBooks": [
+      {
+        "title": "Careless People",
+        "author": "Sarah Wynn-Williams",
+        "narrator": "Sarah Wynn-Williams and Naomi Alderman",
+        "approxLength": "13h 26m",
+        "reason": "Exposé memoir that won British Audio and British Book Awards while overcoming high-profile corporate gag orders."
+      },
+      {
+        "title": "Days of Love and Rage",
+        "author": "Anand Gopal",
+        "narrator": "Ali Andre Ali",
+        "approxLength": "22h 36m",
+        "reason": "Acclaimed 22-hour investigative epic named to The New York Times Book Review's 10 Best Audiobooks of 2026."
+      },
+      {
+        "title": "Public Access Afterworld",
+        "author": "Jane Schoenbrun",
+        "narrator": "Jane Schoenbrun",
+        "approxLength": "18h 41m",
+        "reason": "Cult director's 18-hour analog broadcast horror debut picked up widespread critical acclaim in year-end rankings."
+      }
+    ],
+    "risingSubgenres": [
+      "Whistleblower Tech Memoirs",
+      "Analog Broadcast & Nostalgia Horror",
+      "Multi-Volume Investigative Journalism"
+    ],
+    "industryTopics": [
+      "Retailer metadata standards and customer labelling transparency for AI-generated voices",
+      "Credit value disparity: why single-credit pricing makes 60+ hour doorstoppers unprecedented bargains",
+      "Holiday gift membership credit kickbacks as a year-end retention strategy"
+    ]
+  },
+  {
     "date": "2026-12-21",
     "missingBooks": [
       {
