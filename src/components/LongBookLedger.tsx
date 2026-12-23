@@ -122,24 +122,51 @@ export const LongBookLedger: React.FC = () => {
                                 height: '100%'
                             }}
                         >
-                            {/* 1. Category Tag in Green Lozenge */}
-                            <span
+                            {/* 1. Category Tag (+ subtle Pinned pill when spotlighted) */}
+                            <div
                                 style={{
-                                    display: 'inline-block',
-                                    backgroundColor: 'var(--color-brand-forrest)',
-                                    color: '#ffffff',
-                                    fontFamily: 'Inter, sans-serif',
-                                    fontSize: '0.68rem',
-                                    fontWeight: 700,
-                                    letterSpacing: '0.06em',
-                                    textTransform: 'uppercase',
-                                    padding: '0.35rem 0.85rem',
-                                    borderRadius: '9999px',
+                                    display: 'flex',
+                                    flexWrap: 'wrap',
+                                    alignItems: 'center',
+                                    gap: '0.45rem',
                                     marginBottom: '1.15rem'
                                 }}
                             >
-                                {item.categoryTag}
-                            </span>
+                                <span
+                                    style={{
+                                        display: 'inline-block',
+                                        backgroundColor: 'var(--color-brand-forrest)',
+                                        color: '#ffffff',
+                                        fontFamily: 'Inter, sans-serif',
+                                        fontSize: '0.68rem',
+                                        fontWeight: 700,
+                                        letterSpacing: '0.06em',
+                                        textTransform: 'uppercase',
+                                        padding: '0.35rem 0.85rem',
+                                        borderRadius: '9999px'
+                                    }}
+                                >
+                                    {item.categoryTag}
+                                </span>
+                                {item.pinned && (
+                                    <span
+                                        style={{
+                                            display: 'inline-block',
+                                            backgroundColor: 'var(--color-brand-coral)',
+                                            color: '#ffffff',
+                                            fontFamily: 'Inter, sans-serif',
+                                            fontSize: '0.64rem',
+                                            fontWeight: 700,
+                                            letterSpacing: '0.07em',
+                                            textTransform: 'uppercase',
+                                            padding: '0.32rem 0.72rem',
+                                            borderRadius: '9999px'
+                                        }}
+                                    >
+                                        Pinned
+                                    </span>
+                                )}
+                            </div>
 
                             {/* 2. Headline in Lora Italic (Links to full dispatch in /ledger/) */}
                             <h3

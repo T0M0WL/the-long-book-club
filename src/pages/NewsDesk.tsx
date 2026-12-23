@@ -590,6 +590,47 @@ export const NewsDesk: React.FC = () => {
         }
     };
 
+    // --- Live Pin / Unpin Action (Max 1 pinned story at a time) ---
+    const handleTogglePin = async (item: LedgerNewsItem) => {
+        if (!token) return;
+        const nextPinned = !item.pinned;
+        setBusyId(item.id);
+        setToast(null);
+        try {
+            const freshNews = await fetchJsonFile<LedgerNewsItem[]>(token, NEWS_PATH, []);
+            const updatedNews = freshNews.map(n => {
+                if (n.id === item.id) {
+                    if (nextPinned) {
+                        return { ...n, pinned: true };
+                    }
+                    const { pinned: _removed, ...rest } = n;
+                    return rest;
+                }
+                if (nextPinned && n.pinned) {
+                    const { pinned: _removed, ...rest } = n;
+                    return rest;
+                }
+                return n;
+            });
+            await commitFilesAtomically(
+                token,
+                [{ path: NEWS_PATH, content: `${JSON.stringify(updatedNews, null, 2)}\n` }],
+                `News Desk: ${nextPinned ? 'pin' : 'unpin'} live story "${item.headline}"`
+            );
+            setLiveNews(updatedNews);
+            setToast({
+                kind: 'success',
+                text: nextPinned
+                    ? 'Pinned to slot #1! Deploying (~60s).'
+                    : 'Unpinned from top! Deploying (~60s).'
+            });
+        } catch (err) {
+            setToast({ kind: 'error', text: err instanceof Error ? err.message : 'Pin update failed' });
+        } finally {
+            setBusyId(null);
+        }
+    };
+
     // --- Quick Composer Action ---
     const handleCreateManual = async (target: 'publish' | 'backlog') => {
         if (!token) return;
@@ -1132,22 +1173,42 @@ export const NewsDesk: React.FC = () => {
                 {/* TAB 3: RECENT LIVE STORIES */}
                 {activeTab === 'live' && (
                     <>
-                        {liveNews.slice(0, 12).map(item => {
-                            const isEditing = editingId === item.id && editForm !== null;
-                            const isBusy = busyId === item.id;
-                            return (
-                                <article key={item.id} className="desk-card">
-                                    <div className="desk-card-meta">
-                                        <span className="desk-pill desk-pill-tag">{item.categoryTag}</span>
-                                        <span className="desk-pill desk-pill-date">{item.dateString}</span>
-                                        <button
-                                            type="button"
-                                            className="desk-btn-edit-link"
-                                            onClick={() => (isEditing ? cancelEditing() : startEditing(item))}
-                                        >
-                                            {isEditing ? 'Cancel edit' : 'Edit live'}
-                                        </button>
-                                    </div>
+                        {[...liveNews]
+                            .sort((a, b) => {
+                                const pinCmp = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+                                if (pinCmp !== 0) return pinCmp;
+                                return (b.publishedDate || '').localeCompare(a.publishedDate || '');
+                            })
+                            .slice(0, 12)
+                            .map(item => {
+                                const isEditing = editingId === item.id && editForm !== null;
+                                const isBusy = busyId === item.id;
+                                return (
+                                    <article key={item.id} className="desk-card">
+                                        <div className="desk-card-meta">
+                                            {item.pinned && (
+                                                <span className="desk-pill desk-pill-pinned">Pinned</span>
+                                            )}
+                                            <span className="desk-pill desk-pill-tag">{item.categoryTag}</span>
+                                            <span className="desk-pill desk-pill-date">{item.dateString}</span>
+                                            <div className="desk-card-meta-actions">
+                                                <button
+                                                    type="button"
+                                                    className={`desk-btn-pin-link${item.pinned ? ' is-pinned' : ''}`}
+                                                    disabled={busyId !== null}
+                                                    onClick={() => void handleTogglePin(item)}
+                                                >
+                                                    {isBusy ? 'Saving…' : item.pinned ? 'Unpin' : 'Pin to top'}
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="desk-btn-edit-link"
+                                                    onClick={() => (isEditing ? cancelEditing() : startEditing(item))}
+                                                >
+                                                    {isEditing ? 'Cancel edit' : 'Edit live'}
+                                                </button>
+                                            </div>
+                                        </div>
 
                                     {isEditing ? (
                                         <>

@@ -997,6 +997,8 @@ async function prerender() {
         const sortedLedger = rawLedger
             .map((item, idx) => ({ item, idx }))
             .sort((a, b) => {
+                const pinCmp = (b.item.pinned ? 1 : 0) - (a.item.pinned ? 1 : 0);
+                if (pinCmp !== 0) return pinCmp;
                 const cmp = (b.item.publishedDate || '').localeCompare(a.item.publishedDate || '');
                 return cmp !== 0 ? cmp : a.idx - b.idx;
             })
@@ -1019,7 +1021,7 @@ async function prerender() {
             const dispatchesHtml = pageItems.map(item => `
                 <article id="${escapeHtml(item.id)}" style="margin-bottom: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #ddd;">
                     <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.35rem 0;">
-                        <strong>${escapeHtml(item.categoryTag)}</strong> · <time datetime="${escapeHtml(item.publishedDate || '')}">${escapeHtml(item.dateString)}</time>
+                        ${item.pinned ? '<strong>PINNED</strong> · ' : ''}<strong>${escapeHtml(item.categoryTag)}</strong> · <time datetime="${escapeHtml(item.publishedDate || '')}">${escapeHtml(item.dateString)}</time>
                     </p>
                     <h3 style="margin: 0 0 0.4rem 0;">${escapeHtml(item.headline)}</h3>
                     <p style="margin: 0 0 0.5rem 0;"><strong>${escapeHtml(item.subHeadline)}</strong></p>

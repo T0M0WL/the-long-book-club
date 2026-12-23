@@ -19,15 +19,30 @@ import './Ledger.css';
 interface DateGroup {
     isoDate: string;
     label: string;
+    isPinnedGroup?: boolean;
     items: LedgerNewsItem[];
 }
 
 function groupByDate(items: LedgerNewsItem[]): DateGroup[] {
     const groups: DateGroup[] = [];
     for (const item of items) {
+        if (item.pinned) {
+            const last = groups[groups.length - 1];
+            if (last && last.isPinnedGroup) {
+                last.items.push(item);
+            } else {
+                groups.push({
+                    isoDate: 'pinned',
+                    label: 'Pinned Spotlight',
+                    isPinnedGroup: true,
+                    items: [item]
+                });
+            }
+            continue;
+        }
         const isoDate = item.publishedDate || 'undated';
         const last = groups[groups.length - 1];
-        if (last && last.isoDate === isoDate) {
+        if (last && !last.isPinnedGroup && last.isoDate === isoDate) {
             last.items.push(item);
         } else {
             groups.push({
@@ -332,7 +347,11 @@ export const Ledger = () => {
                             <section className="ledger-date-group">
                                 <div className="ledger-date-header">
                                     <h2 className="ledger-date-heading">
-                                        <time dateTime={group.isoDate}>{group.label}</time>
+                                        {group.isPinnedGroup ? (
+                                            group.label
+                                        ) : (
+                                            <time dateTime={group.isoDate}>{group.label}</time>
+                                        )}
                                     </h2>
                                     <span className="ledger-date-count">
                                         {group.items.length} {group.items.length === 1 ? 'dispatch' : 'dispatches'}
@@ -347,6 +366,11 @@ export const Ledger = () => {
                                                 <article id={item.id} className="ledger-dispatch">
                                                     {/* Left Meta Rail */}
                                                     <div className="ledger-dispatch-meta">
+                                                        {item.pinned && (
+                                                            <span className="ledger-pinned-badge">
+                                                                Pinned
+                                                            </span>
+                                                        )}
                                                         <span className="ledger-category-badge">
                                                             {item.categoryTag}
                                                         </span>

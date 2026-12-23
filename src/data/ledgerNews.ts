@@ -11,6 +11,7 @@ export interface LedgerNewsItem {
     ctaText: string;
     ctaLink: string;
     isExternal?: boolean;
+    pinned?: boolean;      // Optional spotlight pin — floats story to slot #1 above daily dispatches
     sources?: string[];    // Optional verification links from daily editorial scout
 }
 
@@ -80,6 +81,8 @@ export function formatLedgerDateHeading(isoDate: string): string {
 export const ledgerNewsItems: LedgerNewsItem[] = (rawLedgerNews as LedgerNewsItem[])
     .map((item, idx) => ({ item, idx }))
     .sort((a, b) => {
+        const pinCmp = (b.item.pinned ? 1 : 0) - (a.item.pinned ? 1 : 0);
+        if (pinCmp !== 0) return pinCmp;
         const dateCmp = (b.item.publishedDate || '').localeCompare(a.item.publishedDate || '');
         return dateCmp !== 0 ? dateCmp : a.idx - b.idx;
     })
