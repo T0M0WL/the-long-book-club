@@ -1,6 +1,56 @@
 {
   "drafts": [
     {
+      "id": "dungeon-crawler-carl-movie-taika-waititi-jeff-hays-2026",
+      "categoryTag": "SCREEN ADAPTATION",
+      "headline": "Taika Waititi Directs Dungeon Crawler Carl, and Princess Donut Keeps Her Voice",
+      "subHeadline": "NBCUniversal expands the runaway LitRPG audio phenomenon into a theatrical film with narrator Jeff Hays on board.",
+      "paragraph": "Hollywood has finally come calling for the grandest LitRPG blockbuster in audio history. NBCUniversal announced that Oscar winner Taika Waititi is set to direct a theatrical film adaptation of [Dungeon Crawler Carl](/book/dungeon-crawler-carl-matt-dinniman/), running alongside the Peacock television series executive produced by Seth MacFarlane. Most crucially for audiobook devotees who have powered [Matt Dinniman](/author/matt-dinniman/)'s saga past 140 million listening hours, master voice artist [Jeff Hays](/narrator/jeff-hays/) has been officially cast to voice Princess Donut across both screen projects. If you have been wondering whether Hollywood could replicate the subversive humour that crowns our [best long LitRPG audiobooks](/collections/litrpg-gamelit/), keeping the booth's original magic on the big screen is the ultimate early reassurance.",
+      "ctaText": "Explore the Dungeon Crawler Carl audio saga →",
+      "ctaLink": "/collections/litrpg-gamelit/",
+      "suggestedPlacement": "live",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2026-12-21",
+      "addedAt": "2026-12-23",
+      "sources": [
+        "https://www.thewrap.com/dungeon-crawler-carl-movie-taika-waititi-universal/",
+        "https://company.overdrive.com/2026/12/21/libby-and-goodreads-celebrate-public-libraries-in-the-2027-reading-challenge/"
+      ]
+    },
+    {
+      "id": "libby-goodreads-partnership-libbys-list-reading-challenge-2026",
+      "categoryTag": "CREDIT HACK",
+      "headline": "Tired of Six-Month Audio Queues? Libby and Goodreads Just Solved Your Hold Problem",
+      "subHeadline": "A new joint reading challenge spotlights dozens of librarian-vetted fiction audiobooks with zero library waiting times.",
+      "paragraph": "If your public library app feels like a queue simulator where every buzzy doorstopper sits behind fifteen impatient patrons, relief has arrived. OverDrive and Goodreads have launched Libby's List, a joint initiative for the upcoming reading year highlighting more than eighty librarian-recommended fiction novels with short or non-existent wait times. For audio marathoners looking to save credits while pacing their resolutions, pairing your local card with this collection functions like [The Single Credit Survival Kit](/journal/the-single-credit-survival-kit-audiobooks-that-last-an-entire-month/). Rather than burning a monthly token on an impulse borrow, you can dip into backlist treasures across [cozy mystery gems](/collections/cozy-crime/) and [comforting fantasy listens](/collections/cozy-fantasy/) without waiting until next winter to hit play.",
+      "ctaText": "Discover audiobooks that outlast your credit →",
+      "ctaLink": "/journal/the-single-credit-survival-kit-audiobooks-that-last-an-entire-month/",
+      "suggestedPlacement": "live",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2026-12-21",
+      "expiresAfter": "2027-03-31",
+      "addedAt": "2026-12-23",
+      "sources": [
+        "https://company.overdrive.com/2026/12/21/libby-and-goodreads-celebrate-public-libraries-in-the-2027-reading-challenge/"
+      ]
+    },
+    {
+      "id": "senate-bipartisan-ai-fair-use-clarification-act-authors-guild-2026",
+      "categoryTag": "INDUSTRY SHIFT",
+      "headline": "Can Tech Giants Scrape Your Books for Free? US Senate Draws the Line",
+      "subHeadline": "A landmark bipartisan bill backed by the Authors Guild seeks to bar AI companies from unauthorised training.",
+      "paragraph": "The battle over whether massive generative models can digest entire author libraries without permission just reached Capitol Hill. Senators Marsha Blackburn and Mazie Hirono introduced the AI Fair Use Clarification Act, a bipartisan measure emphatically endorsed by the Authors Guild to establish that commercial AI scraping does not constitute legal fair use. For dedicated listeners who cherish narrator craft and human imagination, the legislative push arrives after a vintage listening year celebrated in [The Best Long Audiobooks of 2026](/collections/best-long-books-2026/). Preserving fair compensation ensures epic storytellers continue producing the immersive doorstoppers that define [the year the doorstopper fought back](/journal/the-best-long-audiobooks-of-2026/), keeping our listening queues stocked for decades to come.",
+      "ctaText": "Read our definitive 2026 long audiobook review →",
+      "ctaLink": "/journal/the-best-long-audiobooks-of-2026/",
+      "suggestedPlacement": "backlog",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2026-12-21",
+      "addedAt": "2026-12-23",
+      "sources": [
+        "https://authorsguild.org/news/authors-guild-applauds-bipartisan-ai-fair-use-clarification-act/"
+      ]
+    },
+    {
       "id": "readiolist-longest-audiobooks-audible-value-2026",
       "categoryTag": "CURATOR SPOTLIGHT",
       "headline": "Audible's Longest Hits: Which 60-Hour Doorstoppers Are Actually Worth Your Credit?",

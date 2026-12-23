@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-23",
+    "missingBooks": [
+      {
+        "title": "Rites of the Starling",
+        "author": "Devney Perry",
+        "narrator": "Collected Narrators",
+        "approxLength": "17h 23m",
+        "reason": "An Earphones Award winner and year-end Spotify Wrapped standout in romantic fantasy."
+      },
+      {
+        "title": "In Every Future, It's Us",
+        "author": "Katie Naymon",
+        "narrator": "Sarah Beth Goer",
+        "approxLength": "11h 10m",
+        "reason": "Selected as Reese's Book Club December pick and commanding major library checkouts."
+      },
+      {
+        "title": "No Safe Harbor",
+        "author": "Dakota Krout",
+        "narrator": "TBA",
+        "approxLength": "12h 15m",
+        "reason": "A high-octane post-apocalyptic LitRPG launch capturing readers seeking high-stakes audio survival."
+      }
+    ],
+    "risingSubgenres": [
+      "Cinematic LitRPG adaptations",
+      "Zero-wait library audio fiction",
+      "Multi-perspective romantic fantasy"
+    ],
+    "industryTopics": [
+      "Original narrator casting in Hollywood book adaptations",
+      "Legislative copyright protections against synthetic training",
+      "Public library availability initiatives for digital audiobooks"
+    ]
+  },
+  {
     "date": "2026-12-22",
     "missingBooks": [
       {
