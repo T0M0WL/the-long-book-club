@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-24",
+    "missingBooks": [
+      {
+        "title": "In Every Future, It's Us",
+        "author": "Katie Naymon",
+        "narrator": "Sarah Beth Goer",
+        "approxLength": "11h 15m",
+        "reason": "Reese's Book Club pick and seasonal contemporary romance trending across December library and retail charts."
+      },
+      {
+        "title": "No Safe Harbor",
+        "author": "Dakota Krout",
+        "narrator": "TBA",
+        "approxLength": "14h 30m",
+        "reason": "High-octane post-apocalyptic LitRPG launch capturing listeners looking for tactical survival fantasy."
+      },
+      {
+        "title": "Careless People",
+        "author": "Sarah Wynn-Williams",
+        "narrator": "TBA",
+        "approxLength": "12h 00m",
+        "reason": "High-profile non-fiction release expedited directly to audio by Pan Macmillan amid intense publishing interest."
+      }
+    ],
+    "risingSubgenres": [
+      "Digital Detox Audio (audiobooks as deliberate screen replacements)",
+      "Post-Apocalyptic LitRPG",
+      "Festive Cozy Mysteries"
+    ],
+    "industryTopics": [
+      "The Screen-to-Audio Migration: How eye fatigue is fueling the boom in 20+ hour audiobooks",
+      "Indie-to-Bestseller Pipelines: How creator platforms are propelling self-published series into mainstream charts",
+      "The End of Legacy Royalties: What platform contract transitions mean for backlist audiobook availability"
+    ]
+  },
+  {
     "date": "2026-12-23",
     "missingBooks": [
       {
