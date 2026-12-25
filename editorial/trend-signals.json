@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-25",
+    "missingBooks": [
+      {
+        "title": "The Stars Look Like Home",
+        "author": "TJ Klune",
+        "narrator": "Daniel Henning",
+        "approxLength": "14h 15m",
+        "reason": "Topped independent bookstore pre-order charts on Libro.fm in late December 2026 ahead of its upcoming release."
+      },
+      {
+        "title": "The Last Days of Vic & Coco",
+        "author": "Taylor Jenkins Reid",
+        "narrator": "Julia Whelan, Jennifer Beals, Edoardo Ballerini, Danny Burstein",
+        "approxLength": "12h (est.)",
+        "reason": "Selected by streaming editors in late December 2026 as one of the most anticipated multi-cast audio releases of early 2027."
+      },
+      {
+        "title": "In Every Future, It's Us",
+        "author": "Katie Naymon",
+        "narrator": "Sarah Beth Goer",
+        "approxLength": "11h 10m",
+        "reason": "Surged across December 2026 library and subscription charts following its selection as a major celebrity book club audio pick."
+      }
+    ],
+    "risingSubgenres": [
+      "Author-Narrated Literary Memoirs & Fiction",
+      "Full-Cast 1970s Period Dramas",
+      "Post-Apocalyptic Progression Fantasy"
+    ],
+    "industryTopics": [
+      "Audible UK vs US festive pricing strategies and credit discounting windows",
+      "The rise of multi-cast dramatised audiobooks competing directly with screen entertainment",
+      "Author-led audio performances challenging traditional single-voice casting"
+    ]
+  },
+  {
     "date": "2026-12-24",
     "missingBooks": [
       {
