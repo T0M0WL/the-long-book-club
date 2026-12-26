@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-26",
+    "missingBooks": [
+      {
+        "title": "In Every Future, It's Us",
+        "author": "Katie Naymon",
+        "narrator": "Sarah Beth Goer",
+        "approxLength": "11h 10m",
+        "reason": "Selected as Reese's Book Club December pick and charting heavily across Audible romance listeners."
+      },
+      {
+        "title": "No Safe Harbor",
+        "author": "Dakota Krout",
+        "narrator": "Justin Thomas James",
+        "approxLength": "13h 45m",
+        "reason": "Trending as a breakout post-apocalyptic LitRPG audio release bridging military action and system invasion fantasy."
+      },
+      {
+        "title": "The Correspondent",
+        "author": "Virginia Evans",
+        "narrator": "TBA",
+        "approxLength": "12h 30m",
+        "reason": "Ranked as one of the most-borrowed digital audiobooks in municipal library systems heading into year-end."
+      }
+    ],
+    "risingSubgenres": [
+      "Post-Apocalyptic LitRPG Invasions",
+      "Holiday-Centred Romantic Dramas",
+      "Multi-Voice Speculative Mysteries"
+    ],
+    "industryTopics": [
+      "Catalogue Explosion vs Narrator Economics: How 43% Catalog Growth Strains Working Voice Talent",
+      "The Rebranded Subscription Ecosystem: How Kindle+ and Audiobooks+ Challenge the One-Credit Model",
+      "AI Audio Narration as Backlist Monetisation: Small Presses Deploying Synthetic Speech on Dormant Catalogs"
+    ]
+  },
+  {
     "date": "2026-12-25",
     "missingBooks": [
       {
