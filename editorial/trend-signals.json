@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-27",
+    "missingBooks": [
+      {
+        "title": "Mad Mabel",
+        "author": "Sally Hepworth",
+        "narrator": "Caroline Lee",
+        "approxLength": "10h 30m",
+        "reason": "Featured prominently across major 2026 year-end best-of rankings with over 23,000 top listener ratings in mystery."
+      },
+      {
+        "title": "No Safe Harbor",
+        "author": "Dakota Krout",
+        "narrator": "Christian Neuman",
+        "approxLength": "12h 15m",
+        "reason": "Buzzing December 2026 release blending military thriller pacing with apocalyptic LitRPG invasion mechanics."
+      },
+      {
+        "title": "Daggermouth",
+        "author": "H. M. Wolfe",
+        "narrator": "Teddy Hamilton and Kelsey Navarro",
+        "approxLength": "14h 10m",
+        "reason": "Crowned one of the breakout romantasy audiobooks of 2026, highlighted by audio reviewers for standout vocal chemistry."
+      }
+    ],
+    "risingSubgenres": [
+      "Apocalyptic LitRPG",
+      "Full-Cast Locked-Room Mysteries",
+      "Vampire Gothic Romance"
+    ],
+    "industryTopics": [
+      "Catalogue title dilution vs narrator compensation models",
+      "Narrator retention and casting consistency across doorstopper series",
+      "Credit optimisation strategies for 25+ hour standalone epics"
+    ]
+  },
+  {
     "date": "2026-12-26",
     "missingBooks": [
       {
