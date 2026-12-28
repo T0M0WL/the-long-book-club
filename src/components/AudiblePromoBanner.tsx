@@ -12,16 +12,21 @@ interface AudiblePromoBannerProps {
     variant?: 'sidebar' | 'horizontal';
 }
 
-// Configurable expiry dates for regional Audible holiday offers.
-// UK 3-month 99p offer ends 16 Dec 2026; US 4-month $0.99 offer runs through 28 Dec 2026.
-const DEFAULT_UK_PROMO_EXPIRY = '2026-12-16T23:59:59Z';
-const DEFAULT_US_PROMO_EXPIRY = '2026-12-28T23:59:59Z';
+// Configurable expiry dates for regional Audible New Year / holiday offers.
+// UK: 4 months for 99p/mo + £10 bonus credit through 3 Jan 2027 (23:59 GMT).
+// US: 4 months for $0.99/mo + $20 bonus credit through Jan 3, 2027 (11:59 PM PT).
+const DEFAULT_UK_PROMO_EXPIRY = '2027-01-03T23:59:59Z';
+const DEFAULT_US_PROMO_EXPIRY = '2027-01-04T07:59:59Z';
+const UNVERIFIED_REGION_EXPIRY = '2026-12-16T23:59:59Z';
 
 interface RegionalOfferInfo {
     months: number;
     amount: string;
     unit: string;
     shortUnit: string;
+    bonusText: string;
+    shortBonus: string;
+    endsLabel: string;
     expiryIso: string;
 }
 
@@ -33,10 +38,13 @@ export const AudiblePromoBanner: React.FC<AudiblePromoBannerProps> = ({
     const finalLink = affiliateLink || AUDIBLE_UK_BOUNTY_LANDING_URL;
     const [isHovered, setIsHovered] = useState(false);
     const [offerInfo, setOfferInfo] = useState<RegionalOfferInfo>({
-        months: 3,
+        months: 4,
         amount: '99p',
         unit: 'per month',
         shortUnit: '/mo',
+        bonusText: '+ £10 Audible bonus credit',
+        shortBonus: '+ £10 credit',
+        endsLabel: 'Ends 3 Jan',
         expiryIso: DEFAULT_UK_PROMO_EXPIRY
     });
 
@@ -65,57 +73,52 @@ export const AudiblePromoBanner: React.FC<AudiblePromoBannerProps> = ({
                 tz === 'Europe/Isle_of_Man' ||
                 lang.startsWith('en-gb')
             ) {
-                // UK: 3 Months for 99p/mo
+                // UK: 4 Months for 99p/mo + £10 bonus through 3 Jan 2027
                 setOfferInfo({
-                    months: 3,
+                    months: 4,
                     amount: '99p',
                     unit: 'per month',
                     shortUnit: '/mo',
+                    bonusText: '+ £10 Audible bonus credit',
+                    shortBonus: '+ £10 credit',
+                    endsLabel: 'Ends 3 Jan',
                     expiryIso: DEFAULT_UK_PROMO_EXPIRY
                 });
-            } else if (isCanada || tz.startsWith('Australia/') || lang === 'en-au') {
-                // Canada / Australia
-                setOfferInfo({
-                    months: 3,
-                    amount: '$0.99',
-                    unit: 'per month',
-                    shortUnit: '/mo',
-                    expiryIso: DEFAULT_UK_PROMO_EXPIRY
-                });
-            } else if (tz.startsWith('America/') || tz.startsWith('US/') || lang === 'en-us') {
-                // US: 4 Months for $0.99/mo holiday offer through Dec 28
+            } else if (!isCanada && (tz.startsWith('America/') || tz.startsWith('US/') || lang === 'en-us')) {
+                // US: 4 Months for $0.99/mo + $20 bonus through Jan 3, 2027
                 setOfferInfo({
                     months: 4,
                     amount: '$0.99',
                     unit: 'per month',
                     shortUnit: '/mo',
+                    bonusText: '+ $20 Audible bonus credit',
+                    shortBonus: '+ $20 credit',
+                    endsLabel: 'Ends Jan 3',
                     expiryIso: DEFAULT_US_PROMO_EXPIRY
                 });
-            } else if (tz.startsWith('Europe/')) {
-                // Eurozone (Europe excluding UK)
-                setOfferInfo({
-                    months: 3,
-                    amount: '€0.99',
-                    unit: 'per month',
-                    shortUnit: '/mo',
-                    expiryIso: DEFAULT_UK_PROMO_EXPIRY
-                });
             } else {
+                // Hide banner for unverified non-UK/US regions so we never display an inaccurate local offer
                 setOfferInfo({
-                    months: 3,
-                    amount: '99p / $0.99',
+                    months: 4,
+                    amount: '99p',
                     unit: 'per month',
                     shortUnit: '/mo',
-                    expiryIso: DEFAULT_UK_PROMO_EXPIRY
+                    bonusText: '',
+                    shortBonus: '',
+                    endsLabel: '',
+                    expiryIso: UNVERIFIED_REGION_EXPIRY
                 });
             }
         } catch {
             // Default UK fallback
             setOfferInfo({
-                months: 3,
+                months: 4,
                 amount: '99p',
                 unit: 'per month',
                 shortUnit: '/mo',
+                bonusText: '+ £10 Audible bonus credit',
+                shortBonus: '+ £10 credit',
+                endsLabel: 'Ends 3 Jan',
                 expiryIso: DEFAULT_UK_PROMO_EXPIRY
             });
         }
@@ -200,7 +203,7 @@ export const AudiblePromoBanner: React.FC<AudiblePromoBannerProps> = ({
                                     lineHeight: 1.2
                                 }}
                             >
-                                Audible Special Offer
+                                Audible Holiday Offer{offerInfo.endsLabel ? ` • ${offerInfo.endsLabel}` : ''}
                             </div>
                             <div
                                 style={{
@@ -213,7 +216,7 @@ export const AudiblePromoBanner: React.FC<AudiblePromoBannerProps> = ({
                                     marginBottom: '0.25rem'
                                 }}
                             >
-                                {offerInfo.months} Months for {offerInfo.amount} {offerInfo.unit}
+                                {offerInfo.months} Months for {offerInfo.amount} {offerInfo.unit}{offerInfo.shortBonus ? ` ${offerInfo.shortBonus}` : ''}
                             </div>
                             <div
                                 style={{
@@ -223,7 +226,7 @@ export const AudiblePromoBanner: React.FC<AudiblePromoBannerProps> = ({
                                     lineHeight: 1.35
                                 }}
                             >
-                                Limited-time subscription deal. Free trial also available — ideal for 20+ hour epics.
+                                Limited-time New Year deal for eligible new &amp; returning listeners — ideal for 20+ hour epics.
                             </div>
                         </div>
                     </div>
@@ -293,7 +296,7 @@ export const AudiblePromoBanner: React.FC<AudiblePromoBannerProps> = ({
                             transition: 'color 0.2s ease'
                         }}
                     >
-                        Audible Special offer
+                        Audible Holiday Offer
                     </span>
 
                     <span
@@ -303,22 +306,37 @@ export const AudiblePromoBanner: React.FC<AudiblePromoBannerProps> = ({
                             fontWeight: 700,
                             color: isHovered ? '#ffffff' : 'var(--color-brand-coral)',
                             lineHeight: 1.2,
-                            marginBottom: '0.45rem',
+                            marginBottom: '0.25rem',
                             transition: 'color 0.2s ease'
                         }}
                     >
                         {offerInfo.months} Months for {offerInfo.amount} {offerInfo.unit}
                     </span>
 
+                    {offerInfo.bonusText && (
+                        <span
+                            style={{
+                                fontFamily: 'var(--font-body)',
+                                fontSize: '0.82rem',
+                                fontWeight: 700,
+                                color: '#ffffff',
+                                lineHeight: 1.25,
+                                marginBottom: '0.4rem'
+                            }}
+                        >
+                            {offerInfo.bonusText}
+                        </span>
+                    )}
+
                     <span
                         style={{
                             fontFamily: 'var(--font-body)',
                             fontSize: '0.72rem',
-                            color: 'rgba(255, 255, 255, 0.75)',
+                            color: 'rgba(255, 255, 255, 0.78)',
                             lineHeight: 1.35
                         }}
                     >
-                        Limited-time subscription deal. Free trial also available
+                        {offerInfo.endsLabel ? `${offerInfo.endsLabel} • ` : ''}Limited-time deal. Free trial also available
                     </span>
                 </a>
             )}
@@ -352,25 +370,25 @@ export const AudiblePromoBanner: React.FC<AudiblePromoBannerProps> = ({
                 <span
                     style={{
                         fontFamily: 'var(--font-body)',
-                        fontSize: '0.75rem',
+                        fontSize: '0.74rem',
                         fontWeight: 700,
                         color: 'var(--color-brand-cloud)',
                         lineHeight: 1
                     }}
                 >
-                    Special Offer: {offerInfo.months} Months for {offerInfo.amount}{offerInfo.shortUnit}
+                    {offerInfo.months} Mo for {offerInfo.amount}{offerInfo.shortUnit}{offerInfo.shortBonus ? ` ${offerInfo.shortBonus}` : ''}
                 </span>
                 <span
                     style={{
                         fontFamily: 'var(--font-body)',
-                        fontSize: '0.7rem',
+                        fontSize: '0.68rem',
                         fontWeight: 500,
                         color: 'var(--color-brand-cloud)',
                         opacity: 0.9,
                         lineHeight: 1
                     }}
                 >
-                    • Free Trial →
+                    • {offerInfo.endsLabel || 'Limited Deal'} →
                 </span>
             </a>
         </>

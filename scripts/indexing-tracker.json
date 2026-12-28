@@ -877,9 +877,27 @@
         "https://thelongbookclub.com/ledger/"
       ],
       "note": "Verified crawled & indexed same day via live GSC URL Inspection API."
+    },
+    {
+      "date": "2026-12-28",
+      "label": "Batch 44 (Day 44 - Dec 28 Live Audit: Top 10 Pressing SEO Holdouts)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/",
+        "https://thelongbookclub.com/genre/military-fantasy/",
+        "https://thelongbookclub.com/book/the-name-of-the-wind-patrick-rothfuss/",
+        "https://thelongbookclub.com/book/babel-rf-kuang/",
+        "https://thelongbookclub.com/book/iron-flame-rebecca-yarros/",
+        "https://thelongbookclub.com/book/hyperion-dan-simmons/",
+        "https://thelongbookclub.com/book/demon-copperhead-barbara-kingsolver/",
+        "https://thelongbookclub.com/book/the-odyssey-homer/",
+        "https://thelongbookclub.com/book/cloud-atlas-david-mitchell/",
+        "https://thelongbookclub.com/book/the-master-and-margarita-mikhail-bulgakov/"
+      ],
+      "note": "10/11 submitted (+1 earlier /ledger/ = 11 total today). the-adventures-of-amina-al-sirafi-shannon-chakraborty rolled to Batch 45 due to GSC daily quota."
     }
   ],
-  "nextUpcomingBatch": "Batch 44 (Day 44 - Dec 28 Live Audit: Top 11 Pressing SEO Holdouts)",
+  "nextUpcomingBatch": "Batch 45 (Day 45 - Rolled-Over Holdout, Noah Michael Levine Launch & Creator Hubs)",
   "batches": {
     "Batch 3 (Day 3 - New Editorial, Shelley Hub & Verified Unindexed Marquee Titles)": [
       "https://thelongbookclub.com/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/",
@@ -1451,7 +1469,8 @@
       "https://thelongbookclub.com/book/the-master-and-margarita-mikhail-bulgakov/",
       "https://thelongbookclub.com/book/the-adventures-of-amina-al-sirafi-shannon-chakraborty/"
     ],
-    "Batch 45 (Day 45 - Noah Michael Levine Launch & Unindexed Creator Hubs)": [
+    "Batch 45 (Day 45 - Rolled-Over Holdout, Noah Michael Levine Launch & Creator Hubs)": [
+      "https://thelongbookclub.com/book/the-adventures-of-amina-al-sirafi-shannon-chakraborty/",
       "https://thelongbookclub.com/narrator/noah-michael-levine/",
       "https://thelongbookclub.com/author/phil-tucker/",
       "https://thelongbookclub.com/book/the-republic-for-which-it-stands-richard-white/",
@@ -1462,10 +1481,10 @@
       "https://thelongbookclub.com/author/joe-hill/",
       "https://thelongbookclub.com/author/erin-morgenstern/",
       "https://thelongbookclub.com/author/shannon-chakraborty/",
-      "https://thelongbookclub.com/narrator/juliet-stevenson/",
-      "https://thelongbookclub.com/narrator/rory-kinnear/"
+      "https://thelongbookclub.com/narrator/juliet-stevenson/"
     ],
     "Batch 46 (Day 46 - Dec 28 Live Audit: Remaining Fantasy, Sci-Fi & Classic Holdouts)": [
+      "https://thelongbookclub.com/narrator/rory-kinnear/",
       "https://thelongbookclub.com/book/the-hunchback-of-notre-dame-victor-hugo/",
       "https://thelongbookclub.com/book/the-historian-elizabeth-kostova/",
       "https://thelongbookclub.com/book/the-wandering-inn-book-2-pirateaba/",
@@ -1476,14 +1495,14 @@
       "https://thelongbookclub.com/book/the-complete-chronicles-of-narnia-the-classic-bbc-radio-4-full-cast-dramatisations-c-s-lewis/",
       "https://thelongbookclub.com/book/awaken-online-precipice-travis-bagwell/",
       "https://thelongbookclub.com/book/awaken-online-retribution-travis-bagwell/",
-      "https://thelongbookclub.com/book/awaken-online-happy-travis-bagwell/",
-      "https://thelongbookclub.com/book/soldiers-live-glen-cook/"
+      "https://thelongbookclub.com/book/awaken-online-happy-travis-bagwell/"
     ],
-    "Batch 47 (Day 47 - Dec 28 Live Audit: Final 2 Unindexed Titles)": [
+    "Batch 47 (Day 47 - Dec 28 Live Audit: Final 3 Unindexed Titles)": [
+      "https://thelongbookclub.com/book/soldiers-live-glen-cook/",
       "https://thelongbookclub.com/book/the-reddening-adam-nevill/",
       "https://thelongbookclub.com/book/the-last-full-measure-jeff-shaara/"
     ]
   },
   "totalIndexedInGSC": 1183,
-  "totalRemainingToSubmit": 37
+  "totalRemainingToSubmit": 27
 }
