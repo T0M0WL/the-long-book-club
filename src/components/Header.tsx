@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { FaInstagram, FaTiktok, FaYoutube } from 'react-icons/fa6';
 
 import { StickyHeader } from './StickyHeader';
+import { SearchModal } from './SearchModal';
 import { useHeaderContext } from '../context/HeaderContext';
 import { collections } from '../data/collections';
 import { books } from '../data/books';
@@ -10,6 +11,7 @@ import { books } from '../data/books';
 export const Header = () => {
     const { pathname, search } = useLocation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
     const { theme } = useHeaderContext();
 
     // Dynamically calculate live counts for directory subheadings
@@ -45,11 +47,25 @@ export const Header = () => {
         };
     }, []);
 
-    // Close menu on route or query param change
+    // Close menu and search on route or query param change
     useEffect(() => {
         if (isMenuOpen) setIsMenuOpen(false);
+        if (isSearchOpen) setIsSearchOpen(false);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [pathname, search]);
+
+    // Global Cmd+K / Ctrl+K keyboard shortcut to open site search
+    useEffect(() => {
+        const handleGlobalShortcut = (e: KeyboardEvent) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                setIsMenuOpen(false);
+                setIsSearchOpen(prev => !prev);
+            }
+        };
+        window.addEventListener('keydown', handleGlobalShortcut);
+        return () => window.removeEventListener('keydown', handleGlobalShortcut);
+    }, []);
 
     // Prevent scrolling when menu is open
     useEffect(() => {
@@ -67,7 +83,14 @@ export const Header = () => {
 
     return (
         <>
-            <StickyHeader onMenuOpen={() => setIsMenuOpen(true)} />
+            <StickyHeader
+                onMenuOpen={() => setIsMenuOpen(true)}
+                onSearchOpen={() => setIsSearchOpen(true)}
+            />
+            <SearchModal
+                isOpen={isSearchOpen}
+                onClose={() => setIsSearchOpen(false)}
+            />
 
             {/* Static "Chameleon" Header */}
             <header style={{
@@ -162,35 +185,69 @@ export const Header = () => {
                 `}</style>
 
 
-                {/* 3. RIGHT: Hamburger Menu */}
-                <button
-                    onClick={() => setIsMenuOpen(true)}
-                    className="nav-interactive"
+                {/* 3. RIGHT: Search & Hamburger Menu */}
+                <div
                     style={{
                         justifySelf: 'end',
-                        background: 'none',
-                        border: 'none',
-                        color: theme.hamburgerColor,
-                        cursor: 'pointer',
-                        padding: '0.5rem',
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'center',
-                        pointerEvents: isMenuOpen ? 'none' : 'auto', // Disable when open (let close button underneath work)
-                        opacity: isMenuOpen ? 0 : 1, // Hide when open
-                        transition: 'opacity 0.3s ease',
-                        touchAction: 'manipulation',
-                        WebkitTapHighlightColor: 'transparent'
+                        gap: 'clamp(0.25rem, 0.8vw, 0.65rem)',
+                        pointerEvents: isMenuOpen ? 'none' : 'auto',
+                        opacity: isMenuOpen ? 0 : 1,
+                        transition: 'opacity 0.3s ease'
                     }}
-                    aria-label="Open Menu"
                 >
-                    {/* Sage Hamburger (Sharp Corners) - Size 32 (smaller for nav) */}
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 4H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
-                        <path d="M3 12H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
-                        <path d="M3 20H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
-                    </svg>
-                </button>
+                    <button
+                        type="button"
+                        onClick={() => setIsSearchOpen(true)}
+                        className="nav-interactive"
+                        style={{
+                            background: 'none',
+                            border: 'none',
+                            color: theme.hamburgerColor,
+                            cursor: 'pointer',
+                            padding: '0.5rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            touchAction: 'manipulation',
+                            WebkitTapHighlightColor: 'transparent'
+                        }}
+                        aria-label="Search site"
+                        title="Search (⌘K)"
+                    >
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="3.3" />
+                            <path d="M20 20L15.4 15.4" stroke="currentColor" strokeWidth="3.4" strokeLinecap="square" />
+                        </svg>
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => setIsMenuOpen(true)}
+                        className="nav-interactive"
+                        style={{
+                            background: 'none',
+                            border: 'none',
+                            color: theme.hamburgerColor,
+                            cursor: 'pointer',
+                            padding: '0.5rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            touchAction: 'manipulation',
+                            WebkitTapHighlightColor: 'transparent'
+                        }}
+                        aria-label="Open Menu"
+                    >
+                        {/* Sage Hamburger (Sharp Corners) - Size 32 (smaller for nav) */}
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M3 4H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
+                            <path d="M3 12H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
+                            <path d="M3 20H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
+                        </svg>
+                    </button>
+                </div>
             </header>
 
             {/* Full Screen Overlay - Page Turn Effect */}

@@ -1,7 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-export const StickyHeader = ({ onMenuOpen }: { onMenuOpen: () => void }) => {
+export const StickyHeader = ({
+    onMenuOpen,
+    onSearchOpen
+}: {
+    onMenuOpen: () => void;
+    onSearchOpen: () => void;
+}) => {
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
@@ -79,31 +85,66 @@ export const StickyHeader = ({ onMenuOpen }: { onMenuOpen: () => void }) => {
                 />
             </Link>
 
-            {/* Hamburger (Pinned Right) */}
-            <button
-                onClick={onMenuOpen}
+            {/* Search & Hamburger (Pinned Right) */}
+            <div
                 style={{
                     position: 'absolute',
-                    right: 'clamp(1.5rem, 5vw, 3rem)',
+                    right: 'clamp(1.25rem, 5vw, 3rem)',
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    background: 'none',
-                    border: 'none',
-                    color: 'var(--color-brand-coral)', // Same as main header now
-                    cursor: 'pointer',
-                    padding: '0.5rem',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center'
+                    gap: '0.25rem'
                 }}
-                aria-label="Open Menu"
             >
-                <svg className="nav-interactive" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3 5H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
-                    <path d="M3 12H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
-                    <path d="M3 19H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
-                </svg>
-            </button>
+                <button
+                    type="button"
+                    onClick={onSearchOpen}
+                    style={{
+                        background: 'none',
+                        border: 'none',
+                        color: 'var(--color-brand-coral)',
+                        cursor: 'pointer',
+                        padding: '0.45rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        touchAction: 'manipulation',
+                        WebkitTapHighlightColor: 'transparent'
+                    }}
+                    aria-label="Search site"
+                    title="Search (⌘K)"
+                >
+                    <svg className="nav-interactive" width="27" height="27" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="3.3" />
+                        <path d="M20 20L15.4 15.4" stroke="currentColor" strokeWidth="3.4" strokeLinecap="square" />
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
+                    onClick={onMenuOpen}
+                    style={{
+                        background: 'none',
+                        border: 'none',
+                        color: 'var(--color-brand-coral)', // Same as main header now
+                        cursor: 'pointer',
+                        padding: '0.45rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        touchAction: 'manipulation',
+                        WebkitTapHighlightColor: 'transparent'
+                    }}
+                    aria-label="Open Menu"
+                >
+                    <svg className="nav-interactive" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M3 5H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
+                        <path d="M3 12H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
+                        <path d="M3 19H21" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
+                    </svg>
+                </button>
+            </div>
         </header>
     );
 };

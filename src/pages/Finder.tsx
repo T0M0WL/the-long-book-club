@@ -1,5 +1,5 @@
 import { useRef, useEffect, useMemo, useCallback, useDeferredValue } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useLocation } from 'react-router-dom';
 import { BookGrid } from '../components/BookGrid';
 import { FilterBar } from '../components/FilterBar';
 import { SEO } from '../components/SEO';
@@ -17,7 +17,17 @@ export const Finder = () => {
     });
 
     const [searchParams, setSearchParams] = useSearchParams();
+    const { hash } = useLocation();
     const heroImageRef = useRef<HTMLImageElement>(null);
+
+    // Jump straight to the Finder results when arriving from Global Search (#finder-content)
+    useEffect(() => {
+        if (hash === '#finder-content') {
+            requestAnimationFrame(() => {
+                document.getElementById('finder-content')?.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    }, [hash]);
 
     // 1. Get State from URL (Single Source of Truth)
     const selectedGenre = searchParams.get('genre') || 'All';
