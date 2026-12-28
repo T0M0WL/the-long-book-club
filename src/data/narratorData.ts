@@ -2393,5 +2393,36 @@ export const narratorData: Record<string, NarratorProfile> = {
             'the-hunter-tana-french',
             'the-searcher-tana-french'
         ]
+    },
+    'noah-michael-levine': {
+        slug: 'noah-michael-levine',
+        name: 'Noah Michael Levine',
+        heroBio: 'Audie Award-winning American actor, writer, and veteran audiobook narrator with 40+ years across stage and screen and over 450 recorded titles. In The Long Book Club archive, he commands everything from Richard White’s monumental 34-hour Oxford History of Reconstruction and the Gilded Age to [Phil Tucker](/author/phil-tucker/)’s sprawling Chronicles of the Black Gate epic fantasy saga.',
+        styleBadges: ['character-chameleon', 'historical-gravitas'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Noah+Michael+Levine&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://noahmichaellevine.com/',
+        referenceLabel: 'Official Website',
+        topGenres: ['Epic Fantasy', 'High Fantasy', 'History', 'American History'],
+        vocalHallmarksKeywords: [
+            'Theatrical',
+            'Range,',
+            'Measured',
+            'Poise,',
+            'Marathon',
+            'Endurance'
+        ],
+        vocalHallmarksSummary: 'Trained across four decades of stage and screen acting, Levine brings distinct multi-character separation to epic fantasy casts and calm, lucid authority to 34-hour historical non-fiction.',
+        archiveQuote: {
+            quote: 'Drawing on his theatrical acting roots, Levine shifts cleanly across distinct timbres, keeping every viewpoint vivid and gripping across massive marathon runtimes.',
+            bookTitle: 'The Path of Flames',
+            bookSlug: 'the-path-of-flames-phil-tucker'
+        },
+        soundcheckBookSlug: 'the-path-of-flames-phil-tucker',
+        topBookSlugs: [
+            'the-republic-for-which-it-stands-richard-white',
+            'the-siege-of-abythos-phil-tucker',
+            'the-path-of-flames-phil-tucker',
+            'the-black-shriving-phil-tucker'
+        ]
     }
 };

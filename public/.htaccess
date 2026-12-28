@@ -1519,6 +1519,14 @@ Redirect 301 /book/749 /book/kin-tayari-jones/
 Redirect 301 /book/749/ /book/kin-tayari-jones/
 Redirect 301 /book/750 /book/exit-party-emily-st-john-mandel/
 Redirect 301 /book/750/ /book/exit-party-emily-st-john-mandel/
+Redirect 301 /book/751 /book/the-republic-for-which-it-stands-richard-white/
+Redirect 301 /book/751/ /book/the-republic-for-which-it-stands-richard-white/
+Redirect 301 /book/752 /book/the-path-of-flames-phil-tucker/
+Redirect 301 /book/752/ /book/the-path-of-flames-phil-tucker/
+Redirect 301 /book/753 /book/the-black-shriving-phil-tucker/
+Redirect 301 /book/753/ /book/the-black-shriving-phil-tucker/
+Redirect 301 /book/754 /book/the-siege-of-abythos-phil-tucker/
+Redirect 301 /book/754/ /book/the-siege-of-abythos-phil-tucker/
 
   
   # --- Book Alias Redirects (Manual) ---

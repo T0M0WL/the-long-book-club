@@ -875,5 +875,13 @@ export const authorProfiles: Record<string, AuthorProfile> = {
         referenceLabel: 'Official Website',
         startHereSlug: 'station-eleven-emily-st-john-mandel',
         relatedCollectionSlugs: ['best-long-books-2026', 'post-apocalyptic-survival']
+    },
+    'phil-tucker': {
+        slug: 'phil-tucker',
+        name: 'Phil Tucker',
+        editorialBio: "Acclaimed indie epic fantasy author Phil Tucker built a devoted readership with his SPFBO-finalist *Chronicles of the Black Gate* saga (*The Path of Flames*, *The Black Shriving*, and *The Siege of Abythos*), blending rigid caste-based world-building, forbidden sorcery, and high-stakes siege warfare. Performed with rich theatrical range by Audie Award winner Noah Michael Levine, Tucker's multi-POV epics deliver relentless momentum and serious marathon listening value.",
+        referenceUrl: 'https://www.worldsoftucker.com/',
+        referenceLabel: 'Official Website',
+        startHereSlug: 'the-path-of-flames-phil-tucker'
     }
 };
