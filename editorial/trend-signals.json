@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-28",
+    "missingBooks": [
+      {
+        "title": "No Safe Harbor",
+        "author": "Dakota Krout",
+        "narrator": "TBA",
+        "approxLength": "12h 45m",
+        "reason": "Buzzing apocalyptic LitRPG adventure series starter from Dakota Krout drawing heavy comparisons to Dungeon Crawler Carl."
+      },
+      {
+        "title": "Chain Reaction",
+        "author": "Lee Child and Andrew Child",
+        "narrator": "Scott Brick",
+        "approxLength": "10h 30m",
+        "reason": "The latest Jack Reacher thriller continues to rank across national bestseller lists in late 2026."
+      },
+      {
+        "title": "In Every Future, It's Us",
+        "author": "Katie Naymon",
+        "narrator": "Sarah Beth Goer",
+        "approxLength": "11h 15m",
+        "reason": "Reese's Book Club selection for December 2026 gaining strong traction for its slow-burn friends-to-lovers romance."
+      }
+    ],
+    "risingSubgenres": [
+      "Apocalyptic LitRPG & GameLit",
+      "Dual-Track Book-to-Screen Adaptations",
+      "Multicast Full-Cast Dramatisations"
+    ],
+    "industryTopics": [
+      "The $1 Billion Audio Milestone: How Digital Listening Decoupled From Print Growth",
+      "Preserving Voice Continuity: Bringing Audiobook Narrators Into Screen Adaptations",
+      "Streaming Allowances vs. Credit Subscriptions for 20+ Hour Doorstoppers"
+    ]
+  },
+  {
     "date": "2026-12-27",
     "missingBooks": [
       {
