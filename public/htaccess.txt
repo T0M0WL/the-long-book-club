@@ -1527,6 +1527,18 @@ Redirect 301 /book/753 /book/the-black-shriving-phil-tucker/
 Redirect 301 /book/753/ /book/the-black-shriving-phil-tucker/
 Redirect 301 /book/754 /book/the-siege-of-abythos-phil-tucker/
 Redirect 301 /book/754/ /book/the-siege-of-abythos-phil-tucker/
+Redirect 301 /book/755 /book/the-bone-clocks-david-mitchell/
+Redirect 301 /book/755/ /book/the-bone-clocks-david-mitchell/
+Redirect 301 /book/756 /book/utopia-avenue-david-mitchell/
+Redirect 301 /book/756/ /book/utopia-avenue-david-mitchell/
+Redirect 301 /book/757 /book/the-thousand-autumns-of-jacob-de-zoet-david-mitchell/
+Redirect 301 /book/757/ /book/the-thousand-autumns-of-jacob-de-zoet-david-mitchell/
+Redirect 301 /book/758 /book/ghostwritten-david-mitchell/
+Redirect 301 /book/758/ /book/ghostwritten-david-mitchell/
+Redirect 301 /book/759 /book/number9dream-david-mitchell/
+Redirect 301 /book/759/ /book/number9dream-david-mitchell/
+Redirect 301 /book/760 /book/black-swan-green-david-mitchell/
+Redirect 301 /book/760/ /book/black-swan-green-david-mitchell/
 
   
   # --- Book Alias Redirects (Manual) ---

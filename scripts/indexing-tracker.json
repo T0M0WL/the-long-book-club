@@ -1,10 +1,10 @@
 {
   "lastAudited": "2026-12-28",
-  "totalSitemapUrls": 1220,
+  "totalSitemapUrls": 1229,
   "totalDiscoveredInGSC": 7,
   "totalCrawledNotIndexedInGSC": 9,
   "totalSoft404InGSC": 0,
-  "totalUndiscoveredUrls": 21,
+  "totalUndiscoveredUrls": 30,
   "submittedLog": [
     {
       "date": "2026-11-03",
@@ -1497,12 +1497,21 @@
       "https://thelongbookclub.com/book/awaken-online-retribution-travis-bagwell/",
       "https://thelongbookclub.com/book/awaken-online-happy-travis-bagwell/"
     ],
-    "Batch 47 (Day 47 - Dec 28 Live Audit: Final 3 Unindexed Titles)": [
+    "Batch 47 (Day 47 - David Mitchell Mitchellverse Launch & Final 3 Dec 28 Holdouts)": [
+      "https://thelongbookclub.com/author/david-mitchell/",
+      "https://thelongbookclub.com/narrator/andrew-wincott/",
+      "https://thelongbookclub.com/narrator/kristopher-milnes/",
+      "https://thelongbookclub.com/book/the-bone-clocks-david-mitchell/",
+      "https://thelongbookclub.com/book/utopia-avenue-david-mitchell/",
+      "https://thelongbookclub.com/book/the-thousand-autumns-of-jacob-de-zoet-david-mitchell/",
+      "https://thelongbookclub.com/book/ghostwritten-david-mitchell/",
+      "https://thelongbookclub.com/book/number9dream-david-mitchell/",
+      "https://thelongbookclub.com/book/black-swan-green-david-mitchell/",
       "https://thelongbookclub.com/book/soldiers-live-glen-cook/",
       "https://thelongbookclub.com/book/the-reddening-adam-nevill/",
       "https://thelongbookclub.com/book/the-last-full-measure-jeff-shaara/"
     ]
   },
   "totalIndexedInGSC": 1183,
-  "totalRemainingToSubmit": 27
+  "totalRemainingToSubmit": 36
 }

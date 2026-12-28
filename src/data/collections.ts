@@ -474,7 +474,7 @@ export const collections: Collection[] = [
         editorialHeading: 'Where Myth Weaves Into Reality',
         editorialIntro: 'Magical realism treats the wondrous as ordinary and the mundane as mystical. From Gabriel García Márquez’s multigenerational Macondo in [One Hundred Years of Solitude](/book/one-hundred-years-of-solitude-gabriel-garcia-marquez/) to Haruki Murakami’s parallel dimensions, these sprawling narratives become even more hypnotic spoken aloud. Their rhythmic prose and surreal beauty create deeply contemplative, immersive escapes from modern noise.',
         description: 'Surreal mysteries, parallel Tokyos, and mythical dynasties where the impossible blends into everyday life. Hypnotic, multi-generational sagas that truly mesmerize when heard aloud.',
-        bookIds: ['696', '697', '160', '17', '161', '162', '163', '99', '164', '165'],
+        bookIds: ['755', '759', '696', '697', '160', '17', '161', '162', '163', '99', '164', '165'],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Sage-Green.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/magical-realism-icon.svg',
         iconColor: '#2c5143',

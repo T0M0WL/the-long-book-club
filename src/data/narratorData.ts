@@ -2424,5 +2424,64 @@ export const narratorData: Record<string, NarratorProfile> = {
             'the-path-of-flames-phil-tucker',
             'the-black-shriving-phil-tucker'
         ]
+    },
+    'andrew-wincott': {
+        slug: 'andrew-wincott',
+        name: 'Andrew Wincott',
+        heroBio: 'Celebrated British stage, radio, and audiobook actor acclaimed for anchoring [David Mitchell](/author/david-mitchell/)’s richest marathons across *Utopia Avenue*, *The Thousand Autumns of Jacob de Zoet*, and *The Bone Clocks*. Known for effortless character nuance, musical rhythm, and literary poise across 25+ hour epics.',
+        styleBadges: ['character-chameleon', 'historical-gravitas'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Andrew+Wincott&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://en.wikipedia.org/wiki/Andrew_Wincott',
+        referenceLabel: 'Andrew Wincott Profile',
+        topGenres: ['Literary Fiction', 'Historical Fiction', 'Magical Realism', 'Speculative Fiction'],
+        vocalHallmarksKeywords: [
+            'Literary',
+            'Poise,',
+            'Accent',
+            'Range,',
+            'Marathon',
+            'Warmth'
+        ],
+        vocalHallmarksSummary: 'Wincott pairs crisp British theatrical control with vivid accent versatility, effortlessly sustaining 25-hour ensemble stories from 1799 Nagasaki to 1967 Soho.',
+        archiveQuote: {
+            quote: 'Andrew Wincott gives every member of Utopia Avenue a warm, immediately recognizable vocal signature across twenty-five electric hours.',
+            bookTitle: 'Utopia Avenue',
+            bookSlug: 'utopia-avenue-david-mitchell'
+        },
+        soundcheckBookSlug: 'utopia-avenue-david-mitchell',
+        topBookSlugs: [
+            'the-bone-clocks-david-mitchell',
+            'utopia-avenue-david-mitchell',
+            'the-thousand-autumns-of-jacob-de-zoet-david-mitchell'
+        ]
+    },
+    'kristopher-milnes': {
+        slug: 'kristopher-milnes',
+        name: 'Kristopher Milnes',
+        heroBio: 'Expressive British actor and audiobook narrator who brings remarkable warmth, youthful honesty, and razor-sharp comic timing to [David Mitchell](/author/david-mitchell/)’s acclaimed coming-of-age classics *Black Swan Green* and *Number9Dream*.',
+        styleBadges: ['fireside-warmth', 'dialect-immersion'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Kristopher+Milnes&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://www.audible.co.uk/search?searchNarrator=Kristopher+Milnes',
+        referenceLabel: 'Narrator Credits',
+        topGenres: ['Literary Fiction', 'Coming of Age', 'Magical Realism', 'Historical Fiction'],
+        vocalHallmarksKeywords: [
+            'Youthful',
+            'Honesty,',
+            'Subtle',
+            'Timing,',
+            'Intimate',
+            'Warmth'
+        ],
+        vocalHallmarksSummary: 'Milnes excels at intimate first-person narration, capturing teenage vulnerability, sharp British wit, and surreal Tokyo shifts with effortless clarity.',
+        archiveQuote: {
+            quote: 'Kristopher Milnes delivers an unforgettable, deeply empathetic performance, bringing 1982 Worcestershire vividly to life across fourteen hours.',
+            bookTitle: 'Black Swan Green',
+            bookSlug: 'black-swan-green-david-mitchell'
+        },
+        soundcheckBookSlug: 'black-swan-green-david-mitchell',
+        topBookSlugs: [
+            'number9dream-david-mitchell',
+            'black-swan-green-david-mitchell'
+        ]
     }
 };

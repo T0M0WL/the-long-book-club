@@ -883,5 +883,14 @@ export const authorProfiles: Record<string, AuthorProfile> = {
         referenceUrl: 'https://www.worldsoftucker.com/',
         referenceLabel: 'Official Website',
         startHereSlug: 'the-path-of-flames-phil-tucker'
+    },
+    'david-mitchell': {
+        slug: 'david-mitchell',
+        name: 'David Mitchell',
+        editorialBio: "Two-time Booker Prize-shortlisted British novelist David Mitchell is the master architect of modern genre-bending fiction, weaving all seven of his full-length novels (from *Ghostwritten* and *Cloud Atlas* to *The Thousand Autumns of Jacob de Zoet*, *The Bone Clocks*, and *Utopia Avenue*) into one dazzling interconnected universe. Spanning over 140 hours of full-cast and prestige UK narration by Andrew Wincott, Jemma Redgrave, and Kristopher Milnes, Mitchell's library is pure gold for long-form audiobook listeners.",
+        referenceUrl: 'https://en.wikipedia.org/wiki/David_Mitchell_(author)',
+        referenceLabel: 'Author Profile',
+        startHereSlug: 'cloud-atlas-david-mitchell',
+        relatedCollectionSlugs: ['magical-realism']
     }
 };
