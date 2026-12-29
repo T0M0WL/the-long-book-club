@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-29",
+    "missingBooks": [
+      {
+        "title": "In Every Future, It's Us",
+        "author": "Katie Naymon",
+        "narrator": "Sarah Beth Goer",
+        "approxLength": "11h 45m",
+        "reason": "Topped major December 2026 library and storefront recommendation lists as a slow-burn festive romance sensation."
+      },
+      {
+        "title": "No Safe Harbor",
+        "author": "Dakota Krout",
+        "narrator": "Christian Neuman",
+        "approxLength": "14h 30m",
+        "reason": "Trending across LitRPG communities and digital libraries as an action-packed apocalyptic invasion listen."
+      },
+      {
+        "title": "The Astral Library",
+        "author": "Kate Quinn",
+        "narrator": "Kate Quinn and Saskia Maarleveld",
+        "approxLength": "9h 15m",
+        "reason": "Gained major traction on year-end charts and Chirp bestsellers as a portal-fantasy celebration of books."
+      }
+    ],
+    "risingSubgenres": [
+      "Apocalyptic LitRPG Invasions",
+      "Multi-Cast Literary Epics",
+      "Festive Slow-Burn Romance"
+    ],
+    "industryTopics": [
+      "The 15-Hour Wall: Why Streaming Time Caps Conflict With Epic Audiobooks",
+      "The Unbundled Box Set: How Direct-to-Consumer Audio Retailers Are Winning Bargain Hunters",
+      "Ensemble Casts in Literary Prize Audio: Why Prestigious Novels Are Embracing Full Multivoice Productions"
+    ]
+  },
+  {
     "date": "2026-12-28",
     "missingBooks": [
       {

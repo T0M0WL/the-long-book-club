@@ -1,6 +1,55 @@
 {
   "drafts": [
     {
+      "id": "hushbook-audiobook-subscription-study-december-2026",
+      "categoryTag": "INDUSTRY SHIFT",
+      "headline": "Is Spotify's 15-Hour Cap Failing Epic Audiobook Fans? A New Study Crunches the Numbers",
+      "subHeadline": "A year-end subscription analysis reveals nearly half of top bestselling audiobooks breach streaming limits.",
+      "paragraph": "According to a comparative study of 13 listening services published on 29 December, Spotify's standard 15-hour monthly allowance leaves long-form listeners in a bind. The data shows that 31 of the 69 top audiobooks on the bestseller charts run longer than 15 hours, meaning marathon fans run out of runway well before the final chapter. If your appetite leans towards expansive sagas, relying on hourly allowances gets pricey very quickly. When you examine [Spotify vs. Audible for 40-hour audiobooks](/journal/spotify-vs-audible-for-40-hour-audiobooks/), a single monthly credit remains unbeatable value for doorstoppers. Sticking to [the single credit survival kit](/journal/the-single-credit-survival-kit-audiobooks-that-last-an-entire-month/) still stretches your listening pounds further than any monthly clock.",
+      "ctaText": "Compare Spotify and Audible runtimes →",
+      "ctaLink": "/journal/spotify-vs-audible-for-40-hour-audiobooks/",
+      "suggestedPlacement": "live",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2026-12-29",
+      "addedAt": "2026-12-29",
+      "sources": [
+        "https://hushbook.app/blog/best-audiobook-subscription-cheapest-per-book-2026/"
+      ]
+    },
+    {
+      "id": "chirp-year-end-audiobook-box-set-sale-2026",
+      "categoryTag": "CREDIT HACK",
+      "headline": "Need 80 Hours of Listening for Under a Fiver? Chirp's Year-End Box Sets Drop",
+      "subHeadline": "Discounted multi-book collections offer marathon listeners huge runtime value without monthly subscription commitments.",
+      "paragraph": "If your monthly credits are spent and your appetite for doorstoppers is far from satisfied, Chirp has updated its year-end box set sale with some staggering runtime bargains. For listeners who want dozens of hours without committing to recurring subscriptions, omnibus editions remain the ultimate credit-saving trick. Sinking into sprawling nineteenth-century sagas from [Leo Tolstoy](/author/leo-tolstoy/) or settling into classic Russian literary giants offers astonishing narrative scale for less than the price of a takeaway latte. Before you scramble to top up credits ahead of the new year, diving into massive [classics](/genre/classics/) or timeless masterworks like [War and Peace](/book/war-and-peace-leo-tolstoy/) proves that marathon listening does not have to break the bank.",
+      "ctaText": "Explore our bucket list classics →",
+      "ctaLink": "/collections/bucket-list/",
+      "suggestedPlacement": "live",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2026-12-29",
+      "expiresAfter": "2027-01-05",
+      "addedAt": "2026-12-29",
+      "sources": [
+        "https://www.chirpbooks.com/audiobook-lists/audiobook-box-sets-deals"
+      ]
+    },
+    {
+      "id": "readiolist-booker-prize-audiobook-breakdown-2026",
+      "categoryTag": "AWARDS WATCH",
+      "headline": "Which Booker Prize Audiobooks Actually Deliver Marathon Value? The 2026 Data Arrives",
+      "subHeadline": "A fresh runtime breakdown highlights the sprawling 23-hour epics hidden within this year's literary prize list.",
+      "paragraph": "While literary prizes often celebrate slender, experimental novellas, a detailed breakdown of the 2026 Booker Prize longlist published on 28 December shows that epic listening had a quietly monumental year. Running for nearly 23 spellbinding hours with a six-voice ensemble cast, Marlon James's [The Disappearers](/book/the-disappearers-marlon-james/) leads the pack for sheer auditory ambition. Alongside Douglas Stuart's 15-hour saga [John of John](/book/john-of-john-douglas-stuart/), the data confirms that prestige novels are increasingly written and produced to reward deep, patient immersion. For listeners curating a high-calibre queue for the new year, pairing rich [literary fiction](/genre/literary-fiction/) with top-flight vocal talent offers the ultimate justification for your precious listening hours.",
+      "ctaText": "Discover the best long books of 2026 →",
+      "ctaLink": "/collections/best-long-books-2026/",
+      "suggestedPlacement": "backlog",
+      "timeliness": "evergreen",
+      "sourcePublishedDate": "2026-12-28",
+      "addedAt": "2026-12-29",
+      "sources": [
+        "https://readiolist.com/famous-reading-lists/booker-prize-2026-as-audiobooks/"
+      ]
+    },
+    {
       "id": "aap-audiobook-revenue-crosses-one-billion-2026",
       "categoryTag": "INDUSTRY SHIFT",
       "headline": "Audiobooks Cross the Billion-Dollar Milestone as Digital Listening Leaves Print Behind",
