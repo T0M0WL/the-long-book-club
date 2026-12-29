@@ -90,42 +90,42 @@ export const NARRATOR_BADGES: Record<NarratorBadgeId, NarratorBadgeDef> = {
         name: '50+ Hour Club',
         labelLines: ['50+ hrs', 'Narration'],
         imageUrl: '/assets/narration-badges/50-Hour-club.png',
-        tooltip: 'Earned by narrators with over 50 hours of curated marathon audiobooks in The Long Book Club catalog.'
+        tooltip: 'Earned by narrators with over 50 hours of individually curated long audiobooks (10+ hours per title) in The Long Book Club catalog.'
     },
     '100-club': {
         id: '100-club',
         name: '100+ Hour Club',
         labelLines: ['100+ hrs', 'Narration'],
         imageUrl: '/assets/narration-badges/100-club.png',
-        tooltip: 'Earned by narrators surpassing 100 hours of curated long-form audiobooks in The Long Book Club catalog.'
+        tooltip: 'Earned by narrators surpassing 100 hours of individually curated long audiobooks (10+ hours per title) in The Long Book Club catalog.'
     },
     '200-club': {
         id: '200-club',
         name: '200+ Hour Club',
         labelLines: ['200+ hrs', 'Narration'],
         imageUrl: '/assets/narration-badges/200-club.png',
-        tooltip: 'Earned by narrators surpassing 200 hours of curated long-form audiobooks in The Long Book Club catalog.'
+        tooltip: 'Earned by narrators surpassing 200 hours of individually curated long audiobooks (10+ hours per title) in The Long Book Club catalog.'
     },
     '300-club': {
         id: '300-club',
         name: '300+ Hour Club',
         labelLines: ['300+ hrs', 'Narration'],
         imageUrl: '/assets/narration-badges/300-club.png',
-        tooltip: 'Earned by narrators surpassing 300 hours of curated long-form audiobooks in The Long Book Club catalog.'
+        tooltip: 'Earned by narrators surpassing 300 hours of individually curated long audiobooks (10+ hours per title) in The Long Book Club catalog.'
     },
     '500-club': {
         id: '500-club',
         name: '500+ Hour Club',
         labelLines: ['500+ hrs', 'Narration'],
         imageUrl: '/assets/narration-badges/500-club.png',
-        tooltip: 'Silver Tier: Awarded to elite marathon narrators surpassing 500 hours of curated audiobooks in The Long Book Club catalog.'
+        tooltip: 'Silver Tier: Awarded to elite marathon narrators surpassing 500 hours of individually curated long audiobooks (10+ hours per title) in The Long Book Club catalog.'
     },
     '1000-club': {
         id: '1000-club',
         name: '1000+ Hour Club',
         labelLines: ['1000+ hrs', 'Narration'],
         imageUrl: '/assets/narration-badges/1000-club.png',
-        tooltip: 'Gold Tier: Our highest endurance honor, reserved for legendary narrators with over 1,000 hours in The Long Book Club catalog.'
+        tooltip: 'Gold Tier: Our highest endurance honor, reserved for legendary narrators surpassing 1,000 hours of individually curated long audiobooks (10+ hours per title) in The Long Book Club catalog.'
     }
 };
 

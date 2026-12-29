@@ -395,7 +395,7 @@ export const NarratorsLeaderboard: React.FC = () => {
             <Hero
                 backgroundImage="/assets/collections-hero-images/LongBookClub-Collections-background-01.gif"
                 title={<>Narrators <br /> Leaderboard</>}
-                subtitle="Celebrating the endurance champions of long-form audiobooks. Every qualifying voice artist ranked by verified continuous booth runtime."
+                subtitle="Celebrating the endurance champions of long-form audiobooks. Every qualifying voice artist ranked by their curated 10+ hour titles in The Long Book Club archive."
                 showCornerGraphics={false}
                 topGraphic="/assets/collections-hero-images/collections-graphic.svg"
                 topGraphicDimensions={{ width: '120px', height: '85px' }}
@@ -596,6 +596,23 @@ export const NarratorsLeaderboard: React.FC = () => {
                         </div>
                     </div>
                 </div>
+
+                {/* Quiet Editorial Note Clarifying Ranking Criteria */}
+                <p
+                    style={{
+                        fontFamily: 'Lora, Georgia, serif',
+                        fontStyle: 'italic',
+                        fontSize: '0.94rem',
+                        lineHeight: 1.6,
+                        color: '#2c5143',
+                        opacity: 0.78,
+                        textAlign: 'center',
+                        maxWidth: '680px',
+                        margin: '-2rem auto 3.25rem auto'
+                    }}
+                >
+                    How rankings work: Hours tally each narrator&apos;s individually curated long audiobooks (10+ hours per title) currently in our archive, rather than full career discographies or shorter books combined.
+                </p>
 
                 {/* Minimalist Pipe-Separated Filter Bar */}
                 <div

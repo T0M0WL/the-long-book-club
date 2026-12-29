@@ -241,7 +241,7 @@ export const Narrators: React.FC = () => {
             <Hero
                 backgroundImage="/assets/collections-hero-images/LongBookClub-Slate-Hero-Image-01.gif"
                 title={<>Audiobook <br /> Narrators</>}
-                subtitle="Meet the voices who bring our longest listening journeys to life. Explore every voice artist featured in our curated library."
+                subtitle="Meet the voices who bring our longest listening journeys to life. Every narrator here is featured for individually curated 10+ hour audiobooks in our library."
                 showCornerGraphics={false}
                 topGraphic="/assets/Narrator-hub-Graphics/mic-badge.svg"
                 topGraphicDimensions={{ width: '68px', height: '84px' }}
