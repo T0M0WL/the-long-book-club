@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-30",
+    "missingBooks": [
+      {
+        "title": "In Every Future, It's Us",
+        "author": "Katie Naymon",
+        "narrator": "Sarah Beth Goer",
+        "approxLength": "11h 15m",
+        "reason": "Selected as Reese's Book Club December pick and trending across library hold queues as a holiday slow-burn romance."
+      },
+      {
+        "title": "No Safe Harbor",
+        "author": "Dakota Krout",
+        "narrator": "TBA",
+        "approxLength": "12h 40m",
+        "reason": "Launched as an apocalyptic LitRPG invasion series blending tactical survival with progression fantasy mechanics."
+      },
+      {
+        "title": "Rabbit Rabbit",
+        "author": "Jennifer E. Smith",
+        "narrator": "Saskia Maarleveld",
+        "approxLength": "10h 30m",
+        "reason": "Gaining momentum in year-end adult fiction roundups for Saskia Maarleveld's performance."
+      }
+    ],
+    "risingSubgenres": [
+      "Epistolary Gothic & Academic Vampire Romance",
+      "Apocalyptic LitRPG Invasions",
+      "New Year's Eve Dual-Timeline Romance"
+    ],
+    "industryTopics": [
+      "Why first-person and epistolary audiobooks hit differently in headphones than on the page",
+      "How the post-holiday credit lull drives marathon listeners toward 20-hour library borrows on Libby",
+      "The durability of human narration in 20+ hour scholarly and gothic fiction against synthetic voice tools"
+    ]
+  },
+  {
     "date": "2026-12-29",
     "missingBooks": [
       {
