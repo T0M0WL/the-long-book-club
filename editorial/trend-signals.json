@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-31",
+    "missingBooks": [
+      {
+        "title": "Hearthside at Baker Street",
+        "author": "William P. DeFeo",
+        "narrator": "Michael Langan",
+        "approxLength": "11h 15m",
+        "reason": "Topped MX Publishing's Christmas 2026 sales chart as the bestselling festive Sherlock Holmes audio collection."
+      },
+      {
+        "title": "The Stars Look Like Home",
+        "author": "TJ Klune",
+        "narrator": "Daniel Henning",
+        "approxLength": "14h 15m",
+        "reason": "Shot to number one on independent platform Libro.fm's bestselling pre-order chart heading into the new year."
+      },
+      {
+        "title": "No Safe Harbor",
+        "author": "Dakota Krout",
+        "narrator": "TBA",
+        "approxLength": "12h 30m",
+        "reason": "A high-buzz post-apocalyptic LitRPG launch featured widely across December public library digital catalogues."
+      }
+    ],
+    "risingSubgenres": [
+      "Victorian Whodunnits",
+      "Holiday Cozy Crime",
+      "Post-Apocalyptic LitRPG"
+    ],
+    "industryTopics": [
+      "The encroachment of paid sponsored search ads on digital audiobook storefronts",
+      "Why festive listeners consistently retreat to 19th-century detective fiction during winter",
+      "Long-term narrator career sustainability amid synthetic voice deployment"
+    ]
+  },
+  {
     "date": "2026-12-30",
     "missingBooks": [
       {

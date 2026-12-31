@@ -1,6 +1,39 @@
 {
   "drafts": [
     {
+      "id": "mx-publishing-sherlock-holmes-christmas-audio-charts-2026",
+      "categoryTag": "AUDIO NEWS",
+      "headline": "Why Did Sherlock Holmes Just Conquer Christmas Audiobooks All Over Again?",
+      "subHeadline": "Traditional Victorian detective mysteries dominated festive listening charts as fans sought out atmospheric comfort.",
+      "paragraph": "Holiday listening routines often demand pure escapism, and the latest festive sales data confirms that Baker Street still reigns supreme. Independent specialist MX Publishing reported that Victorian detective mysteries dominated the Christmas audio charts, led by festive short-story collections. There is something uniquely satisfying about retreating into foggy London alleys while wrapped in a blanket, especially when tackling [classic whodunnits](/genre/whodunnit/). For anyone seeking the ultimate winter listening marathon, sinking into [winter audiobooks](/collections/winter-audiobooks/) with [Stephen Fry](/narrator/stephen-fry/) across more than seventy hours of legendary sleuthing offers an unbeatable way to spend your next library token.",
+      "ctaText": "Explore Sherlock Holmes: The Definitive Collection →",
+      "ctaLink": "/book/sherlock-holmes-the-definitive-collection-arthur-conan-doyle/",
+      "suggestedPlacement": "live",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2026-12-27",
+      "addedAt": "2026-12-31",
+      "sources": [
+        "https://mxpublishing.com/blogs/news/top-10-sherlock-holmes-audiobooks-at-christmas-2026"
+      ]
+    },
+    {
+      "id": "audible-amazon-sponsored-products-free-beta-ends-january-2026",
+      "categoryTag": "INDUSTRY SHIFT",
+      "headline": "Say Goodbye to Clean Search: Audible's Free Ad Beta Ends This January",
+      "subHeadline": "Amazon will soon bill publishers for clicks, ushering more sponsored titles into your audiobook search results.",
+      "paragraph": "Browsing for a fresh doorstopper on Audible is about to look noticeably different. Amazon has confirmed to publishers that its seventy-day trial of free sponsored placements across US Audible search and category pages ends on January 18. Moving forward, authors and publishing houses will be charged whenever you click on a promoted audiobook, meaning paid listings will increasingly compete with genuine listener favourites. If you rely on careful curation when [stretching your monthly credits](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/), expect more advertising noise when hunting for sweeping [hard magic epics](/collections/hard-magic-systems/) or vast [space opera sagas](/collections/space-opera/).",
+      "ctaText": "Discover doorstoppers without the algorithm noise in our Long Book Finder →",
+      "ctaLink": "/long-book-finder/",
+      "suggestedPlacement": "backlog",
+      "timeliness": "evergreen",
+      "sourcePublishedDate": "2026-12-22",
+      "expiresAfter": "2027-01-18",
+      "addedAt": "2026-12-31",
+      "sources": [
+        "https://ppc.land/amazons-free-ride-for-audiobook-ads-on-audible-ends-january-18/"
+      ]
+    },
+    {
       "id": "chirp-year-end-audiobook-box-set-sale-2026",
       "categoryTag": "CREDIT HACK",
       "headline": "Need 80 Hours of Listening for Under a Fiver? Chirp's Year-End Box Sets Drop",
