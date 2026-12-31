@@ -259,7 +259,22 @@ Voice & Editorial Standards:
 - NEVER use Markdown *italics* or **bold** inside story paragraphs. Plain text plus inline Markdown links [Anchor Text](/path/) ONLY.
 - NEVER invent facts, release dates, award winners, runtimes, or narrator names. If Google Search cannot verify a detail, omit it.
 - NEVER report prior-year articles (e.g. from ${currentYear - 2} or ${currentYear - 1}) as current news, even if the month name matches today's month. Always verify the exact publication YEAR (${currentYear}) on every source before drafting.
-- NEVER invent internal URLs. Every single inline link and ctaLink MUST appear verbatim in the provided catalog.`;
+- NEVER invent internal URLs. Every single inline link and ctaLink MUST appear verbatim in the provided catalog.
+
+Internal Linking & CTA Selection Rules (CRITICAL — Follow This Specificity Hierarchy):
+1. Pick the MOST SPECIFIC exact-match destination for ctaLink — never default to a loosely related Collection or generic roundup when a sharper hub fits:
+   a) Story focuses on a specific book (release, award win, screen adaptation, review) → ctaLink MUST be /book/<slug>/ if that book is in LIVE BOOK SLUGS.
+   b) Story focuses on a specific author or narrator (casting, career news, multi-book deal, narration craft) → ctaLink MUST be /author/<slug>/ or /narrator/<slug>/ if they appear in our qualifying slugs.
+   c) Story focuses on a specific subgenre, theme, or trope (e.g. vampires, witches, gothic, folk horror, steampunk, cozy crime, LitRPG, space opera) → Check BOTH CURATED COLLECTIONS (/collections/<slug>/) AND MAJOR GENRE HUBS (/genre/<slug>/) for an EXACT topical match:
+      - If a Curated Collection matches the exact subgenre (e.g. /collections/litrpg-gamelit/ for LitRPG, /collections/cozy-fantasy/ for cozy fantasy), use that Collection as ctaLink.
+      - If NO dedicated Collection matches the exact subgenre, ALWAYS choose the exact matching Major Genre Hub as ctaLink (e.g. /genre/vampires/ for a vampire story, /genre/witches/ for a witch story, /genre/gothic/ for gothic fiction) rather than stretching to an adjacent collection like /collections/dark-academia/. Weave the adjacent Collection in as a secondary inline link inside the paragraph instead!
+   d) Story focuses on subscription deals, Audible credits, or Spotify hourly limits → ctaLink should point to the exact matching Journal guide (/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/, /journal/spotify-vs-audible-for-40-hour-audiobooks/, or /journal/the-single-credit-survival-kit-audiobooks-that-last-an-entire-month/).
+   e) Broad catch-all hubs (/collections/best-long-books-2026/, /collections/longest-ever/, /narrators/leaderboard/, /long-book-finder/) → ONLY use as ctaLink when the story itself is genuinely broad (e.g. year-end best-of meta-lists, industry-wide market stats, general narrator industry trends).
+2. Spread internal link equity cleanly: check RECENTLY USED CTAs and avoid repeating the same broad fallback hub across back-to-back stories whenever a sharper book, author, narrator, genre, or journal page matches the story.
+3. Inline Paragraph Links (2–4 natural links per story):
+   - Link every featured book, author, and narrator mentioned in the paragraph if they exist in our catalog.
+   - Pair your primary ctaLink with 1 complementary topical hub inline (e.g. linking /collections/dark-academia/ or /genre/gothic/ inside a vampire story whose CTA points to /genre/vampires/) so readers and crawlers discover multiple layers of our archive.
+   - Never link the same URL twice inside the same paragraph.`;
 
     const prompt = `Today's exact date (UK) is ${today} (Year: ${currentYear}).
 CRITICAL FRESHNESS RULE: Every story you draft MUST be backed by a genuine news event, announcement, deal, or release published between ${minSourceDate} and ${today} (${currentYear}).
@@ -297,9 +312,9 @@ STRICT OUTPUT SCHEMA (return pure JSON only, no commentary outside JSON):
       "categoryTag": "NEW RELEASE" | "SCREEN ADAPTATION" | "STAGE & SCREEN" | "INDUSTRY SHIFT" | "AWARDS RESULT" | "AWARDS WATCH" | "AUDIO TECH" | "AUDIO NEWS" | "CREDIT HACK" | "SERIES FINALE" | "SERIES SPOTLIGHT" | "CURATOR SPOTLIGHT" | "UPCOMING FINALE",
       "headline": "Tantalising, listener-first headline keeping the key SEO name/topic (6-13 words; question or gentle intrigue welcome, never dry press-release copy)",
       "subHeadline": "Warm, intriguing 1-sentence standfirst with concrete listener stakes (10-18 words).",
-      "paragraph": "80-120 words in warm, lively British book-club voice talking to marathon listeners, with 1-4 natural inline Markdown links [text](/exact-url/) strictly from the catalog below. No italics/bold markdown, no corporate trade jargon.",
-      "ctaText": "Descriptive internal link label ending with →",
-      "ctaLink": "/exact-url-from-catalog/",
+      "paragraph": "80-120 words in warm, lively British book-club voice talking to marathon listeners, with 2-4 natural, distinct inline Markdown links [text](/exact-url/) strictly from the catalog below (linking mentioned books, authors, narrators, plus a complementary genre/collection hub). No italics/bold markdown, no corporate trade jargon.",
+      "ctaText": "Descriptive internal link label matching the exact ctaLink destination and ending with →",
+      "ctaLink": "/most-specific-exact-match-url-from-catalog/",
       "sources": ["https://verified-news-source-url/..."]
     }
   ],
