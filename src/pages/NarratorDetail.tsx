@@ -509,8 +509,11 @@ export const NarratorDetail = () => {
             .filter((b): b is Book => Boolean(b))
         : narrator.books.slice(0, 3);
 
-    const pageTitle = `${narrator.name} Long Audiobooks & Narrations`;
-    const seoDescription = `${plainHeroBio} Explore ${narrator.bookCount} epic audiobooks narrated by ${narrator.name} totaling over ${roundedTotalHours} hours.`;
+    const pageTitle = `${narrator.name} Best Long Audiobooks (${roundedTotalHours}+ Hours) | TLBC`;
+    const leadDesc = `${narrator.name}'s ${narrator.bookCount} best long audiobooks (${roundedTotalHours}+ hours), including ${longestBook.title}. Listen to audio previews, Soundchecks & credit picks.`;
+    const seoDescription = leadDesc.length <= 160
+        ? leadDesc
+        : `${narrator.name}'s ${narrator.bookCount} best long audiobooks (${roundedTotalHours}+ hours). Listen to audio previews, Narrator Soundchecks & top Audible credit picks.`;
     const canonicalUrl = `https://thelongbookclub.com/narrator/${narrator.slug}/`;
 
     const scrollToContent = () => {
@@ -529,35 +532,47 @@ export const NarratorDetail = () => {
 
     const schemaData = JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: pageTitle,
-        description: seoDescription,
-        url: canonicalUrl,
-        about: {
-            '@type': 'Person',
-            name: narrator.name,
-            description: `${plainHeroBio} ${vocalSummary}`,
-            award: earnedBadges.map(b => `The Long Book Club ${b.name} Award`),
-            knowsAbout: [...topGenres, ...vocalKeywords.map(k => k.replace(/,/g, ''))],
-            ...(referenceUrl ? { sameAs: [referenceUrl] } : {})
-        },
-        mainEntity: {
-            '@type': 'ItemList',
-            numberOfItems: narrator.bookCount,
-            itemListElement: narrator.books.map((b, index) => ({
-                '@type': 'ListItem',
-                position: index + 1,
-                item: {
-                    '@type': 'Audiobook',
-                    name: b.title,
-                    readBy: {
-                        '@type': 'Person',
-                        name: narrator.name
-                    },
-                    url: `https://thelongbookclub.com/book/${b.slug || b.id}/`
+        '@graph': [
+            {
+                '@type': 'ProfilePage',
+                name: pageTitle,
+                description: seoDescription,
+                url: canonicalUrl,
+                mainEntity: {
+                    '@type': 'Person',
+                    name: narrator.name,
+                    description: `${plainHeroBio} ${vocalSummary}`.trim(),
+                    award: earnedBadges.map(b => `The Long Book Club ${b.name} Award`),
+                    knowsAbout: [...topGenres, ...vocalKeywords.map(k => k.replace(/,/g, ''))],
+                    ...(referenceUrl ? { sameAs: [referenceUrl] } : {})
+                },
+                hasPart: {
+                    '@type': 'ItemList',
+                    numberOfItems: narrator.bookCount,
+                    itemListElement: narrator.books.map((b, index) => ({
+                        '@type': 'ListItem',
+                        position: index + 1,
+                        item: {
+                            '@type': 'Audiobook',
+                            name: b.title,
+                            readBy: {
+                                '@type': 'Person',
+                                name: narrator.name
+                            },
+                            url: `https://thelongbookclub.com/book/${b.slug || b.id}/`
+                        }
+                    }))
                 }
-            }))
-        }
+            },
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://thelongbookclub.com/' },
+                    { '@type': 'ListItem', position: 2, name: 'Narrators', item: 'https://thelongbookclub.com/narrators/' },
+                    { '@type': 'ListItem', position: 3, name: narrator.name, item: canonicalUrl }
+                ]
+            }
+        ]
     });
 
     const cardHeaderStyle: React.CSSProperties = {

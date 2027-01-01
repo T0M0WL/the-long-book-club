@@ -158,6 +158,91 @@ function convertLengthToIso8601(lengthStr) {
     return iso === 'PT' ? null : iso;
 }
 
+/**
+ * Safely parses a static exported TypeScript array literal (e.g. genreData, collections).
+ */
+function parseExportedTsArray(fileContent, exportName) {
+    if (!fileContent) return [];
+    const marker = new RegExp(`export\\s+const\\s+${exportName}\\b[^=]*=\\s*\\[`);
+    const match = marker.exec(fileContent);
+    if (!match) return [];
+    const startIdx = match.index + match[0].length - 1;
+    if (startIdx === -1) return [];
+
+    let depth = 0;
+    let inString = null;
+    let escaped = false;
+    let endIdx = -1;
+    for (let i = startIdx; i < fileContent.length; i++) {
+        const ch = fileContent[i];
+        if (inString) {
+            if (escaped) {
+                escaped = false;
+            } else if (ch === '\\') {
+                escaped = true;
+            } else if (ch === inString) {
+                inString = null;
+            }
+            continue;
+        }
+        if (ch === "'" || ch === '"' || ch === '`') {
+            inString = ch;
+        } else if (ch === '[') {
+            depth++;
+        } else if (ch === ']') {
+            depth--;
+            if (depth === 0) {
+                endIdx = i;
+                break;
+            }
+        }
+    }
+    if (endIdx === -1) return [];
+    try {
+        const arrLiteral = fileContent.slice(startIdx, endIdx + 1);
+        return new Function(`return (${arrLiteral})`)();
+    } catch (e) {
+        console.warn(`⚠️ Failed to parse ${exportName}:`, e.message);
+        return [];
+    }
+}
+
+function stripMarkdownForSchema(text) {
+    if (!text) return '';
+    return text
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\*([^*]+)\*/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function buildFaqSchemaNode(faqs) {
+    if (!Array.isArray(faqs) || faqs.length === 0) return null;
+    return {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map(item => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: stripMarkdownForSchema(item.answer)
+            }
+        }))
+    };
+}
+
+function buildFaqSectionHtml(faqs, heading = 'Frequently Asked Questions') {
+    if (!Array.isArray(faqs) || faqs.length === 0) return '';
+    const itemsHtml = faqs.map(item => `
+        <details open>
+            <summary><strong>${escapeHtml(item.question)}</strong></summary>
+            <p>${formatRichTextHtml(item.answer)}</p>
+        </details>
+    `).join('');
+    return `<section class="curator-faq" style="margin-top: 2rem;"><h2>${escapeHtml(heading)}</h2>${itemsHtml}</section>`;
+}
+
 async function prerender() {
     console.log('🚀 Starting "Thick" Prerender for SEO Restoration...');
 
@@ -192,14 +277,14 @@ async function prerender() {
     // 2. Parse Genre Data into a Map
     const genreMetaMap = new Map();
     if (genreDataContent) {
-        const gBlocks = genreDataContent.split(/^\s*\{/gm).slice(1);
-        for (const block of gBlocks) {
-            const cleanBlock = block.split(/^\s*\}/gm)[0];
-            const genre = extractField(cleanBlock, 'genre');
-            if (genre) {
-                genreMetaMap.set(genre, {
-                    metaTitle: extractField(cleanBlock, 'metaTitle'),
-                    intro: extractField(cleanBlock, 'intro')
+        const parsedGenres = parseExportedTsArray(genreDataContent, 'genreData');
+        for (const item of parsedGenres) {
+            if (item && item.genre) {
+                genreMetaMap.set(item.genre, {
+                    metaTitle: item.metaTitle,
+                    metaDescription: item.metaDescription,
+                    intro: item.intro,
+                    faqs: Array.isArray(item.faqs) ? item.faqs : []
                 });
             }
         }
@@ -458,6 +543,8 @@ async function prerender() {
             if (!slug) continue;
 
             const title = extractField(cleanBlock, 'title');
+            const customMetaTitle = extractField(cleanBlock, 'metaTitle');
+            const customMetaDesc = extractField(cleanBlock, 'metaDescription');
             const excerpt = extractField(cleanBlock, 'excerpt');
             const fullContent = extractField(cleanBlock, 'content', false);
             const author = extractField(cleanBlock, 'author') || 'The Long Book Club';
@@ -467,6 +554,8 @@ async function prerender() {
 
             const absoluteUrl = BASE_URL + '/journal/' + slug + '/';
             const absoluteCoverUrl = coverUrl.startsWith('http') ? coverUrl : BASE_URL + coverUrl;
+            const seoTitle = customMetaTitle || (title.length <= 42 ? `${title} | The Long Book Club` : `${title} | TLBC`);
+            const seoDesc = customMetaDesc || excerpt;
 
             const formatJournalBlock = (rawBlock) => {
                 const trimmed = rawBlock.trim();
@@ -530,49 +619,61 @@ async function prerender() {
             `;
 
             let html = template;
-            html = html.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)} | The Long Book Club Journal</title>`);
-            html = html.replace(/<meta name="description" content="[^"]+" \/>/, `<meta name="description" content="${escapeHtml(excerpt)}" />`);
+            html = html.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(seoTitle)}</title>`);
+            html = html.replace(/<meta name="description" content="[^"]+" \/>/, `<meta name="description" content="${escapeHtml(seoDesc)}" />`);
             
             // OG & Canonical tags
-            html = html.replace(/<meta property="og:title" content="[^"]+" \/>/, `<meta property="og:title" content="${escapeHtml(title)}" />`);
-            html = html.replace(/<meta property="og:description" content="[^"]+" \/>/, `<meta property="og:description" content="${escapeHtml(excerpt)}" />`);
+            html = html.replace(/<meta property="og:title" content="[^"]+" \/>/, `<meta property="og:title" content="${escapeHtml(seoTitle)}" />`);
+            html = html.replace(/<meta property="og:description" content="[^"]+" \/>/, `<meta property="og:description" content="${escapeHtml(seoDesc)}" />`);
             html = html.replace(/<meta property="og:image" content="[^"]+" \/>/, `<meta property="og:image" content="${absoluteCoverUrl}" />`);
             html = html.replace(/<meta property="og:url" content="[^"]+" \/>/, `<meta property="og:url" content="${absoluteUrl}" />`);
             html = html.replace(/<meta property="og:type" content="[^"]+" \/>/, `<meta property="og:type" content="article" />`);
             html = html.replace(/<link rel="canonical" href="[^"]+" \/>/, `<link rel="canonical" href="${absoluteUrl}" />`);
 
             // Twitter Card tags
-            html = html.replace(/<meta name="twitter:title" content="[^"]+" \/>/, `<meta name="twitter:title" content="${escapeHtml(title)}" />`);
-            html = html.replace(/<meta name="twitter:description" content="[^"]+" \/>/, `<meta name="twitter:description" content="${escapeHtml(excerpt)}" />`);
+            html = html.replace(/<meta name="twitter:title" content="[^"]+" \/>/, `<meta name="twitter:title" content="${escapeHtml(seoTitle)}" />`);
+            html = html.replace(/<meta name="twitter:description" content="[^"]+" \/>/, `<meta name="twitter:description" content="${escapeHtml(seoDesc)}" />`);
             html = html.replace(/<meta name="twitter:image" content="[^"]+" \/>/, `<meta name="twitter:image" content="${absoluteCoverUrl}" />`);
 
-            // Article published time + BlogPosting JSON-LD (Google Discover & Rich Results)
+            // Article published time + BlogPosting + BreadcrumbList JSON-LD
             const journalJsonLd = {
                 "@context": "https://schema.org",
-                "@type": "BlogPosting",
-                "headline": title,
-                "description": excerpt,
-                "image": [absoluteCoverUrl],
-                "datePublished": date,
-                "dateModified": updatedDate,
-                "author": {
-                    "@type": "Organization",
-                    "name": author,
-                    "url": BASE_URL
-                },
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "The Long Book Club",
-                    "url": BASE_URL,
-                    "logo": {
-                        "@type": "ImageObject",
-                        "url": `${BASE_URL}/assets/social-share-2.jpg`
+                "@graph": [
+                    {
+                        "@type": "BlogPosting",
+                        "headline": title,
+                        "description": seoDesc,
+                        "image": [absoluteCoverUrl],
+                        "datePublished": date,
+                        "dateModified": updatedDate,
+                        "author": {
+                            "@type": "Organization",
+                            "name": author,
+                            "url": BASE_URL
+                        },
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "The Long Book Club",
+                            "url": BASE_URL,
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": `${BASE_URL}/assets/social-share-2.jpg`
+                            }
+                        },
+                        "mainEntityOfPage": {
+                            "@type": "WebPage",
+                            "@id": absoluteUrl
+                        }
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
+                            { "@type": "ListItem", "position": 2, "name": "Journal", "item": `${BASE_URL}/journal/` },
+                            { "@type": "ListItem", "position": 3, "name": title, "item": absoluteUrl }
+                        ]
                     }
-                },
-                "mainEntityOfPage": {
-                    "@type": "WebPage",
-                    "@id": absoluteUrl
-                }
+                ]
             };
             const articleMetaAndSchema = `${date ? `  <meta property="article:published_time" content="${escapeHtml(date)}" />\n` : ''}  <script type="application/ld+json">${JSON.stringify(journalJsonLd)}</script>\n</head>`;
             html = html.replace('</head>', articleMetaAndSchema);
@@ -744,6 +845,10 @@ async function prerender() {
         }
         booksListHtml += '</ul>';
 
+        const genreSeoDesc = meta.metaDescription || meta.intro;
+        const genreFaqHtml = buildFaqSectionHtml(meta.faqs, `${genreName} Audiobook FAQs`);
+        const genreFaqSchema = buildFaqSchemaNode(meta.faqs);
+
         const bodyContent = `
             <div id="no-js-content" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: sans-serif;">
                 <h1>Best Long ${escapeHtml(genreName)} Audiobooks</h1>
@@ -752,46 +857,59 @@ async function prerender() {
                 <hr />
                 <h2>All TLBC ${escapeHtml(genreName)} Audiobooks</h2>
                 ${booksListHtml}
+                ${genreFaqHtml}
             </div>
         `;
 
         let html = template;
         html = html.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(meta.metaTitle)}</title>`);
-        html = html.replace(/<meta name="description" content="[^"]+" \/>/, `<meta name="description" content="${escapeHtml(meta.intro)}" />`);
+        html = html.replace(/<meta name="description" content="[^"]+" \/>/, `<meta name="description" content="${escapeHtml(genreSeoDesc)}" />`);
         
         const absoluteUrl = BASE_URL + '/genre/' + slug + '/';
         const absoluteCoverUrl = BASE_URL + '/assets/social-share-2.jpg';
         // OG & Canonical tags
         html = html.replace(/<meta property="og:title" content="[^"]+" \/>/, `<meta property="og:title" content="${escapeHtml(meta.metaTitle)}" />`);
-        html = html.replace(/<meta property="og:description" content="[^"]+" \/>/, `<meta property="og:description" content="${escapeHtml(meta.intro)}" />`);
+        html = html.replace(/<meta property="og:description" content="[^"]+" \/>/, `<meta property="og:description" content="${escapeHtml(genreSeoDesc)}" />`);
         html = html.replace(/<meta property="og:image" content="[^"]+" \/>/, `<meta property="og:image" content="${absoluteCoverUrl}" />`);
         html = html.replace(/<meta property="og:url" content="[^"]+" \/>/, `<meta property="og:url" content="${absoluteUrl}" />`);
         html = html.replace(/<link rel="canonical" href="[^"]+" \/>/, `<link rel="canonical" href="${absoluteUrl}" />`);
 
         const genreJsonLd = {
             '@context': 'https://schema.org',
-            '@type': 'CollectionPage',
-            name: meta.metaTitle,
-            description: meta.intro,
-            url: absoluteUrl,
-            about: {
-                '@type': 'Thing',
-                name: `${genreName} Audiobooks`
-            },
-            mainEntity: {
-                '@type': 'ItemList',
-                numberOfItems: booksInGenre.length,
-                itemListElement: sortedGenreBooks.slice(0, 50).map((b, idx) => ({
-                    '@type': 'ListItem',
-                    position: idx + 1,
-                    item: {
-                        '@type': 'Audiobook',
-                        name: b.title,
-                        author: { '@type': 'Person', name: b.author },
-                        url: `${BASE_URL}/book/${b.slug}/`
+            '@graph': [
+                {
+                    '@type': 'CollectionPage',
+                    name: meta.metaTitle,
+                    description: genreSeoDesc,
+                    url: absoluteUrl,
+                    about: {
+                        '@type': 'Thing',
+                        name: `${genreName} Audiobooks`
+                    },
+                    mainEntity: {
+                        '@type': 'ItemList',
+                        numberOfItems: booksInGenre.length,
+                        itemListElement: sortedGenreBooks.slice(0, 50).map((b, idx) => ({
+                            '@type': 'ListItem',
+                            position: idx + 1,
+                            item: {
+                                '@type': 'Audiobook',
+                                name: b.title,
+                                author: { '@type': 'Person', name: b.author },
+                                url: `${BASE_URL}/book/${b.slug}/`
+                            }
+                        }))
                     }
-                }))
-            }
+                },
+                {
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+                        { '@type': 'ListItem', position: 2, name: `${genreName} Audiobooks`, item: absoluteUrl }
+                    ]
+                },
+                ...(genreFaqSchema ? [genreFaqSchema] : [])
+            ]
         };
         const ldScript = `<script type="application/ld+json">${JSON.stringify(genreJsonLd)}</script>`;
         html = html.replace('</head>', `${ldScript}\n</head>`);
@@ -1401,10 +1519,14 @@ async function prerender() {
         const slug = narrator.slug;
         const prof = narratorProfilesMap.get(slug);
         const roundedHours = Math.floor(narrator.totalHours);
-        const metaTitle = `${narrator.name} Long Audiobooks & Narrations | The Long Book Club`;
-        const metaDesc = prof?.heroBioPlain
-            ? `${prof.heroBioPlain} Explore ${narrator.books.length} epic audiobooks narrated by ${narrator.name} totaling over ${roundedHours} hours.`
-            : `Explore epic audiobooks narrated by ${narrator.name}. Discover ${narrator.books.length} immersive long listens totaling over ${roundedHours} hours of voice narration with verified soundchecks.`;
+        const longestBook = narrator.books[0];
+        const metaTitle = `${narrator.name} Best Long Audiobooks (${roundedHours}+ Hours) | TLBC`;
+        const leadDesc = longestBook
+            ? `${narrator.name}'s ${narrator.books.length} best long audiobooks (${roundedHours}+ hours), including ${longestBook.title}. Listen to audio previews, Soundchecks & credit picks.`
+            : `${narrator.name}'s ${narrator.books.length} best long audiobooks (${roundedHours}+ hours). Listen to audio previews, Narrator Soundchecks & top Audible credit picks.`;
+        const metaDesc = leadDesc.length <= 160
+            ? leadDesc
+            : `${narrator.name}'s ${narrator.books.length} best long audiobooks (${roundedHours}+ hours). Listen to audio previews, Narrator Soundchecks & top Audible credit picks.`;
 
         let booksListHtml = '<ul>';
         for (const b of narrator.books) {
@@ -1421,7 +1543,6 @@ async function prerender() {
             ? formatRichTextHtml(prof.heroBioRaw)
             : `<p>Masterful voice performances by ${escapeHtml(narrator.name)}. Experience marathon listening journeys brought to life with world-class vocal pacing, distinct character voices, and stamina.</p>`;
 
-        const longestBook = narrator.books[0];
         const longestHtml = longestBook
             ? `<p><strong>Longest Continuous Performance:</strong> <a href="/book/${longestBook.slug}/">${escapeHtml(longestBook.title)}</a> by ${escapeHtml(longestBook.author)} (${escapeHtml(longestBook.length)})</p>`
             : '';
@@ -1453,30 +1574,42 @@ async function prerender() {
 
         const jsonLd = {
             '@context': 'https://schema.org',
-            '@type': 'CollectionPage',
-            name: metaTitle,
-            description: metaDesc,
-            url: absoluteUrl,
-            about: {
-                '@type': 'Person',
-                name: narrator.name,
-                ...(prof?.heroBioPlain ? { description: `${prof.heroBioPlain} ${prof.vocalSummary || ''}`.trim() } : {}),
-                ...(prof?.referenceUrl ? { sameAs: [prof.referenceUrl] } : {})
-            },
-            mainEntity: {
-                '@type': 'ItemList',
-                numberOfItems: narrator.books.length,
-                itemListElement: narrator.books.map((b, idx) => ({
-                    '@type': 'ListItem',
-                    position: idx + 1,
-                    item: {
-                        '@type': 'Audiobook',
-                        name: b.title,
-                        readBy: { '@type': 'Person', name: narrator.name },
-                        url: `${BASE_URL}/book/${b.slug}/`
+            '@graph': [
+                {
+                    '@type': 'ProfilePage',
+                    name: metaTitle,
+                    description: metaDesc,
+                    url: absoluteUrl,
+                    mainEntity: {
+                        '@type': 'Person',
+                        name: narrator.name,
+                        ...(prof?.heroBioPlain ? { description: `${prof.heroBioPlain} ${prof.vocalSummary || ''}`.trim() } : {}),
+                        ...(prof?.referenceUrl ? { sameAs: [prof.referenceUrl] } : {})
+                    },
+                    hasPart: {
+                        '@type': 'ItemList',
+                        numberOfItems: narrator.books.length,
+                        itemListElement: narrator.books.map((b, idx) => ({
+                            '@type': 'ListItem',
+                            position: idx + 1,
+                            item: {
+                                '@type': 'Audiobook',
+                                name: b.title,
+                                readBy: { '@type': 'Person', name: narrator.name },
+                                url: `${BASE_URL}/book/${b.slug}/`
+                            }
+                        }))
                     }
-                }))
-            }
+                },
+                {
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+                        { '@type': 'ListItem', position: 2, name: 'Narrators', item: `${BASE_URL}/narrators/` },
+                        { '@type': 'ListItem', position: 3, name: narrator.name, item: absoluteUrl }
+                    ]
+                }
+            ]
         };
 
         let html = template;
@@ -1499,33 +1632,37 @@ async function prerender() {
     
     // --- Collection Detail Prerendering (Enriched) ---
     if (collectionsContent) {
-        const cBlocks = extractAllBlocks(collectionsContent);
+        const parsedCollections = parseExportedTsArray(collectionsContent, 'collections');
         let cdCount = 0;
-        for (const block of cBlocks) {
-            const slug = extractField(block, 'slug');
+        for (const col of parsedCollections) {
+            const slug = col?.slug;
             if (!slug) continue;
 
-            const title = extractField(block, 'title');
-            const cardOverview = extractField(block, 'cardOverview');
-            const heroSubtitle = extractField(block, 'heroSubtitle');
-            const editorialHeading = extractField(block, 'editorialHeading');
-            const editorialIntro = extractField(block, 'editorialIntro', false);
-            const editorialBody = extractArray(block, 'editorialBody');
-            const desc = extractField(block, 'description');
-            const coverUrl = extractField(block, 'coverUrl') || '/assets/social-share-2.jpg';
+            const title = col.title || '';
+            const cardOverview = col.cardOverview || '';
+            const heroSubtitle = col.heroSubtitle || '';
+            const editorialHeading = col.editorialHeading || '';
+            const editorialIntro = col.editorialIntro || '';
+            const editorialBody = Array.isArray(col.editorialBody) ? col.editorialBody : [];
+            const desc = col.description || '';
+            const coverUrl = col.coverUrl || '/assets/social-share-2.jpg';
+            const faqs = Array.isArray(col.faqs) ? col.faqs : [];
 
             const absoluteUrl = BASE_URL + '/collections/' + slug + '/';
             const absoluteCoverUrl = coverUrl.startsWith('http') ? coverUrl : BASE_URL + coverUrl;
             const effectiveSubtitle = heroSubtitle || desc || '';
-            const seoDescription = heroSubtitle || cardOverview || desc || '';
+            const seoTitle = col.metaTitle || (title.length <= 42 ? `${title} | The Long Book Club` : `${title} | TLBC`);
+            const seoDescription = col.metaDescription || heroSubtitle || cardOverview || desc || '';
 
-            const bookIds = extractArray(block, 'bookIds');
+            const bookIds = Array.isArray(col.bookIds) ? col.bookIds : [];
+            const resolvedBooks = [];
             
             // Build the list of books for injection
             let bookListHtml = '<ul>';
             for (const id of bookIds) {
                 const book = allBooks.find(b => b.id === id);
                 if (book) {
+                    resolvedBooks.push(book);
                     let snippetTitle = book.teaserTitle ? `<h4>${escapeHtml(book.teaserTitle)}</h4>` : '';
                     let snippetText = book.teaser || book.cardOverview || book.description || '';
                     if (slug === 'hard-magic-systems' && book.id === '107') {
@@ -1556,6 +1693,9 @@ async function prerender() {
                 </div>
             ` : '';
 
+            const faqHtml = buildFaqSectionHtml(faqs, 'Collection Quick Answers & FAQs');
+            const faqSchema = buildFaqSchemaNode(faqs);
+
             const bodyContent = `
                 <div id="no-js-content" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: sans-serif;">
                     <h1>${escapeHtml(title)}</h1>
@@ -1564,24 +1704,61 @@ async function prerender() {
                     <hr />
                     <h2>Books in this Collection</h2>
                     ${bookListHtml}
+                    ${faqHtml}
                 </div>
             `;
 
+            const collectionJsonLd = {
+                '@context': 'https://schema.org',
+                '@graph': [
+                    {
+                        '@type': 'CollectionPage',
+                        name: seoTitle,
+                        description: seoDescription,
+                        url: absoluteUrl,
+                        mainEntity: {
+                            '@type': 'ItemList',
+                            numberOfItems: resolvedBooks.length,
+                            itemListElement: resolvedBooks.map((b, idx) => ({
+                                '@type': 'ListItem',
+                                position: idx + 1,
+                                item: {
+                                    '@type': 'Audiobook',
+                                    name: b.title,
+                                    author: { '@type': 'Person', name: b.author },
+                                    url: `${BASE_URL}/book/${b.slug}/`
+                                }
+                            }))
+                        }
+                    },
+                    {
+                        '@type': 'BreadcrumbList',
+                        itemListElement: [
+                            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+                            { '@type': 'ListItem', position: 2, name: 'Collections', item: `${BASE_URL}/collections/` },
+                            { '@type': 'ListItem', position: 3, name: title, item: absoluteUrl }
+                        ]
+                    },
+                    ...(faqSchema ? [faqSchema] : [])
+                ]
+            };
+
             let html = template;
-            html = html.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)} | The Long Book Club Collections</title>`);
+            html = html.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(seoTitle)}</title>`);
             html = html.replace(/<meta name="description" content="[^"]+" \/>/, `<meta name="description" content="${escapeHtml(seoDescription)}" />`);
             // OG tags
-            html = html.replace(/<meta property="og:title" content="[^"]+" \/>/, `<meta property="og:title" content="${escapeHtml(title)}" />`);
+            html = html.replace(/<meta property="og:title" content="[^"]+" \/>/, `<meta property="og:title" content="${escapeHtml(seoTitle)}" />`);
             html = html.replace(/<meta property="og:description" content="[^"]+" \/>/, `<meta property="og:description" content="${escapeHtml(seoDescription)}" />`);
             html = html.replace(/<meta property="og:image" content="[^"]+" \/>/, `<meta property="og:image" content="${absoluteCoverUrl}" />`);
             html = html.replace(/<meta property="og:url" content="[^"]+" \/>/, `<meta property="og:url" content="${absoluteUrl}" />`);
             html = html.replace(/<link rel="canonical" href="[^"]+" \/>/, `<link rel="canonical" href="${absoluteUrl}" />`);
 
             // Twitter Card tags
-            html = html.replace(/<meta name="twitter:title" content="[^"]+" \/>/, `<meta name="twitter:title" content="${escapeHtml(title)}" />`);
+            html = html.replace(/<meta name="twitter:title" content="[^"]+" \/>/, `<meta name="twitter:title" content="${escapeHtml(seoTitle)}" />`);
             html = html.replace(/<meta name="twitter:description" content="[^"]+" \/>/, `<meta name="twitter:description" content="${escapeHtml(seoDescription)}" />`);
             html = html.replace(/<meta name="twitter:image" content="[^"]+" \/>/, `<meta name="twitter:image" content="${absoluteCoverUrl}" />`);
 
+            html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(collectionJsonLd)}</script>\n</head>`);
             html = html.replace('<!-- SEO_CONTENT_HOLDER -->', bodyContent);
             
             const outDir = path.join(DIST_DIR, 'collections', slug);

@@ -1,7 +1,14 @@
+export interface GenreFaq {
+    question: string;
+    answer: string;
+}
+
 export interface GenreMeta {
     genre: string;
     metaTitle: string;
+    metaDescription?: string;
     intro: string;
+    faqs?: GenreFaq[];
 }
 
 export const genreData: GenreMeta[] = [
@@ -97,8 +104,27 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "LitRPG",
-        "metaTitle": "Best Long LitRPG Audiobooks (10+ Hours) | The Long Book Club",
-        "intro": "Stat screens, dungeon crawls, and zero-to-godhood progression. Discover the best long LitRPG audiobooks that combine the depth of epic fantasy with the addictive leveling mechanics of video games."
+        "metaTitle": "Best Long LitRPG Audiobooks (2027 · 10+ Hours) | TLBC",
+        "metaDescription": "Explore 100+ of the best long LitRPG audiobooks (10 to 61+ hours). Verified Narrator Soundchecks, audio previews, and top Audible credit picks for 2027.",
+        "intro": "Stat screens, dungeon crawls, and zero-to-godhood progression. Discover the best long LitRPG audiobooks that combine the depth of epic fantasy with the addictive leveling mechanics of video games.",
+        "faqs": [
+            {
+                "question": "What is the best LitRPG audiobook for beginners?",
+                "answer": "Start with Matt Dinniman’s [Dungeon Crawler Carl](/book/dungeon-crawler-carl-matt-dinniman/) (13h 31m, performed by Jeff Hays) for razor-sharp dark comedy and cinema-grade vocal work, or Shirtaloon’s [He Who Fights with Monsters](/book/he-who-fights-with-monsters-shirtaloon-travis-deverell/) (28h 54m) for a massive, banter-driven portal epic."
+            },
+            {
+                "question": "Which LitRPG audiobooks give the most hours for 1 Audible credit?",
+                "answer": "For sheer runtime per credit, [The Wandering Inn: Book 2](/book/the-wandering-inn-book-2-pirateaba/) clocks in at 61 hours and 4 minutes (following Book 1’s 43h 10m), while RinoZ’s [Chrysalis, Books 1-3 Box Set](/book/chrysalis-books-1-3-rinoz/) packs 54 hours and 41 minutes of Jeff Hays narration into a single credit."
+            },
+            {
+                "question": "Are the top LitRPG audiobooks on Spotify or Audible-exclusive?",
+                "answer": "Most flagship LitRPG series—including [Dungeon Crawler Carl](/book/dungeon-crawler-carl-matt-dinniman/), [He Who Fights with Monsters](/book/he-who-fights-with-monsters-shirtaloon-travis-deverell/), and [The Primal Hunter](/book/the-primal-hunter-zogarth/)—are Audible exclusives. Read our [Spotify vs. Audible 2027 guide](/journal/spotify-vs-audible-for-40-hour-audiobooks/) to see why single-credit ownership dominates this genre."
+            },
+            {
+                "question": "What is the difference between LitRPG and Progression Fantasy?",
+                "answer": "LitRPG stories feature explicit game systems (levels, stat sheets, skill prompts, and loot), whereas [Progression Fantasy](/genre/progression-fantasy/) and [Cultivation](/genre/cultivation/) focus on structured power growth and arcane mastery tiers without video-game menus."
+            }
+        ]
     },
     {
         "genre": "GameLit",
@@ -307,8 +333,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Progression Fantasy",
-        "metaTitle": "Best Long Progression Fantasy & Cultivation Audiobooks | TLBC",
-        "intro": "Measurable rank-ups, arcane mastery tiers, and zero-to-titan hero arcs without video-game menus. Explore the best long-form progression fantasy and cultivation audiobooks."
+        "metaTitle": "Best Long Progression Fantasy Audiobooks (2027) | TLBC",
+        "metaDescription": "Discover 65+ long progression fantasy audiobooks (10 to 54+ hours) with zero-to-titan power arcs, Narrator Soundchecks, and top Audible credit picks.",
+        "intro": "Measurable rank-ups, arcane mastery tiers, and zero-to-titan hero arcs without video-game menus. Explore the best long-form progression fantasy and cultivation audiobooks.",
+        "faqs": [
+            {
+                "question": "What is the best progression fantasy audiobook to start with?",
+                "answer": "Bryce O’Connor and Luke Chmilenko’s [Iron Prince](/book/iron-prince-bryce-oconnor-luke-chmilenko/) (33h 56m) is a fan-favourite combat-academy juggernaut, while Domagoj Kurmaić’s [Mother of Learning: Arc 1](/book/mother-of-learning-arc-1-domagoj-kurmaic/) hooks listeners with an ingenious magical time-loop mystery."
+            },
+            {
+                "question": "Which progression fantasy audiobooks offer the highest credit value?",
+                "answer": "RinoZ’s [Chrysalis, Books 1-3 Box Set](/book/chrysalis-books-1-3-rinoz/) tops the list at 54 hours and 41 minutes for one credit, followed by [Iron Prince](/book/iron-prince-bryce-oconnor-luke-chmilenko/) (33h 56m), [Fire and Song](/book/fire-and-song-bryce-oconnor-luke-chmilenko/) (32h 37m), and [He Who Fights with Monsters](/book/he-who-fights-with-monsters-shirtaloon-travis-deverell/) (28h 54m)."
+            },
+            {
+                "question": "How does Progression Fantasy compare to Cultivation and LitRPG?",
+                "answer": "Progression Fantasy is the umbrella genre for stories centred on measurable power growth. Explore [LitRPG](/genre/litrpg/) if you enjoy RPG stat screens and dungeon mechanics, or [Cultivation](/genre/cultivation/) for martial sects, qi refinement, and ascension tiers."
+            }
+        ]
     },
     {
         "genre": "Flintlock Fantasy",
@@ -327,8 +368,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Epic Fantasy",
-        "metaTitle": "Best Long Epic Fantasy Audiobooks (20+ Hours) | TLBC",
-        "intro": "Sprawling continents, ancient prophecies, and multi-volume world-building on a grand scale. Discover the longest, highest-value epic fantasy audiobooks worth every credit."
+        "metaTitle": "Best Long Epic Fantasy Audiobooks (2027 · 20+ Hr) | TLBC",
+        "metaDescription": "Discover nearly 100 of the best long epic fantasy audiobooks (20 to 65+ hours), from Brandon Sanderson to Robin Hobb, with Soundchecks and audio previews.",
+        "intro": "Sprawling continents, ancient prophecies, and multi-volume world-building on a grand scale. Discover the longest, highest-value epic fantasy audiobooks worth every credit.",
+        "faqs": [
+            {
+                "question": "What is the longest epic fantasy audiobook you can get for 1 Audible credit?",
+                "answer": "Edward W. Robertson’s [The Cycle of Arawn: The Complete Trilogy](/book/the-cycle-of-arawn-edward-w-robertson/) delivers 65 hours and 54 minutes on one credit, while Brandon Sanderson’s [Wind and Truth](/book/wind-and-truth-brandon-sanderson/) (62h 48m) and [Rhythm of War](/book/rhythm-of-war-brandon-sanderson/) (57h 26m) lead the modern single-volume giants."
+            },
+            {
+                "question": "What is the best epic fantasy audiobook series to start first?",
+                "answer": "For intricate rule-based worldbuilding, start with Brandon Sanderson’s [The Way of Kings](/book/the-way-of-kings-brandon-sanderson/) (or browse our [Hard Magic Systems](/collections/hard-magic-systems/) shelf). For razor-sharp character work and grim humour, try Joe Abercrombie’s [The Blade Itself](/book/the-blade-itself-joe-abercrombie/), narrated by Steven Pacey."
+            },
+            {
+                "question": "How long do typical epic fantasy audiobooks last on a daily commute?",
+                "answer": "Most epic fantasy audiobooks in our archive run between 25 and 60 hours. At one hour of commuting a day, a single 45-hour epic like [The Way of Kings](/book/the-way-of-kings-brandon-sanderson/) covers nine full working weeks on one Audible credit."
+            }
+        ]
     },
     {
         "genre": "Action",
@@ -357,8 +413,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Cultivation",
-        "metaTitle": "Best Long Cultivation & Xianxia Audiobooks | TLBC",
-        "intro": "Sacred arts, spirit cores, heavenly tribulations, and relentless ascensions from mortal disciple to cosmic sovereign. Explore our top long-form cultivation audiobooks."
+        "metaTitle": "Best Long Cultivation & Xianxia Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 50+ best long cultivation and Xianxia audiobooks (10 to 33+ hours). Martial sects, spirit cores, Narrator Soundchecks, and top 1-credit picks.",
+        "intro": "Sacred arts, spirit cores, heavenly tribulations, and relentless ascensions from mortal disciple to cosmic sovereign. Explore our top long-form cultivation audiobooks.",
+        "faqs": [
+            {
+                "question": "What are the best cultivation audiobooks for newcomers?",
+                "answer": "If you want heartwarming slice-of-life Xianxia, start with Casualfarmer’s [Beware of Chicken](/book/beware-of-chicken-casualfarmer/) (narrated by Travis Baldree). For high-stakes martial progression and epic combat, try [Iron Prince](/book/iron-prince-bryce-oconnor-luke-chmilenko/) (33h 56m) or [He Who Fights with Monsters](/book/he-who-fights-with-monsters-shirtaloon-travis-deverell/) (28h 54m)."
+            },
+            {
+                "question": "Which cultivation audiobooks give the longest runtime per credit?",
+                "answer": "[Iron Prince](/book/iron-prince-bryce-oconnor-luke-chmilenko/) leads at 33 hours and 56 minutes, closely followed by [He Who Fights with Monsters](/book/he-who-fights-with-monsters-shirtaloon-travis-deverell/) (28h 54m) and later volumes of [Defiance of the Fall](/book/defiance-of-the-fall-12-jf-brink-thefirstdefier/) running past 26 hours each."
+            },
+            {
+                "question": "Where can I find more progression and LitRPG marathons like these?",
+                "answer": "Browse our sister hubs for [Progression Fantasy](/genre/progression-fantasy/) and [LitRPG](/genre/litrpg/), or dive straight into our curated [LitRPG & GameLit Collection](/collections/litrpg-gamelit/)."
+            }
+        ]
     },
     {
         "genre": "Romance",
@@ -597,8 +668,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Pirates",
-        "metaTitle": "Best Long Pirate Audiobooks & High-Seas Epics | TLBC",
-        "intro": "Cutlass-flashing corsairs, living trading ships, daring sea heists, and rogue crews chasing fortune across treacherous waters. Set sail with our finest long pirate and swashbuckling audiobooks."
+        "metaTitle": "Best Long Pirate Audiobooks (2027 · 10+ Hours) | TLBC",
+        "metaDescription": "Set sail with the best long pirate and swashbuckling audiobooks (12 to 38+ hours), from Robin Hobb’s Liveship Traders to Shannon Chakraborty and Scott Lynch.",
+        "intro": "Cutlass-flashing corsairs, living trading ships, daring sea heists, and rogue crews chasing fortune across treacherous waters. Set sail with our finest long pirate and swashbuckling audiobooks.",
+        "faqs": [
+            {
+                "question": "What is the best pirate fantasy audiobook to start with?",
+                "answer": "Shannon Chakraborty’s [The Adventures of Amina al-Sirafi](/book/the-adventures-of-amina-al-sirafi-shannon-chakraborty/) (16h 59m) is a witty, swashbuckling Indian Ocean heist adventure, while Scott Lynch’s [Red Seas Under Red Skies](/book/red-seas-under-red-skies-scott-lynch/) (25h 34m) delivers high-stakes naval piracy with Michael Page’s unforgettable narration."
+            },
+            {
+                "question": "What is the longest pirate audiobook trilogy for Audible credit value?",
+                "answer": "Robin Hobb’s *Liveship Traders* trilogy delivers over 109 hours of living ships, sea serpents, and ruthless pirate kings across [Ship of Magic](/book/ship-of-magic-robin-hobb/) (35h 21m), [Mad Ship](/book/mad-ship-robin-hobb/) (35h 19m), and [Ship of Destiny](/book/ship-of-destiny-robin-hobb/) (38h 24m)."
+            },
+            {
+                "question": "Are there lighter or cozy pirate audiobooks over 10 hours?",
+                "answer": "Yes: Brandon Sanderson’s [Tress of the Emerald Sea](/book/tress-of-the-emerald-sea-brandon-sanderson/) (12h 31m) blends fairy-tale charm with spore-sea pirates, and Rebecca Thorne’s [A Pirate’s Life for Tea](/book/a-pirates-life-for-tea-rebecca-thorne/) (13h 04m) mixes cozy fantasy warmth with high-seas mischief."
+            }
+        ]
     },
     {
         "genre": "Postmodernism",
@@ -649,5 +735,25 @@ export const genreData: GenreMeta[] = [
         "genre": "Winter",
         "metaTitle": "Best Long Winter Audiobooks: Folklore, Noir & Fireside Epics | TLBC",
         "intro": "Snowbound Slavic fairytales, candlelit Victorian ghost stories, icy Nordic noir, and sweeping wartime winter romances. Settle into atmospheric 10-to-48-hour winter audiobooks built for dark December evenings and freezing January nights."
+    },
+    {
+        "genre": "Action & Adventure",
+        "metaTitle": "Best Long Action & Adventure Audiobooks (2027) | TLBC",
+        "metaDescription": "High-velocity action and adventure audiobooks (12 to 34 hours), from Pierce Brown’s Red Rising saga to Suzanne Collins, with Narrator Soundchecks.",
+        "intro": "Relentless orbital assaults, high-stakes arena survival, and kinetic page-turners built to sustain blockbuster tension past the 12-to-34-hour mark. Explore our best long action-adventure audiobooks with verified Narrator Soundchecks.",
+        "faqs": [
+            {
+                "question": "What is the best long action-adventure audiobook series to start with?",
+                "answer": "Pierce Brown’s *Red Rising* saga sets the benchmark for cinematic audio momentum—moving from [Golden Son](/book/golden-son-pierce-brown/) (19h 3m) and [Morning Star](/book/morning-star-pierce-brown/) (21h 50m) into the sprawling multi-POV war epics [Dark Age](/book/dark-age-pierce-brown/) (33h 58m) and [Light Bringer](/book/light-bringer-pierce-brown/) (30h 8m)."
+            },
+            {
+                "question": "Which standalone action-adventure audiobook works best as a faster 12-hour listen?",
+                "answer": "Suzanne Collins’s [Sunrise on the Reaping](/book/sunrise-on-the-reaping-suzanne-collins/) (12h 48m) delivers tense, propulsive arena survival and sharp political intrigue in a tight single-credit marathon."
+            },
+            {
+                "question": "Where can I find even more high-stakes action and expedition audiobooks?",
+                "answer": "Explore our wider [Action](/genre/action/) and [Adventure](/genre/adventure/) hubs, or pair explosive space warfare with our curated [Space Opera Collection](/collections/space-opera/)."
+            }
+        ]
     }
 ];

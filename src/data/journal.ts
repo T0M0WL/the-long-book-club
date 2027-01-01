@@ -2,6 +2,8 @@ export interface JournalPost {
     id: string;
     slug: string;
     title: string;
+    metaTitle?: string;
+    metaDescription?: string;
     date: string;
     updatedDate?: string;
     author: string;
@@ -290,8 +292,10 @@ Explore all twenty-six 10-to-48-hour recommendations, organised by mood, inside 
         id: '1795955400000',
         slug: 'spotify-vs-audible-for-40-hour-audiobooks',
         title: "Spotify vs. Audible: Which Is Actually Better for 40+ Hour Audiobooks?",
+        metaTitle: "Spotify vs. Audible (2027): Best for Long Audiobooks? | TLBC",
+        metaDescription: "2027 math: Spotify’s 15h–45h monthly caps vs. Audible’s 1-credit ownership. Real US & UK costs on 40–72h epics, Audible exclusives, and Unlimited Catalog.",
         date: '2026-11-29',
-        updatedDate: '2026-12-16',
+        updatedDate: '2027-01-01',
         author: 'The Long Book Club',
         coverUrl: '/assets/journal/spotify-vs-audible-long-books.jpg',
         excerpt: "Updated December 16, 2026: Spotify just launched a new 30-hour Audiobooks+ add-on (lifting caps to 45 hours/month), Family tiers, and a 10,000-title Unlimited Listening Catalog. Does it finally beat Audible for 40+ hour epics, or do add-on fees and exclusions still tip the scales? We break down the real math.",
@@ -1359,6 +1363,8 @@ Stop burning your credits on snacks. Start buying banquets.
     id: '1770309815102',
     slug: 'how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials',
     title: "How to Squeeze Every Drop of Value Out of Your Audible Credits (2027 US & UK Guide)",
+    metaTitle: "Maximize Audible Credits on Long Audiobooks (2027) | TLBC",
+    metaDescription: "2027 US & UK Audible credit playbook: annual plan math, cash-vs-credit rules, 2-for-1 sales, Whispersync stacking, pause rules, and 6 massive 42–126h listens.",
     date: '2026-02-05',
     updatedDate: '2027-01-01',
     author: "The Long Book Club",

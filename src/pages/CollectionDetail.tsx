@@ -10,6 +10,7 @@ import { getRoundedHours } from '../utils/formatLength';
 import { findAtlasNodeForCollection } from '../data/genreAtlas';
 import { GenreDnaStrip } from '../components/GenreDnaStrip';
 import { GoogleFavoritesLink } from '../components/GoogleFavoritesLink';
+import { CuratorFaq, buildFaqSchemaNode } from '../components/CuratorFaq';
 
 const BASE_WIDTH = 88;
 const BASE_HEIGHT = 63;
@@ -298,14 +299,55 @@ export const CollectionDetail = () => {
         </div>
     );
 
+    const seoTitle = collection.metaTitle
+        || (collection.title.length <= 42 ? `${collection.title} | The Long Book Club` : `${collection.title} | TLBC`);
+    const seoDescription = collection.metaDescription || collection.heroSubtitle || collection.cardOverview || collection.description || '';
+    const canonicalUrl = `https://thelongbookclub.com/collections/${collection.slug}/`;
+    const faqSchemaNode = buildFaqSchemaNode(collection.faqs);
+    const collectionSchema = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'CollectionPage',
+                name: seoTitle,
+                description: seoDescription,
+                url: canonicalUrl,
+                mainEntity: {
+                    '@type': 'ItemList',
+                    numberOfItems: collectionBooks.length,
+                    itemListElement: collectionBooks.map((b, index) => ({
+                        '@type': 'ListItem',
+                        position: index + 1,
+                        item: {
+                            '@type': 'Audiobook',
+                            name: b.title,
+                            author: { '@type': 'Person', name: b.author },
+                            url: `https://thelongbookclub.com/book/${b.slug || b.id}/`
+                        }
+                    }))
+                }
+            },
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://thelongbookclub.com/' },
+                    { '@type': 'ListItem', position: 2, name: 'Collections', item: 'https://thelongbookclub.com/collections/' },
+                    { '@type': 'ListItem', position: 3, name: collection.title, item: canonicalUrl }
+                ]
+            },
+            ...(faqSchemaNode ? [faqSchemaNode] : [])
+        ]
+    });
+
     return (
         <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
             <SEO
-                title={collection.title}
-                description={collection.heroSubtitle || collection.cardOverview || collection.description}
-                canonical={`https://thelongbookclub.com/collections/${collection.slug}/`}
+                title={seoTitle}
+                description={seoDescription}
+                canonical={canonicalUrl}
                 image={collection.coverUrl}
                 themeColor={currentThemeColor}
+                schema={collectionSchema}
             />
 
             {/* Hero Section - Edge to Edge for specific collections */}
@@ -1506,6 +1548,11 @@ export const CollectionDetail = () => {
                         )}
                     </section>
                 )}
+
+                <CuratorFaq
+                    heading="Collection Quick Answers & FAQs"
+                    items={collection.faqs}
+                />
 
                 {/* Subtle Google Favorites Text Link */}
                 <div style={{

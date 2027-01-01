@@ -31,10 +31,17 @@ export interface CollectionFeatureSection {
     footerMarkdown?: string;
 }
 
+export interface CollectionFaq {
+    question: string;
+    answer: string;
+}
+
 export interface Collection {
     id: string;
     slug: string;
     title: string;
+    metaTitle?: string;
+    metaDescription?: string;
     cardTitle?: string;
     cardOverview: string;
     heroSubtitle: string;
@@ -47,6 +54,7 @@ export interface Collection {
     bookIds: string[];
     sections?: CollectionSection[];
     featureSection?: CollectionFeatureSection;
+    faqs?: CollectionFaq[];
     topGraphic?: string; // Card header background graphic
     iconSvg?: string; // Dynamic SVG icon overlaid on topGraphic
     iconColor?: string; // Paired hex color for the SVG icon overlay
@@ -483,6 +491,8 @@ export const collections: Collection[] = [
     {
         id: 'graphic-audio',
         title: 'The Best, Longest Cinematic Audiobooks (Full-Cast Productions)',
+        metaTitle: 'Best Long GraphicAudio & Full-Cast Audiobooks (2027) | TLBC',
+        metaDescription: 'Discover 15 of the best long GraphicAudio, full-cast, and cinematic audiobooks (up to 45+ hours) with soundscapes, orchestral scores, and Audio Soundchecks.',
         slug: 'graphic-audio',
         coverUrl: '/covers/harry-potter-and-the-philosopher-s-stone-j-k-rowling.jpg',
         cardOverview: 'Experience audiobooks like movies for your ears. Our curated collection of the best, most immersive cinematic audio productions featuring full casts, sound effects, and scoring.',
@@ -491,6 +501,24 @@ export const collections: Collection[] = [
         editorialIntro: 'Cinematic audiobooks transcend traditional single-narrator reads to create fully staged theatre for the ears. Pioneered by GraphicAudio and premier dramatized ensembles, these productions fuse diverse voice casts, bespoke orchestral scores, and meticulous Foley sound effects. From fantasy blockbusters like [Fourth Wing](/book/fourth-wing-rebecca-yarros/) to expansive space adventures, they offer pure auditory spectacle.',
         description: 'Experience audiobooks like movies for your ears. Our curated collection of the best, most immersive cinematic audio productions featuring full casts, sound effects, and scoring.',
         bookIds: ['671', '708', '224', '20', '152', '157', '158', '29', '153', '154', '156', '150', '151', '155', '223'],
+        faqs: [
+            {
+                question: 'What is the difference between GraphicAudio and a standard full-cast audiobook?',
+                answer: 'GraphicAudio (known for its slogan "A Movie in Your Mind") produces full dramatized adaptations with a dedicated actor for every character, cinema-style orchestral scoring, and continuous Foley sound effects, trimming narration tags like "he said." Standard full-cast audiobooks such as [Dune](/book/dune-frank-herbert/) or [World War Z](/book/world-war-z-max-brooks/) usually keep the complete unabridged prose while assigning multiple voice actors to distinct viewpoints or ensemble scenes.'
+            },
+            {
+                question: 'Which cinematic or full-cast audiobooks offer the longest runtime for 1 Audible credit?',
+                answer: 'For pure runtime per credit, [Battlefield Earth](/book/battlefield-earth-l-ron-hubbard/) delivers 45 hours and 53 minutes of 67-actor sound-designed sci-fi, while [The Jane Austen Collection](/book/the-jane-austen-collection-jane-austen/) packs 45 hours of full-cast BBC dramas into one purchase. For prestige sci-fi and modern fantasy, [Dune](/book/dune-frank-herbert/) (21h 2m) and [American Gods](/book/american-gods-neil-gaiman/) (19h 36m) both shine on a single credit.'
+            },
+            {
+                question: 'What is the best full-cast audiobook to start with if I am new to cinematic audio?',
+                answer: 'Start with [The Sandman](/book/the-sandman-neil-gaiman/) (11h 2m) for blockbuster dark-fantasy audio theatre, [World War Z](/book/world-war-z-max-brooks/) (13h 56m) for an ensemble cast built naturally around oral-history interviews, or [Dracula (Audible Edition)](/book/dracula-audible-edition-bram-stoker/) (15h 27m) led by Tim Curry and Alan Cumming.'
+            },
+            {
+                question: 'Are full-cast Audible Originals and GraphicAudio editions included on Spotify?',
+                answer: 'Many flagship dramatizations on this shelf, including [The Sandman](/book/the-sandman-neil-gaiman/), [Dracula (Audible Edition)](/book/dracula-audible-edition-bram-stoker/), and [Project Hail Mary](/book/project-hail-mary/), are Audible exclusives unavailable on Spotify. See our [Spotify vs. Audible 2027 guide](/journal/spotify-vs-audible-for-40-hour-audiobooks/) and [Audible Credit Value Playbook](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/) for the full breakdown.'
+            }
+        ],
         topGraphic: '/assets/Collections-Cards-Gfx/cc2-cinematic-top-gfx.gif'
     },
     {
@@ -547,6 +575,8 @@ export const collections: Collection[] = [
     {
         id: 'longest-ever',
         title: 'The Longest Ever Audiobooks (60+ Hours)',
+        metaTitle: 'Longest Ever Audiobooks (60 to 266+ Hours) | TLBC',
+        metaDescription: 'Maximize every Audible credit with the longest audiobooks ever recorded (60 to 266+ hours), complete with Narrator Soundchecks and credit value math.',
         slug: 'longest-ever',
         coverUrl: '/covers/galaxy-outlaws.jpg',
         cardOverview: 'For listeners demanding ultimate credit value. Complete collections, omnibus editions, and monumental sagas spanning 60 to 200+ hours of continuous, immersive audio.',
@@ -555,6 +585,20 @@ export const collections: Collection[] = [
         editorialIntro: 'If maximum hour-per-credit value is your primary goal, these behemoths are undisputed champions. Spanning 60 to over 200 hours, these omnibus editions and complete series—like J.S. Morin’s sprawling space western [Galaxy Outlaws](/book/galaxy-outlaws-js-morin/)—deliver months of continuous entertainment. They transform a single monthly token into an almost endless listening journey.',
         description: 'For listeners demanding ultimate credit value. Complete collections, omnibus editions, and monumental sagas spanning 60 to 200+ hours of continuous, immersive audio.',
         bookIds: ['149', '146', '145', '115', '116', '10', '117', '118'],
+        faqs: [
+            {
+                question: 'What is the longest audiobook you can buy for 1 Audible credit?',
+                answer: 'Among curated, studio-produced editions, [The Fyodor Dostoyevsky Complete Collection](/book/dostoyevsky-complete-collection/) runs 266 hours and 4 minutes, [The Complete Novels of Charles Dickens: Part One](/book/complete-dickens-part-one/) runs 199 hours and 26 minutes, and Edward Gibbon’s [The Decline and Fall of the Roman Empire](/book/the-decline-and-fall-of-the-roman-empire-edward-gibbon/) spans 126 hours and 37 minutes—each available for a single credit.'
+            },
+            {
+                question: 'Which 60+ hour audiobook is best if I want pure sci-fi or fantasy entertainment?',
+                answer: 'Try J.S. Morin’s [Galaxy Outlaws: The Complete Black Ocean Mobius Missions](/book/galaxy-outlaws-js-morin/) (85 hours of Firefly-style space opera), Stephen Fry’s [Sherlock Holmes: The Definitive Collection](/book/sherlock-holmes-the-definitive-collection-arthur-conan-doyle/) (71h 57m), or Edward W. Robertson’s [The Cycle of Arawn](/book/the-cycle-of-arawn-edward-w-robertson/) (65h 54m of banter-heavy epic fantasy).'
+            },
+            {
+                question: 'Should I listen to 60+ hour audiobooks on Audible or Spotify?',
+                answer: 'Because Spotify Premium caps included listening at 15 hours per month (and even its paid Audiobooks+ add-ons stop at 30 to 45 hours), a 72-to-200-hour audiobook takes months of subscriptions to finish on Spotify. A single Audible credit unlocks the entire marathon permanently—see our [Spotify vs. Audible 2027 breakdown](/journal/spotify-vs-audible-for-40-hour-audiobooks/) and [Audible Credit Value Guide](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/).'
+            }
+        ],
         topGraphic: '/assets/Collections-Cards-Gfx/cc2-best-longbooks-top-gfx.gif'
     },
     {

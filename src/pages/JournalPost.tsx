@@ -165,39 +165,54 @@ export const JournalPost = () => {
         ? (post.coverUrl.startsWith('http') ? post.coverUrl : `${baseUrl}${post.coverUrl.startsWith('/') ? '' : '/'}${post.coverUrl}`)
         : `${baseUrl}/assets/social-share-2.jpg`;
 
+    const seoTitle = post.metaTitle || (post.title.length <= 42 ? `${post.title} | The Long Book Club` : `${post.title} | TLBC`);
+    const seoDescription = post.metaDescription || post.excerpt;
+
     const articleSchema = JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": post.title,
-        "description": post.excerpt,
-        "image": [postImage],
-        "datePublished": post.date,
-        "dateModified": post.updatedDate || post.date,
-        "author": {
-            "@type": "Organization",
-            "name": post.author || "The Long Book Club",
-            "url": baseUrl
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "The Long Book Club",
-            "url": baseUrl,
-            "logo": {
-                "@type": "ImageObject",
-                "url": `${baseUrl}/assets/social-share-2.jpg`
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "headline": post.title,
+                "description": seoDescription,
+                "image": [postImage],
+                "datePublished": post.date,
+                "dateModified": post.updatedDate || post.date,
+                "author": {
+                    "@type": "Organization",
+                    "name": post.author || "The Long Book Club",
+                    "url": baseUrl
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "The Long Book Club",
+                    "url": baseUrl,
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": `${baseUrl}/assets/social-share-2.jpg`
+                    }
+                },
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": postUrl
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": `${baseUrl}/` },
+                    { "@type": "ListItem", "position": 2, "name": "Journal", "item": `${baseUrl}/journal/` },
+                    { "@type": "ListItem", "position": 3, "name": post.title, "item": postUrl }
+                ]
             }
-        },
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": postUrl
-        }
+        ]
     });
 
     return (
         <div style={{ maxWidth: '100vw', overflowX: 'clip', minHeight: '100vh', backgroundColor: 'transparent' }}>
             <SEO
-                title={post.title}
-                description={post.excerpt}
+                title={seoTitle}
+                description={seoDescription}
                 image={postImage}
                 canonical={postUrl}
                 type="article"

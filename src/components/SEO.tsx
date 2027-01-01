@@ -34,7 +34,9 @@ export const SEO = ({ title, description, image, canonical, type = 'website', sc
         ? (image.startsWith('http') ? image : `${baseUrl}${image.startsWith('/') ? '' : '/'}${image}`)
         : defaultImage;
 
-    const fullTitle = title && title !== defaultTitle ? `${title} | The Long Book Club` : defaultTitle;
+    const fullTitle = title && title !== defaultTitle
+        ? (title.includes('|') ? title : `${title} | The Long Book Club`)
+        : defaultTitle;
 
     return (
         <Helmet>

@@ -17,6 +17,7 @@ import { findAtlasNodeForGenreSlug } from '../data/genreAtlas';
 import { GenreDnaStrip } from '../components/GenreDnaStrip';
 import { useSetHeaderTheme } from '../context/HeaderContext';
 import { NotFound } from './NotFound';
+import { CuratorFaq, buildFaqSchemaNode } from '../components/CuratorFaq';
 import './Genre.css';
 
 type GenreFilterMode = 'all' | 'entry' | 'multi-voice';
@@ -380,8 +381,8 @@ const GenreHubContent: React.FC<GenreHubContentProps> = ({ slug, genreBooks }) =
         return list;
     }, [genreBooks, filterMode, sortMode, entryPointIds]);
 
-    const pageTitle = metadata?.metaTitle || `Best Long ${genreName} Audiobooks`;
-    const seoDescription = metadata?.intro || `Curated selections for ${genreName}. Explore ${genreBooks.length} long-form audiobooks totaling over ${stats.roundedTotalHours} hours of immersive listening.`;
+    const pageTitle = metadata?.metaTitle || `Best Long ${genreName} Audiobooks | TLBC`;
+    const seoDescription = metadata?.metaDescription || metadata?.intro || `Curated selections for ${genreName}. Explore ${genreBooks.length} long-form audiobooks totaling over ${stats.roundedTotalHours} hours of immersive listening.`;
     const canonicalUrl = `https://thelongbookclub.com/genre/${slug}/`;
 
     const pageIntro = metadata?.intro || (
@@ -398,33 +399,46 @@ const GenreHubContent: React.FC<GenreHubContentProps> = ({ slug, genreBooks }) =
         }
     };
 
+    const faqSchemaNode = buildFaqSchemaNode(metadata?.faqs);
     const schemaData = JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: pageTitle,
-        description: seoDescription,
-        url: canonicalUrl,
-        about: {
-            '@type': 'Thing',
-            name: `${genreName} Audiobooks`
-        },
-        mainEntity: {
-            '@type': 'ItemList',
-            numberOfItems: genreBooks.length,
-            itemListElement: genreBooks.slice(0, 50).map((b, index) => ({
-                '@type': 'ListItem',
-                position: index + 1,
-                item: {
-                    '@type': 'Audiobook',
-                    name: b.title,
-                    author: {
-                        '@type': 'Person',
-                        name: b.author
-                    },
-                    url: `https://thelongbookclub.com/book/${b.slug || b.id}/`
+        '@graph': [
+            {
+                '@type': 'CollectionPage',
+                name: pageTitle,
+                description: seoDescription,
+                url: canonicalUrl,
+                about: {
+                    '@type': 'Thing',
+                    name: `${genreName} Audiobooks`
+                },
+                mainEntity: {
+                    '@type': 'ItemList',
+                    numberOfItems: genreBooks.length,
+                    itemListElement: genreBooks.slice(0, 50).map((b, index) => ({
+                        '@type': 'ListItem',
+                        position: index + 1,
+                        item: {
+                            '@type': 'Audiobook',
+                            name: b.title,
+                            author: {
+                                '@type': 'Person',
+                                name: b.author
+                            },
+                            url: `https://thelongbookclub.com/book/${b.slug || b.id}/`
+                        }
+                    }))
                 }
-            }))
-        }
+            },
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://thelongbookclub.com/' },
+                    { '@type': 'ListItem', position: 2, name: `${genreName} Audiobooks`, item: canonicalUrl }
+                ]
+            },
+            ...(faqSchemaNode ? [faqSchemaNode] : [])
+        ]
     });
 
     const cardHeaderStyle: React.CSSProperties = {
@@ -996,6 +1010,11 @@ const GenreHubContent: React.FC<GenreHubContentProps> = ({ slug, genreBooks }) =
                             </div>
                         )}
                     </div>
+
+                    <CuratorFaq
+                        heading={`${genreName} Audiobook FAQs`}
+                        items={metadata?.faqs}
+                    />
                 </section>
             </div>
         </div>
