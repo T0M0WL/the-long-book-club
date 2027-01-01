@@ -64,8 +64,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Dark Academia",
-        "metaTitle": "Long Dark Academia Audiobooks | The Long Book Club",
-        "intro": "Dark Academia listeners famously divide into two camps: Purists who want grounded psychological tragedy driven by human hubris (like The Secret History and If We Were Villains), and Expansionists who embrace brooding Gothic campuses fused with occult or rule-based magic (like Ninth House, Babel, and The Atlas Six). Explore both sides in our long-form audio library."
+        "metaTitle": "Best Long Dark Academia Audiobooks (2027 · 31 Books) | TLBC",
+        "metaDescription": "Explore 31 brooding long Dark Academia audiobooks (10 to 42+ hours), from The Secret History and Jonathan Strange to The Will of the Many and Babel.",
+        "intro": "Dark Academia listeners famously divide into two camps: Purists who want grounded psychological tragedy driven by human hubris (like The Secret History and If We Were Villains), and Expansionists who embrace brooding Gothic campuses fused with occult or rule-based magic (like Ninth House, Babel, and The Atlas Six). Explore both sides in our long-form audio library.",
+        "faqs": [
+            {
+                "question": "What is the Purist vs. Expansionist divide in Dark Academia?",
+                "answer": "Purist Dark Academia keeps the setting grounded in reality—like Donna Tartt’s [The Secret History](/book/the-secret-history-donna-tartt/) (22h 4m) and Iain Pears’s [An Instance of the Fingerpost](/book/an-instance-of-the-fingerpost-iain-pears/) (28h 54m)—while Expansionist Dark Academia adds occult magic or fantasy rules, as in James Islington’s [The Will of the Many](/book/the-will-of-the-many-james-islington/) (28h 14m) and Susanna Clarke’s [Jonathan Strange & Mr Norrell](/book/jonathan-strange-mr-norrell-susanna-clarke/) (32h 30m)."
+            },
+            {
+                "question": "What are the longest Dark Academia audiobooks for 1 Audible credit?",
+                "answer": "Patrick Rothfuss’s [The Wise Man’s Fear](/book/the-wise-mans-fear-patrick-rothfuss/) spans 42h 49m, Susanna Clarke’s [Jonathan Strange & Mr Norrell](/book/jonathan-strange-mr-norrell-susanna-clarke/) runs 32h 30m, and James Islington’s [The Strength of the Few](/book/the-strength-of-the-few-james-islington/) delivers 31h 10m."
+            },
+            {
+                "question": "Want a curated Dark Academia starting order split by Purist vs. Magical?",
+                "answer": "Visit our [Dark Academia Collection](/collections/dark-academia/) or read our Journal deep-dive [Tweed vs. Tarot](/journal/tweed-vs-tarot-inside-dark-academias-purist-vs-expansionist-divide/)."
+            }
+        ]
     },
     {
         "genre": "Fantasy",
@@ -214,8 +229,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Graphic Audio",
-        "metaTitle": "Long Graphic Audio Books: A Movie in Your Mind | TLBC",
-        "intro": "Experience the ultimate in audio entertainment. These long Graphic Audio productions combine full casts, cinematic scoring, and sound effects for an unforgettable listen."
+        "metaTitle": "Best Long GraphicAudio & Full-Cast Audiobooks | TLBC",
+        "metaDescription": "Explore 23 long GraphicAudio and full-cast audiobooks (up to 45+ hours), from Battlefield Earth and ACOTAR to Harry Potter and The Jane Austen Collection.",
+        "intro": "Experience the ultimate in audio entertainment. These long Graphic Audio productions combine full casts, cinematic scoring, and sound effects for an unforgettable listen.",
+        "faqs": [
+            {
+                "question": "What makes a GraphicAudio audiobook different from a regular audiobook?",
+                "answer": "GraphicAudio produces dramatized full-cast adaptations—billed as *A Movie in Your Mind*—with dedicated voice actors for every role, cinema-style music, and immersive sound effects instead of a single narrator reading dialogue tags."
+            },
+            {
+                "question": "Which full-cast or GraphicAudio productions give the longest runtime per credit?",
+                "answer": "[Battlefield Earth](/book/battlefield-earth-l-ron-hubbard/) delivers 45h 53m of 67-actor sound-designed sci-fi, [The Jane Austen Collection](/book/the-jane-austen-collection-jane-austen/) runs 45 hours, and Sarah J. Maas’s [A Court of Wings and Ruin](/book/a-court-of-wings-and-ruin-sarah-j-maas/) runs 25h 8m."
+            },
+            {
+                "question": "Where can I see your hand-picked cinematic audio showcase?",
+                "answer": "Explore our flagship [GraphicAudio & Full-Cast Curated Collection](/collections/graphic-audio/) for our top 15 theatrical audio recommendations."
+            }
+        ]
     },
     {
         "genre": "Magical Realism",
@@ -248,8 +278,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "GameLit",
-        "metaTitle": "Best Long GameLit Audiobooks (10+ Hours) | The Long Book Club",
-        "intro": "Step inside full-dive virtual realities, tactical MMORPGs, and high-stakes survival games. Explore our curated long GameLit audiobooks delivering dozens of hours of pure escapism."
+        "metaTitle": "Best Long GameLit Audiobooks (2027 · 33 Books) | TLBC",
+        "metaDescription": "Explore 33 long GameLit audiobooks (10 to 54+ hours), from Chrysalis and Dungeon Crawler Carl to Awaken Online and Reamde, with Narrator Soundchecks.",
+        "intro": "Step inside full-dive virtual realities, tactical MMORPGs, and high-stakes survival games. Explore our curated long GameLit audiobooks delivering dozens of hours of pure escapism.",
+        "faqs": [
+            {
+                "question": "What is the difference between GameLit and LitRPG?",
+                "answer": "GameLit is the broader umbrella for stories set inside games, virtual worlds, or game-inspired rules (like Neal Stephenson’s [Reamde](/book/reamde-neal-stephenson/) at 38h or [Ready Player One](/book/ready-player-one-ernest-cline/)), whereas [LitRPG](/genre/litrpg/) specifically emphasizes visible RPG stat sheets, XP bars, and level-up notifications."
+            },
+            {
+                "question": "What are the longest GameLit audiobooks for 1 Audible credit?",
+                "answer": "RinoZ’s [Chrysalis, Books 1-3 Box Set](/book/chrysalis-books-1-3-rinoz/) packs 54h 41m into one credit, Neal Stephenson’s MMO thriller [Reamde](/book/reamde-neal-stephenson/) runs 38h, Travis Bagwell’s [Awaken Online: Crucible](/book/awaken-online-crucible-travis-bagwell/) runs 31h 23m, and Matt Dinniman’s [This Inevitable Ruin](/book/this-inevitable-ruin-matt-dinniman/) runs 28h 40m."
+            },
+            {
+                "question": "Where should a brand-new GameLit listener start?",
+                "answer": "Browse our curated 10-book [LitRPG & GameLit Collection](/collections/litrpg-gamelit/) for our top starter picks and Soundchecks."
+            }
+        ]
     },
     {
         "genre": "Nordic Noir",
@@ -423,8 +468,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Cyberpunk",
-        "metaTitle": "Best Long Cyberpunk & Virtual Reality Audiobooks | The Long Book Club",
-        "intro": "Neon-drenched sprawls, rogue AIs, mega-corporations, and full-dive virtual realms. Explore high-tech, low-life sci-fi audiobooks that plunge listeners into gripping digital and dystopian frontiers."
+        "metaTitle": "Best Long Cyberpunk Audiobooks (2027 · 29 Books) | TLBC",
+        "metaDescription": "Dive into 29 long cyberpunk and virtual-world audiobooks (10 to 42+ hours), from Neal Stephenson’s Cryptonomicon and Reamde to William Gibson.",
+        "intro": "Neon-drenched sprawls, rogue AIs, mega-corporations, and full-dive virtual realms. Explore high-tech, low-life sci-fi audiobooks that plunge listeners into gripping digital and dystopian frontiers.",
+        "faqs": [
+            {
+                "question": "What makes a cyberpunk audiobook different from standard sci-fi?",
+                "answer": "Cyberpunk focuses on *high tech, low life*—corporate surveillance, hackers, neural interfaces, and gritty urban networks rather than distant space empires. Explore classic pioneers like William Gibson’s [The Peripheral](/book/the-peripheral-william-gibson/) alongside sprawling digital epics like Neal Stephenson’s [Cryptonomicon](/book/cryptonomicon-neal-stephenson/) (42h 53m)."
+            },
+            {
+                "question": "What are the longest cyberpunk audiobooks for 1 Audible credit?",
+                "answer": "Neal Stephenson’s [Cryptonomicon](/book/cryptonomicon-neal-stephenson/) (42h 53m) and [Reamde](/book/reamde-neal-stephenson/) (38h) lead the genre, followed by Bryce O’Connor & Luke Chmilenko’s futuristic combat-tech sequel [Fire and Song](/book/fire-and-song-bryce-oconnor-luke-chmilenko/) (32h 37m) and Travis Bagwell’s [Awaken Online: Crucible](/book/awaken-online-crucible-travis-bagwell/) (31h 23m)."
+            },
+            {
+                "question": "Want adjacent tech thrillers or eco-future sci-fi?",
+                "answer": "Compare cyberpunk’s neon grit with our [Technothriller Hub](/genre/technothriller/), [Hard Sci-Fi Hub](/genre/hard-sci-fi/), or its optimistic cousin [Solarpunk](/genre/solarpunk/)."
+            }
+        ]
     },
     {
         "genre": "Books About Books",
@@ -433,13 +493,43 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Military Sci-Fi",
-        "metaTitle": "Best Long Military Sci-Fi Audiobooks (20+ Hours) | The Long Book Club",
-        "intro": "Armored shock troops, planetary bombardments, fleet tacticians, and grimy orbital warfare. Experience monumental military science fiction audiobooks engineered for maximum strategic depth and credit value."
+        "metaTitle": "Best Long Military Sci-Fi Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 14 tactical military sci-fi audiobooks (16 to 85 hours), from Galaxy Outlaws and Battlefield Earth to Iron Prince, Seveneves, and Red Storm Rising.",
+        "intro": "Armored shock troops, planetary bombardments, fleet tacticians, and grimy orbital warfare. Experience monumental military science fiction audiobooks engineered for maximum strategic depth and credit value.",
+        "faqs": [
+            {
+                "question": "What are the longest military sci-fi audiobooks worth 1 Audible credit?",
+                "answer": "J.S. Morin’s [Galaxy Outlaws](/book/galaxy-outlaws-js-morin/) tops the list at 85h 6m, [Battlefield Earth](/book/battlefield-earth-l-ron-hubbard/) delivers 45h 53m of full-cast combat, [Iron Prince](/book/iron-prince-bryce-oconnor-luke-chmilenko/) runs 33h 56m, and Neal Stephenson’s orbital survival epic [Seveneves](/book/seveneves-neal-stephenson/) runs 31h 55m."
+            },
+            {
+                "question": "What is the best military sci-fi audiobook to start with?",
+                "answer": "Try Craig Alanson’s witty Audible-exclusive opener [Columbus Day](/book/columbus-day-craig-alanson/) (16h 23m, R.C. Bray), Pierce Brown’s [Red Rising](/book/red-rising/) (16h 12m), or Tom Clancy’s tactical classic [Red Storm Rising](/book/red-storm-rising-tom-clancy/) (31h 12m)."
+            },
+            {
+                "question": "Want battlefield tactics with magic instead of starships?",
+                "answer": "Visit our [Military Fantasy Hub](/genre/military-fantasy/) (35 books) or [Space Opera Collection](/collections/space-opera/)."
+            }
+        ]
     },
     {
         "genre": "First Contact",
-        "metaTitle": "Best Long First Contact Sci-Fi Audiobooks | The Long Book Club",
-        "intro": "Cosmic signals, enigmatic alien intelligences, Fermi paradox dilemmas, and humanity's terrifying first encounters. Dive into massive, thought-provoking first contact audio epics."
+        "metaTitle": "Best Long First Contact Sci-Fi Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 9 gripping first contact sci-fi audiobooks (16 to 37+ hours), from Peter F. Hamilton’s Pandora’s Star and Neal Stephenson to Adrian Tchaikovsky.",
+        "intro": "Cosmic signals, enigmatic alien intelligences, Fermi paradox dilemmas, and humanity's terrifying first encounters. Dive into massive, thought-provoking first contact audio epics.",
+        "faqs": [
+            {
+                "question": "What is the best first contact sci-fi audiobook to listen to first?",
+                "answer": "Adrian Tchaikovsky’s evolutionary masterpiece [Children of Time](/book/children-of-time/) (16h 31m) and Andy Weir’s [Project Hail Mary](/book/project-hail-mary/) (16h 10m) are the most inventive modern starting points, while Cixin Liu’s [The Three-Body Problem](/book/the-three-body-problem-cixin-liu/) delivers chilling cosmic suspense."
+            },
+            {
+                "question": "What are the longest first contact audiobooks for 1 Audible credit?",
+                "answer": "Peter F. Hamilton’s [Pandora’s Star](/book/pandoras-star-peter-f-hamilton/) delivers 37h 30m of John Lee narration, Neal Stephenson’s [Anathem](/book/anathem-neal-stephenson/) runs 32h 45m, and Adrian Tchaikovsky’s [Children of Strife](/book/children-of-strife-adrian-tchaikovsky/) runs 20h 7m."
+            },
+            {
+                "question": "Want more hard science alongside alien encounters?",
+                "answer": "Explore our [Hard Sci-Fi Hub](/genre/hard-sci-fi/) (30 books) and [Space Opera Hub](/genre/space-opera/) (73 books)."
+            }
+        ]
     },
     {
         "genre": "Space Survival",
@@ -453,8 +543,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Magic School",
-        "metaTitle": "Best Long Magic School & Academy Audiobooks | The Long Book Club",
-        "intro": "Towering collegiate spires, dangerous arcane libraries, rigorous combat trials, and forbidden curricula. Immerse yourself in expansive magic school audiobooks full of wonder and dark mystery."
+        "metaTitle": "Best Long Magic School Audiobooks (2027 · 26 Books) | TLBC",
+        "metaDescription": "Discover 26 long magic school and academy audiobooks (10 to 42+ hours), from Patrick Rothfuss and Rebecca Yarros to Iron Prince and Mother of Learning.",
+        "intro": "Towering collegiate spires, dangerous arcane libraries, rigorous combat trials, and forbidden curricula. Immerse yourself in expansive magic school audiobooks full of wonder and dark mystery.",
+        "faqs": [
+            {
+                "question": "What are the best adult magic school audiobooks over 20 hours?",
+                "answer": "Start with Patrick Rothfuss’s [The Name of the Wind](/book/the-name-of-the-wind-patrick-rothfuss/) (28h) and [The Wise Man’s Fear](/book/the-wise-mans-fear-patrick-rothfuss/) (42h 49m), Rebecca Yarros’s dragon-rider war college [Fourth Wing](/book/fourth-wing-rebecca-yarros/) (22h 2m) and [Iron Flame](/book/iron-flame-rebecca-yarros/) (28h 16m), or Bryce O’Connor’s sci-fi combat academy [Iron Prince](/book/iron-prince-bryce-oconnor-luke-chmilenko/) (33h 56m)."
+            },
+            {
+                "question": "Which magic academy audiobook has the cleverest time-loop or training arc?",
+                "answer": "Domagoj Kurmaić’s *Mother of Learning*—starting with [Arc 1](/book/mother-of-learning-arc-1-domagoj-kurmaic/) (22h 55m) and building to [Arc 3](/book/mother-of-learning-arc-3-domagoj-kurmaic/) (27h 12m)—turns a magical academy month into an addictive progression mystery."
+            },
+            {
+                "question": "Want broodier collegiate intrigue or hard magic rules?",
+                "answer": "Explore our [Dark Academia Collection](/collections/dark-academia/) and our [Hard Magic Systems Collection](/collections/hard-magic-systems/)."
+            }
+        ]
     },
     {
         "genre": "Magic Systems",
@@ -508,8 +613,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Gothic",
-        "metaTitle": "Best Long Gothic Fiction & Mystery Audiobooks | The Long Book Club",
-        "intro": "Decaying estates, windswept moors, ancestral curses, and brooding psychological terror. Immerse yourself in atmospheric, masterfully narrated long Gothic audiobooks."
+        "metaTitle": "Best Long Gothic Audiobooks (2027 · 25 Epics) | TLBC",
+        "metaDescription": "Immerse yourself in 25 atmospheric long Gothic audiobooks (10 to 48+ hours), from Edgar Allan Poe and Blackwater to The Historian and Mary Shelley.",
+        "intro": "Decaying estates, windswept moors, ancestral curses, and brooding psychological terror. Immerse yourself in atmospheric, masterfully narrated long Gothic audiobooks.",
+        "faqs": [
+            {
+                "question": "What separates a Gothic audiobook from standard horror?",
+                "answer": "Gothic fiction prioritizes creeping atmosphere, haunted architecture, family curses, and tragic obsession over jump scares—exemplified by Michael McDowell’s Southern Gothic saga [Blackwater: The Complete Saga](/book/blackwater-the-complete-saga-michael-mcdowell/) (30h 15m) and Elizabeth Kostova’s [The Historian](/book/the-historian-elizabeth-kostova/) (26h 5m)."
+            },
+            {
+                "question": "What are the longest Gothic audiobooks for 1 Audible credit?",
+                "answer": "[Edgar Allan Poe: The Complete Works Collection](/book/complete-stories-edgar-allan-poe/) delivers 48h 26m, [Blackwater: The Complete Saga](/book/blackwater-the-complete-saga-michael-mcdowell/) runs 30h 15m, Mary Shelley’s [The Last Man](/book/the-last-man-mary-shelley/) runs 22h 33m, and Victor Hugo’s [The Man Who Laughs](/book/the-man-who-laughs-victor-hugo/) runs 22h 28m."
+            },
+            {
+                "question": "Looking for related vampire, witch, or folk-horror listens?",
+                "answer": "Explore our [Vampires Hub](/genre/vampires/), [Folk Horror Hub](/genre/folk-horror/), and [Dark Academia Collection](/collections/dark-academia/)."
+            }
+        ]
     },
     {
         "genre": "Time Travel",
@@ -547,8 +667,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Silkpunk",
-        "metaTitle": "Best Long Silkpunk Audiobooks (20+ Hours) | The Long Book Club",
-        "intro": "East Asian historical traditions meet ingenious organic engineering. Explore the best long silkpunk audiobooks featuring airships, battle kites, and philosophical rebellion across sweeping island empires."
+        "metaTitle": "Best Long Silkpunk Audiobooks (2027 · 12 Epics) | TLBC",
+        "metaDescription": "Discover 12 long silkpunk and East Asian fantasy audiobooks (11 to 41+ hours), from Ken Liu’s Dandelion Dynasty to M.L. Wang and Fonda Lee.",
+        "intro": "East Asian historical traditions meet ingenious organic engineering. Explore the best long silkpunk audiobooks featuring airships, battle kites, and philosophical rebellion across sweeping island empires.",
+        "faqs": [
+            {
+                "question": "What is silkpunk, and how is it different from steampunk?",
+                "answer": "Coined by Ken Liu, silkpunk draws on East Asian antiquity and organic materials—bamboo airships, silk battle kites, ox-sinew ballistas, and living biomechanics—rather than the Victorian brass, coal, and gears of [Steampunk](/genre/steampunk/)."
+            },
+            {
+                "question": "What are the longest silkpunk audiobooks for 1 Audible credit?",
+                "answer": "Ken Liu’s *Dandelion Dynasty* reaches massive single-credit heights with [Speaking Bones](/book/speaking-bones-ken-liu/) (41h 5m), [The Veiled Throne](/book/the-veiled-throne-ken-liu/) (38h 37m), and [The Wall of Storms](/book/the-wall-of-storms-ken-liu/) (28h 57m), alongside Fonda Lee’s [Jade Legacy](/book/jade-legacy-fonda-lee/) (26h 41m) and M.L. Wang’s [The Sword of Kaigen](/book/the-sword-of-kaigen-ml-wang/) (26h 6m)."
+            },
+            {
+                "question": "Where should a first-time silkpunk listener start?",
+                "answer": "Start with Ken Liu’s [The Grace of Kings](/book/the-grace-of-kings-ken-liu/) (21h 37m) or browse our curated [Silkpunk & Asian Fantasy Collection](/collections/silkpunk/)."
+            }
+        ]
     },
     {
         "genre": "Cozy Crime",
@@ -587,18 +722,63 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Solarpunk",
-        "metaTitle": "Best Long Solarpunk & Eco-Future Sci-Fi Audiobooks | TLBC",
-        "intro": "What happens after the wasteland when humanity chooses to rebuild? Explore hopeful, reconstructive sci-fi audiobooks where solar architecture, rewilded cities, and cooperative communities fight to heal the planet."
+        "metaTitle": "Best Long Solarpunk & Eco-Sci-Fi Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 10 hopeful long solarpunk and eco-future audiobooks (10 to 31+ hours), from Kim Stanley Robinson’s Mars trilogy and New York 2140 to The Overstory.",
+        "intro": "What happens after the wasteland when humanity chooses to rebuild? Explore hopeful, reconstructive sci-fi audiobooks where solar architecture, rewilded cities, and cooperative communities fight to heal the planet.",
+        "faqs": [
+            {
+                "question": "What is solarpunk fiction?",
+                "answer": "Solarpunk is the hopeful, ecological answer to cyberpunk and dystopia: instead of corporate collapse, it imagines rewilded cities, renewable technology, and communities actively adapting to climate upheaval—championed by Kim Stanley Robinson’s [New York 2140](/book/new-york-2140-kim-stanley-robinson/) (22h 34m) and Richard Powers’s [The Overstory](/book/the-overstory-richard-powers/) (22h 58m)."
+            },
+            {
+                "question": "What are the longest solarpunk and eco-sci-fi audiobooks for 1 credit?",
+                "answer": "Kim Stanley Robinson’s terraforming trilogy delivers over 82 hours across [Red Mars](/book/red-mars-kim-stanley-robinson/) (23h 51m), [Green Mars](/book/green-mars-kim-stanley-robinson/) (27h 10m), and [Blue Mars](/book/blue-mars-kim-stanley-robinson/) (31h 55m)."
+            },
+            {
+                "question": "Want to compare solarpunk with hard sci-fi or post-apocalyptic survival?",
+                "answer": "Browse our [Hard Sci-Fi Hub](/genre/hard-sci-fi/), [Cyberpunk Hub](/genre/cyberpunk/), or [Post-Apocalyptic Survival Collection](/collections/post-apocalyptic-survival/)."
+            }
+        ]
     },
     {
         "genre": "Folk Horror",
-        "metaTitle": "Best Long Folk Horror & Pagan Dread Audiobooks | TLBC",
-        "intro": "Sunlit meadows, isolated rural parishes, ancient woodland spirits, and communities that still keep the old pagan bargains. Immerse yourself in brooding, atmospheric folk horror audiobooks."
+        "metaTitle": "Best Long Folk Horror Audiobooks (2027 · 14 Listens) | TLBC",
+        "metaDescription": "Discover 14 brooding folk horror audiobooks (10 to 30+ hours), from Blackwater and M. R. James to Harvest Home, Nick Cutter, and The Red Winter.",
+        "intro": "Sunlit meadows, isolated rural parishes, ancient woodland spirits, and communities that still keep the old pagan bargains. Immerse yourself in brooding, atmospheric folk horror audiobooks.",
+        "faqs": [
+            {
+                "question": "What is folk horror, and why does it work so well in audio?",
+                "answer": "Folk horror trades urban slashers for rural isolation, ancient folklore, and unsettling pagan rituals—often unfolding in bright daylight. Spoken narration turns quiet regional dialects and slow-building village dread into hypnotic tension, as in Thomas Tryon’s classic [Harvest Home](/book/harvest-home-thomas-tryon/) (15h 18m)."
+            },
+            {
+                "question": "What are the longest folk horror audiobooks for 1 Audible credit?",
+                "answer": "Michael McDowell’s matriarchal river-monster saga [Blackwater: The Complete Saga](/book/blackwater-the-complete-saga-michael-mcdowell/) delivers 30h 15m, [M. R. James: The Complete Ghost Stories Collection](/book/complete-ghost-stories-m-r-james/) spans 18h 42m, Cameron Sullivan’s [The Red Winter](/book/the-red-winter-cameron-sullivan/) runs 16h 45m, and Nick Cutter’s cult nightmare [Little Heaven](/book/little-heaven-nick-cutter/) runs 15h 59m."
+            },
+            {
+                "question": "Where can I find more atmospheric ghost stories and winter chills?",
+                "answer": "Explore our [Gothic Hub](/genre/gothic/), [Witches Hub](/genre/witches/), and seasonal [Best Long Winter Audiobooks Collection](/collections/winter-audiobooks/)."
+            }
+        ]
     },
     {
         "genre": "Steampunk",
-        "metaTitle": "Best Long Steampunk & Gaslamp Fantasy Audiobooks | TLBC",
-        "intro": "Brass clockwork, dirigible airships, Babbage analytical engines, and soot-stained Victorian metropolises. Explore the finest long-form steampunk and gaslamp fantasy audiobooks."
+        "metaTitle": "Best Long Steampunk & Gaslamp Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 13 long steampunk and gaslamp fantasy audiobooks (10 to 62+ hours), from Jules Verne and China Miéville’s Bas-Lag to Josiah Bancroft’s Babel.",
+        "intro": "Brass clockwork, dirigible airships, Babbage analytical engines, and soot-stained Victorian metropolises. Explore the finest long-form steampunk and gaslamp fantasy audiobooks.",
+        "faqs": [
+            {
+                "question": "What is steampunk vs. gaslamp fantasy?",
+                "answer": "Steampunk reimagines Victorian industry with brass clockwork, airships, and alternate science (rooted in [The Jules Verne Collection](/book/the-jules-verne-collection-jules-verne/) at 62h 29m), while gaslamp fantasy blends 19th-century soot-and-lantern settings with strange sorcery, as in China Miéville’s [Perdido Street Station](/book/perdido-street-station-china-mieville/) (25h 52m)."
+            },
+            {
+                "question": "What are the best modern steampunk audiobooks over 20 hours?",
+                "answer": "Dive into China Miéville’s Bas-Lag epics—[The Scar](/book/the-scar-china-mieville/) (26h 59m), [Perdido Street Station](/book/perdido-street-station-china-mieville/) (25h 52m), and [Iron Council](/book/iron-council-china-mieville/) (21h 4m)—or Josiah Bancroft’s surreal airship tower finale [The Fall of Babel](/book/the-fall-of-babel-josiah-bancroft/) (24h 53m)."
+            },
+            {
+                "question": "Want the East Asian or eco-future cousins of steampunk?",
+                "answer": "Explore [Silkpunk](/genre/silkpunk/) for organic bamboo-and-silk engineering, or [Solarpunk](/genre/solarpunk/) for hopeful green-tech futures."
+            }
+        ]
     },
     {
         "genre": "Historical Mystery",
@@ -627,8 +807,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Flintlock Fantasy",
-        "metaTitle": "Best Long Flintlock & Gunpowder Fantasy Audiobooks | TLBC",
-        "intro": "Where sorcery collides with black-powder muskets, cavalry charges, and Napoleonic revolutions. Discover epic flintlock fantasy audiobooks bursting with artillery and intrigue."
+        "metaTitle": "Best Long Flintlock Fantasy Audiobooks (2027) | TLBC",
+        "metaDescription": "Discover 7 gripping flintlock and gunpowder fantasy audiobooks (19 to 23+ hours), from Joe Abercrombie and Brian McClellan to Adrian Tchaikovsky.",
+        "intro": "Where sorcery collides with black-powder muskets, cavalry charges, and Napoleonic revolutions. Discover epic flintlock fantasy audiobooks bursting with artillery and intrigue.",
+        "faqs": [
+            {
+                "question": "What is flintlock fantasy?",
+                "answer": "Flintlock fantasy moves beyond medieval swords and castles into the age of black-powder muskets, industrial revolution, and Napoleonic warfare—blending artillery tactics and political upheaval with magic, as in Joe Abercrombie’s [A Little Hatred](/book/a-little-hatred-joe-abercrombie/) (22h 32m) and Adrian Tchaikovsky’s [Guns of the Dawn](/book/guns-of-the-dawn-adrian-tchaikovsky/) (21h 8m)."
+            },
+            {
+                "question": "What is the best flintlock fantasy audiobook to start with?",
+                "answer": "Brian McClellan’s *Powder Mage* trilogy—beginning with [Promise of Blood](/book/promise-of-blood-brian-mcclellan/) (19h 28m) and continuing in [The Crimson Campaign](/book/the-crimson-campaign-brian-mcclellan/) (20h 2m)—is the signature gunpowder-sorcery entry point, while Joe Abercrombie’s *Age of Madness* trilogy peaks with [The Wisdom of Crowds](/book/the-wisdom-of-crowds-joe-abercrombie/) (23h 48m)."
+            },
+            {
+                "question": "Where can I find more tactical battlefield fantasy?",
+                "answer": "Explore our [Military Fantasy Hub](/genre/military-fantasy/) (35 books) and [Grimdark Fantasy Collection](/collections/grimdark-fantasy/)."
+            }
+        ]
     },
     {
         "genre": "Isekai",
@@ -782,13 +977,43 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Urban Fantasy",
-        "metaTitle": "Best Long Urban Fantasy Audiobooks & Hidden-World Series | TLBC",
-        "intro": "Secret supernatural syndicates, arcane detectives, and ancient monsters hiding in plain sight beneath neon city streets. Discover our top long-form urban fantasy audiobooks."
+        "metaTitle": "Best Long Urban Fantasy Audiobooks (2027 · 32 Books) | TLBC",
+        "metaDescription": "Discover 32 long urban fantasy audiobooks (10 to 30+ hours), from Sarah J. Maas’s Crescent City and Fonda Lee’s Jade Legacy to L.L. Starling’s Between.",
+        "intro": "Secret supernatural syndicates, arcane detectives, and ancient monsters hiding in plain sight beneath neon city streets. Discover our top long-form urban fantasy audiobooks.",
+        "faqs": [
+            {
+                "question": "What are the longest urban fantasy audiobooks for 1 Audible credit?",
+                "answer": "L.L. Starling’s cozy-wit portal comedy [Between](/book/between-ll-starling/) leads at 30h 17m, followed by Sarah J. Maas’s *Crescent City* epics—[House of Flame and Shadow](/book/house-of-flame-and-shadow-sarah-j-maas/) (29h 42m), [House of Earth and Blood](/book/house-of-earth-and-blood-sarah-j-maas/) (27h 50m), and [House of Sky and Breath](/book/house-of-sky-and-breath-sarah-j-maas/) (27h 42m)—and Fonda Lee’s [Jade Legacy](/book/jade-legacy-fonda-lee/) (26h 41m)."
+            },
+            {
+                "question": "What is the best urban fantasy audiobook to start with?",
+                "answer": "Start with [House of Earth and Blood](/book/house-of-earth-and-blood-sarah-j-maas/) (27h 50m) for high-stakes romantic murder mystery, Fonda Lee’s [Jade City](/book/jade-city-fonda-lee/) (19h 14m) for magical mafia warfare, or [Between](/book/between-ll-starling/) (30h 17m) for hilarious dual-narrator charm."
+            },
+            {
+                "question": "Looking for more modern witches, vampires, or romantasy?",
+                "answer": "Explore our [Vampires Hub](/genre/vampires/), [Witches Hub](/genre/witches/), and [Romantasy Hub](/genre/romantasy/)."
+            }
+        ]
     },
     {
         "genre": "Military Fantasy",
-        "metaTitle": "Best Long Military Fantasy Audiobooks & Campaign Epics | TLBC",
-        "intro": "Shield walls, black-powder tactics, mercenary companies, and battle-scarred soldiers holding the line against magic. Explore the finest long military fantasy audiobooks."
+        "metaTitle": "Best Long Military Fantasy Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 35 tactical long military fantasy audiobooks (10 to 45+ hours), from Steven Erikson’s Malazan saga to Glen Cook and Brian McClellan.",
+        "intro": "Shield walls, black-powder tactics, mercenary companies, and battle-scarred soldiers holding the line against magic. Explore the finest long military fantasy audiobooks.",
+        "faqs": [
+            {
+                "question": "What are the longest military fantasy audiobooks for 1 Audible credit?",
+                "answer": "Steven Erikson’s *Malazan Book of the Fallen* owns the marathon crown: [The Crippled God](/book/the-crippled-god-steven-erikson/) (45h 20m), [Toll the Hounds](/book/toll-the-hounds-steven-erikson/) (44h), [Reaper’s Gale](/book/reapers-gale-steven-erikson/) (43h 56m), and [Memories of Ice](/book/memories-of-ice-steven-erikson/) (43h 54m) all offer massive single-credit value."
+            },
+            {
+                "question": "What is the best military fantasy series for newcomers?",
+                "answer": "Start with Glen Cook’s gritty mercenary classic [The Black Company](/book/the-black-company-glen-cook/) (10h 19m), Brian McClellan’s gunpowder campaign [Promise of Blood](/book/promise-of-blood-brian-mcclellan/) (19h 28m), or Steven Erikson’s [Gardens of the Moon](/book/gardens-of-the-moon-steven-erikson/) (26h 4m)."
+            },
+            {
+                "question": "Want gunpowder empires or orbital fleet warfare next?",
+                "answer": "Visit our [Flintlock Fantasy Hub](/genre/flintlock-fantasy/), [Grimdark Hub](/genre/grimdark/), or [Military Sci-Fi Hub](/genre/military-sci-fi/)."
+            }
+        ]
     },
     {
         "genre": "Dystopian",
@@ -817,8 +1042,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Portal Fantasy",
-        "metaTitle": "Best Long Portal Fantasy Audiobooks & Otherworld Journeys | TLBC",
-        "intro": "Step through hidden doors, ancient standing stones, or cosmic rifts into unforgettable strange new realms. Explore our curated collection of long portal fantasy audiobooks."
+        "metaTitle": "Best Long Portal Fantasy Audiobooks (2027) | TLBC",
+        "metaDescription": "Step into 27 long portal fantasy audiobooks (10 to 61 hours), from The Wandering Inn and Chrysalis to He Who Fights with Monsters, with Soundchecks.",
+        "intro": "Step through hidden doors, ancient standing stones, or cosmic rifts into unforgettable strange new realms. Explore our curated collection of long portal fantasy audiobooks.",
+        "faqs": [
+            {
+                "question": "How is Portal Fantasy different from Isekai?",
+                "answer": "Both send characters from the ordinary world into a magical realm. Traditional portal fantasy draws on Western classics from *Narnia* to *Outlander*, whereas [Isekai](/genre/isekai/) borrows from Japanese and web-novel traditions—often pairing new-world arrival with [LitRPG](/genre/litrpg/) power progression."
+            },
+            {
+                "question": "What are the longest portal fantasy audiobooks worth 1 Audible credit?",
+                "answer": "Pirateaba’s [The Wandering Inn: Book 2](/book/the-wandering-inn-book-2-pirateaba/) runs 61h 4m (following Book 1’s 43h 10m), RinoZ’s [Chrysalis, Books 1-3](/book/chrysalis-books-1-3-rinoz/) packs 54h 41m into one credit, and [The Last Light](/book/the-last-light-the-wandering-inn-book-5-pirateaba/) clocks in at 52h 17m."
+            },
+            {
+                "question": "Where should I start if I want a huge portal-fantasy audio series?",
+                "answer": "Start with [The Wandering Inn: Book 1](/book/the-wandering-inn-book-1-pirateaba/) (43h 10m) or browse our [Isekai Hub](/genre/isekai/) and [LitRPG & GameLit Collection](/collections/litrpg-gamelit/)."
+            }
+        ]
     },
     {
         "genre": "Philosophy",
@@ -847,8 +1087,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Vampires",
-        "metaTitle": "Best Long Vampire Audiobooks & Gothic Blood Epics | TLBC",
-        "intro": "From Victorian Dracula lore and dark-academia blood courts to post-apocalyptic viral nightmares. Sink your teeth into our best long vampire audiobooks."
+        "metaTitle": "Best Long Vampire Audiobooks (2027 · 17 Epics) | TLBC",
+        "metaDescription": "Sink your teeth into 17 long vampire audiobooks (15 to 39+ hours), from Dan Simmons, Justin Cronin’s The Passage, and Jay Kristoff to Dracula.",
+        "intro": "From Victorian Dracula lore and dark-academia blood courts to post-apocalyptic viral nightmares. Sink your teeth into our best long vampire audiobooks.",
+        "faqs": [
+            {
+                "question": "What are the longest vampire audiobooks for 1 Audible credit?",
+                "answer": "Dan Simmons’s psychic-vampire thriller [Carrion Comfort](/book/carrion-comfort-dan-simmons/) runs 39h 27m, Justin Cronin’s post-apocalyptic saga [The Passage](/book/the-passage-justin-cronin/) runs 36h 49m, and Jay Kristoff’s *Empire of the Vampire* epics run up to 34h 41m in [Empire of the Dawn](/book/empire-of-the-dawn-jay-kristoff/) and 31h 34m in [Empire of the Damned](/book/empire-of-the-damned-jay-kristoff/)."
+            },
+            {
+                "question": "What is the best classic or gothic vampire audiobook?",
+                "answer": "Start with the full-cast [Dracula (Audible Edition)](/book/dracula-audible-edition-bram-stoker/) (15h 27m, featuring Tim Curry and Alan Cumming) or Elizabeth Kostova’s scholarly European chase [The Historian](/book/the-historian-elizabeth-kostova/) (26h 5m)."
+            },
+            {
+                "question": "Want more gothic horror and supernatural marathons?",
+                "answer": "Browse our [Gothic Hub](/genre/gothic/), [Dark Fantasy Hub](/genre/dark-fantasy/), and [Horror Hub](/genre/horror/)."
+            }
+        ]
     },
     {
         "genre": "Tragedy",
@@ -1057,13 +1312,43 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Technothriller",
-        "metaTitle": "Best Long Technothriller & High-Tech Suspense Audiobooks | TLBC",
-        "intro": "Runaway genetic engineering, wartime cryptography, orbital emergencies, and high-stakes military hardware pushed to breaking point. Dive into razor-sharp long technothriller audiobooks where real-world science, code, and technology drive relentless suspense."
+        "metaTitle": "Best Long Technothriller Audiobooks (2027 · 12 Books) | TLBC",
+        "metaDescription": "Explore 12 razor-sharp long technothriller audiobooks (14 to 42+ hours), from Neal Stephenson’s Cryptonomicon and Reamde to Tom Clancy and Andy Weir.",
+        "intro": "Runaway genetic engineering, wartime cryptography, orbital emergencies, and high-stakes military hardware pushed to breaking point. Dive into razor-sharp long technothriller audiobooks where real-world science, code, and technology drive relentless suspense.",
+        "faqs": [
+            {
+                "question": "What are the longest technothriller audiobooks for 1 Audible credit?",
+                "answer": "Neal Stephenson dominates marathon technothrillers with [Cryptonomicon](/book/cryptonomicon-neal-stephenson/) (42h 53m), [Reamde](/book/reamde-neal-stephenson/) (38h), and [Seveneves](/book/seveneves-neal-stephenson/) (31h 55m), alongside Tom Clancy’s Cold War classic [Red Storm Rising](/book/red-storm-rising-tom-clancy/) (31h 12m)."
+            },
+            {
+                "question": "What is the most accessible modern technothriller audiobook to start with?",
+                "answer": "Andy Weir’s [Project Hail Mary](/book/project-hail-mary/) (16h 10m) turns real-world orbital engineering into pure suspense, while William Gibson’s [The Peripheral](/book/the-peripheral-william-gibson/) (14h 15m) blends bleeding-edge tech with razor-sharp noir."
+            },
+            {
+                "question": "Want adjacent spycraft or cyber-future listens?",
+                "answer": "Explore our [Spy Thriller Hub](/genre/spy-thriller/), [Cyberpunk Hub](/genre/cyberpunk/), and [Hard Sci-Fi Hub](/genre/hard-sci-fi/)."
+            }
+        ]
     },
     {
         "genre": "Witches",
-        "metaTitle": "Best Long Witch & Witchcraft Audiobooks (10+ Hours) | TLBC",
-        "intro": "Ancient covens, forbidden grimoires, sun-drenched Greek sorceresses, and haunted Puritan woods where old pacts still stir. Explore our most spellbinding long witch audiobooks blending dark academia, folk horror, myth, and cozy magic."
+        "metaTitle": "Best Long Witch & Witchcraft Audiobooks (2027) | TLBC",
+        "metaDescription": "Discover 12 spellbinding long witch audiobooks (12 to 45+ hours), from Deborah Harkness’s All Souls trilogy and Between to Circe and The Wandering Inn.",
+        "intro": "Ancient covens, forbidden grimoires, sun-drenched Greek sorceresses, and haunted Puritan woods where old pacts still stir. Explore our most spellbinding long witch audiobooks blending dark academia, folk horror, myth, and cozy magic.",
+        "faqs": [
+            {
+                "question": "What are the best long witch audiobook series for Audible credit value?",
+                "answer": "Deborah Harkness’s Oxford-and-alchemy *All Souls* trilogy delivers over 72 hours across [A Discovery of Witches](/book/a-discovery-of-witches-deborah-harkness/) (23h 59m), [Shadow of Night](/book/shadow-of-night-deborah-harkness/) (24h 50m), and [The Book of Life](/book/the-book-of-life-deborah-harkness/) (23h 30m), while Pirateaba’s [Witch of Webs](/book/witch-of-webs-the-wandering-inn-book-12-pirateaba/) spans 45h 53m."
+            },
+            {
+                "question": "What is the best cozy or mythic witch audiobook to listen to first?",
+                "answer": "Try L.L. Starling’s hilarious slow-burn fairy-tale comedy [Between](/book/between-ll-starling/) (30h 17m) or Madeline Miller’s unforgettable Greek sorceress portrait [Circe](/book/circe/) (12h 8m, Perdita Weeks)."
+            },
+            {
+                "question": "Looking for more folklore, dark academia, or pagan chills?",
+                "answer": "Browse our [Folk Horror Hub](/genre/folk-horror/), [Dark Academia Collection](/collections/dark-academia/), and [Mythology Collection](/collections/mythology-epics/)."
+            }
+        ]
     },
     {
         "genre": "Winter",
@@ -1102,6 +1387,26 @@ export const genreData: GenreMeta[] = [
             {
                 "question": "Where can I find even more high-stakes action and expedition audiobooks?",
                 "answer": "Explore our wider [Action](/genre/action/) and [Adventure](/genre/adventure/) hubs, or pair explosive space warfare with our curated [Space Opera Collection](/collections/space-opera/)."
+            }
+        ]
+    },
+    {
+        "genre": "Biopunk",
+        "metaTitle": "Best Long Biopunk Sci-Fi Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 8 mind-bending biopunk sci-fi audiobooks (16 to 48+ hours), from Peter F. Hamilton’s Night’s Dawn trilogy to Adrian Tchaikovsky’s Children of Time.",
+        "intro": "Living starships, engineered ecosystems, sentient genetic adaptations, and biotech pushing human biology past its limits. Explore our best long biopunk sci-fi audiobooks with Narrator Soundchecks.",
+        "faqs": [
+            {
+                "question": "What is biopunk sci-fi?",
+                "answer": "While cyberpunk focuses on silicon chips and hackers, biopunk explores synthetic biology, genetic engineering, living habitats, and engineered evolution—from sentient organic starships in Peter F. Hamilton’s [The Reality Dysfunction](/book/the-reality-dysfunction-peter-f-hamilton/) (41h 6m) to uplifted spider civilizations in Adrian Tchaikovsky’s [Children of Time](/book/children-of-time/) (16h 31m)."
+            },
+            {
+                "question": "What are the longest biopunk audiobooks for 1 Audible credit?",
+                "answer": "Peter F. Hamilton’s *Night’s Dawn* trilogy delivers over 129 hours of bio-engineered space opera across [The Reality Dysfunction](/book/the-reality-dysfunction-peter-f-hamilton/) (41h 6m), [The Neutronium Alchemist](/book/the-neutronium-alchemist-peter-f-hamilton/) (40h 21m), and [The Naked God](/book/the-naked-god-peter-f-hamilton/) (48h 37m)."
+            },
+            {
+                "question": "Want more hard biology, alien contact, or cyber-thrillers?",
+                "answer": "Explore Adrian Tchaikovsky’s [Children of Strife](/book/children-of-strife-adrian-tchaikovsky/) (20h 7m) on our [First Contact Hub](/genre/first-contact/), or visit our [Hard Sci-Fi](/genre/hard-sci-fi/) and [Cyberpunk](/genre/cyberpunk/) hubs."
             }
         ]
     }
