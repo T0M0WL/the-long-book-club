@@ -148,8 +148,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Cozy Fantasy",
-        "metaTitle": "Best Long Cozy Fantasy Audiobooks (10+ Hours) | The Long Book Club",
-        "intro": "Warm teacups, low-stakes comfort, found families, and gentle magic. Cozy fantasy strips away world-ending apocalyptic stress in favor of seaside bakeries, quiet tea shops, and deep character connections. Explore our curated selection of 10+ to 30+ hour comfort audiobooks perfect for unwinding and escaping daily stress."
+        "metaTitle": "Best Long Cozy Fantasy Audiobooks (2027) | TLBC",
+        "metaDescription": "Unwind with 40+ best long cozy fantasy audiobooks (10 to 61 hours), from The Hands of the Emperor and Beware of Chicken to TJ Klune, with Soundchecks.",
+        "intro": "Warm teacups, low-stakes comfort, found families, and gentle magic. Cozy fantasy strips away world-ending apocalyptic stress in favor of seaside bakeries, quiet tea shops, and deep character connections. Explore our curated selection of 10+ to 30+ hour comfort audiobooks perfect for unwinding and escaping daily stress.",
+        "faqs": [
+            {
+                "question": "What are the longest cozy fantasy audiobooks for maximum credit value?",
+                "answer": "Victoria Goddard’s heartwarming bureaucratic epic [The Hands of the Emperor](/book/the-hands-of-the-emperor-victoria-goddard/) spans 31 hours and 37 minutes, while Pirateaba’s slice-of-life fantasy series starts with [The Wandering Inn: Book 1](/book/the-wandering-inn-book-1-pirateaba/) (43h 10m) and climbs to 61 hours in Book 2."
+            },
+            {
+                "question": "What is the best cozy fantasy audiobook to listen to first?",
+                "answer": "Start with TJ Klune’s [The House in the Cerulean Sea](/book/the-house-in-the-cerulean-sea-tj-klune/) (12h 12m), Heather Fawcett’s [Emily Wilde’s Encyclopaedia of Faeries](/book/emily-wildes-encyclopaedia-of-faeries-heather-fawcett/) (12h 5m), or Casualfarmer’s [Beware of Chicken](/book/beware-of-chicken-casualfarmer/) (12h 35m, narrated by Travis Baldree)."
+            },
+            {
+                "question": "Where can I see your hand-picked starter list of low-stakes comfort listens?",
+                "answer": "Browse our curated [Cozy Fantasy & Slice-of-Life Collection](/collections/cozy-fantasy/) or read our Journal deep-dive [Tea Shops vs. Wastelands](/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/)."
+            }
+        ]
     },
     {
         "genre": "Slice of Life",
@@ -168,8 +183,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Space Opera",
-        "metaTitle": "Best Long Space Opera Audiobooks (10+ Hours) | The Long Book Club",
-        "intro": "Colossal starfleets, warring interstellar dynasties, sentient warships, and ancient cosmic mysteries. Explore our curated selection of 10+ to 37+ hour space opera audiobooks that deliver galaxy-spanning immersion and extraordinary credit value."
+        "metaTitle": "Best Long Space Opera Audiobooks (2027 · 10+ Hr) | TLBC",
+        "metaDescription": "Explore 70+ best long space opera audiobooks (10 to 85 hours), from Galaxy Outlaws and Peter F. Hamilton to Dune and Sun Eater, with Soundchecks.",
+        "intro": "Colossal starfleets, warring interstellar dynasties, sentient warships, and ancient cosmic mysteries. Explore our curated selection of 10+ to 37+ hour space opera audiobooks that deliver galaxy-spanning immersion and extraordinary credit value.",
+        "faqs": [
+            {
+                "question": "What is the longest space opera audiobook for 1 Audible credit?",
+                "answer": "J.S. Morin’s [Galaxy Outlaws: The Complete Black Ocean Mobius Missions](/book/galaxy-outlaws-js-morin/) tops the genre at 85 hours and 6 minutes for one credit, followed by Peter F. Hamilton’s [The Naked God](/book/the-naked-god-peter-f-hamilton/) (48h 37m) and Christopher Ruocchio’s [Shadows Upon Time](/book/shadows-upon-time-christopher-ruocchio/) (44h 26m)."
+            },
+            {
+                "question": "Where should I start with long space opera audiobooks?",
+                "answer": "Begin with Frank Herbert’s [Dune](/book/dune-frank-herbert/) (21h 2m), Peter F. Hamilton’s [Pandora’s Star](/book/pandoras-star-peter-f-hamilton/) (37h 30m), or James S.A. Corey’s [Leviathan Wakes](/book/leviathan-wakes-james-sa-corey/). For our hand-picked starting order, visit the [Space Opera Collection](/collections/space-opera/)."
+            },
+            {
+                "question": "Do you have a complete listening order for the Dune audiobooks?",
+                "answer": "Yes—explore all 27 titles spanning 523+ hours in our [Complete Dune Universe Collection](/collections/dune-universe/) and [Dune: Part Three Listening Guide](/journal/dune-part-three-books-in-order-how-the-films-map-to-frank-herberts-audiobooks/)."
+            }
+        ]
     },
     {
         "genre": "Galactic Empire",
@@ -193,8 +223,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Spy Thriller",
-        "metaTitle": "Best Long Spy Thriller Audiobooks (10+ Hours) | The Long Book Club",
-        "intro": "Pulse-pounding manhunts, lethal assassins, deep-cover infiltrators, and classified dossiers. Explore gripping, credit-maximizing spy thriller audiobooks that combine razor-sharp procedural tradecraft with relentless international suspense."
+        "metaTitle": "Best Long Spy Thriller Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 25+ best long spy thriller audiobooks (10 to 22+ hours), from Terry Hayes’s I Am Pilgrim to John le Carré and Robert Harris, with Soundchecks.",
+        "intro": "Pulse-pounding manhunts, lethal assassins, deep-cover infiltrators, and classified dossiers. Explore gripping, credit-maximizing spy thriller audiobooks that combine razor-sharp procedural tradecraft with relentless international suspense.",
+        "faqs": [
+            {
+                "question": "What is the longest modern spy thriller audiobook in the archive?",
+                "answer": "Terry Hayes’s global intelligence juggernaut [I Am Pilgrim](/book/i-am-pilgrim-terry-hayes/) clocks in at 22 hours and 41 minutes, closely followed by John le Carré’s [The Honourable Schoolboy](/book/the-honourable-schoolboy-john-le-carre/) (20h 31m) and [A Perfect Spy](/book/a-perfect-spy/) (19h 59m)."
+            },
+            {
+                "question": "What is the best espionage audiobook for Cold War tradecraft fans?",
+                "answer": "Start with John le Carré’s [The Honourable Schoolboy](/book/the-honourable-schoolboy-john-le-carre/) or Robert Harris’s historical intelligence thriller [An Officer and a Spy](/book/an-officer-and-a-spy/) (16h 4m), and explore our curated [British Espionage Collection](/collections/british-espionage/)."
+            },
+            {
+                "question": "Are there tech-forward or modern geopolitical spy audiobooks here?",
+                "answer": "Yes: try William Gibson’s [Zero History](/book/zero-history-william-gibson/) (15h 4m) or browse our [Technothriller](/genre/technothriller/) hub for cyber-espionage and modern military intrigue."
+            }
+        ]
     },
     {
         "genre": "World War II",
@@ -263,8 +308,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Hard Sci-Fi",
-        "metaTitle": "Best Long Hard Sci-Fi Audiobooks (20+ Hours) | The Long Book Club",
-        "intro": "Rigorous physics, orbital mechanics, evolutionary biology, and deep-time engineering. Explore scientifically grounded, brain-expanding hard sci-fi audiobooks with massive credit value."
+        "metaTitle": "Best Long Hard Sci-Fi Audiobooks (2027 · 20+ Hr) | TLBC",
+        "metaDescription": "Explore 30 best long hard sci-fi audiobooks (16 to 48+ hours), from Peter F. Hamilton and Neal Stephenson to Andy Weir, with Soundchecks and previews.",
+        "intro": "Rigorous physics, orbital mechanics, evolutionary biology, and deep-time engineering. Explore scientifically grounded, brain-expanding hard sci-fi audiobooks with massive credit value.",
+        "faqs": [
+            {
+                "question": "What are the longest hard sci-fi audiobooks for 1 Audible credit?",
+                "answer": "Peter F. Hamilton dominates marathon hard sci-fi: [The Naked God](/book/the-naked-god-peter-f-hamilton/) (48h 37m), [Judas Unchained](/book/judas-unchained-peter-f-hamilton/) (41h 22m), [The Reality Dysfunction](/book/the-reality-dysfunction-peter-f-hamilton/) (41h 6m), and [Pandora’s Star](/book/pandoras-star-peter-f-hamilton/) (37h 30m) all deliver colossal single-credit value."
+            },
+            {
+                "question": "What is the most accessible hard sci-fi audiobook to start with?",
+                "answer": "Andy Weir’s [Project Hail Mary](/book/project-hail-mary/) (16h 10m) is the gold-standard gateway listen with infectious problem-solving energy, while Neal Stephenson’s [Anathem](/book/anathem-neal-stephenson/) (32h 45m) and [Cryptonomicon](/book/cryptonomicon-neal-stephenson/) (42h 53m) reward listeners craving deep intellectual immersion."
+            },
+            {
+                "question": "How does Hard Sci-Fi connect to Space Opera on The Long Book Club?",
+                "answer": "Many epic authors blend rigorous physics with galactic empires—explore our [Space Opera](/genre/space-opera/) hub and [Space Opera Collection](/collections/space-opera/) for even more 20-to-85-hour starfaring marathons."
+            }
+        ]
     },
     {
         "genre": "Gothic",
@@ -283,8 +343,27 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Romantasy",
-        "metaTitle": "Best Long Romantasy Audiobooks (20+ Hours) | The Long Book Club",
-        "intro": "High stakes, dangerous magic, and scorching romantic tension. Dive into the finest, most immersive long romantasy audiobooks with slow-burn chemistry and sprawling world-building."
+        "metaTitle": "Best Long Romantasy Audiobooks (2027 · 20+ Hr) | TLBC",
+        "metaDescription": "Discover 20+ best long romantasy audiobooks (12 to 38+ hours), from Sarah J. Maas and Rebecca Yarros to Samantha Shannon, with Soundchecks and previews.",
+        "intro": "High stakes, dangerous magic, and scorching romantic tension. Dive into the finest, most immersive long romantasy audiobooks with slow-burn chemistry and sprawling world-building.",
+        "faqs": [
+            {
+                "question": "What are the longest romantasy audiobooks for 1 Audible credit?",
+                "answer": "Samantha Shannon’s [A Day of Fallen Night](/book/a-day-of-fallen-night-samantha-shannon/) leads at 38 hours and 48 minutes, followed by Jacqueline Carey’s [Kushiel’s Dart](/book/kushiels-dart-jacqueline-carey/) (31h 5m), Sarah J. Maas’s [House of Flame and Shadow](/book/house-of-flame-and-shadow-sarah-j-maas/) (29h 42m), and Rebecca Yarros’s [Iron Flame](/book/iron-flame-rebecca-yarros/) (28h 16m)."
+            },
+            {
+                "question": "What is the best long romantasy audiobook to start with?",
+                "answer": "Start with Rebecca Yarros’s [Fourth Wing](/book/fourth-wing-rebecca-yarros/) (22h 2m) for relentless dragon-rider academy stakes, Sarah J. Maas’s [A Court of Thorns and Roses](/book/a-court-of-thorns-and-roses-sarah-j-maas/) (16h 7m) for fae court intrigue, or Samantha Shannon’s standalone [The Priory of the Orange Tree](/book/the-priory-of-the-orange-tree-samantha-shannon/) (25h 52m)."
+            },
+            {
+                "question": "Are top romantasy series available on Spotify Unlimited or Audible?",
+                "answer": "Several major series including *Fourth Wing* and *A Court of Thorns and Roses* appear in Spotify’s paid Audiobooks+ Unlimited Catalog, while 28-to-38-hour doorstoppers outside that shelf quickly hit monthly hour caps. Compare both in our [Spotify vs. Audible 2027 guide](/journal/spotify-vs-audible-for-40-hour-audiobooks/)."
+            },
+            {
+                "question": "Where can I find curated romantasy picks by mood and spice?",
+                "answer": "Visit our [Epic Romantasy Collection](/collections/romantasy/) or read our Journal essay on [why the best romantasy requires a 20+ hour commitment](/journal/the-art-of-the-slow-burn-why-the-best-romantasy-requires-a-20-hour-commitment/)."
+            }
+        ]
     },
     {
         "genre": "Silkpunk",
@@ -303,8 +382,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Mystery",
-        "metaTitle": "Best Long Mystery Audiobooks (10+ Hours) | The Long Book Club",
-        "intro": "Unravel complex webs of deceit, brilliant deduction, and gripping investigations. The definitive collection of 10+ hour mystery audiobooks that maximize your credit."
+        "metaTitle": "Best Long Mystery Audiobooks (2027 · 10+ Hours) | TLBC",
+        "metaDescription": "Explore 170+ of the best long mystery audiobooks (10 to 72 hours), from Stephen Fry’s Sherlock Holmes to Tana French and Nordic Noir, with Soundchecks.",
+        "intro": "Unravel complex webs of deceit, brilliant deduction, and gripping investigations. The definitive collection of 10+ hour mystery audiobooks that maximize your credit.",
+        "faqs": [
+            {
+                "question": "What is the longest mystery audiobook for 1 Audible credit?",
+                "answer": "Stephen Fry’s [Sherlock Holmes: The Definitive Collection](/book/sherlock-holmes-the-definitive-collection-arthur-conan-doyle/) delivers 71 hours and 57 minutes of Arthur Conan Doyle’s complete mysteries on a single credit, while [Edgar Allan Poe: The Complete Works Collection](/book/complete-stories-edgar-allan-poe/) runs 48 hours and 26 minutes."
+            },
+            {
+                "question": "What are the best modern mystery and detective audiobooks over 15 hours?",
+                "answer": "Try Tana French’s [The Keeper](/book/the-keeper-tana-french/) (19h 45m), Jo Nesbø’s [The Kingdom](/book/the-kingdom-jo-nesbo/) (17h 45m), Stieg Larsson’s [The Girl with the Dragon Tattoo](/book/the-girl-with-the-dragon-tattoo-stieg-larsson/) (16h 14m), or Søren Sveistrup’s [The Chestnut Man](/book/the-chestnut-man-soren-sveistrup/) (17h 5m)."
+            },
+            {
+                "question": "Do you have curated lists for cozy mysteries or Scandinavian crime?",
+                "answer": "Yes: browse our [Nordic Noir & Scandi Crime Collection](/collections/nordic-noir/) for sub-zero police procedurals, or our [Cozy Crime & Village Mystery Collection](/collections/cozy-crime/) for clever armchair detective listens."
+            }
+        ]
     },
     {
         "genre": "Whodunnit",
@@ -403,8 +497,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Dark Fantasy",
-        "metaTitle": "Best Long Dark Fantasy Audiobooks & Gothic Epics | TLBC",
-        "intro": "Where lush fantasy world-building meets nightmare monsters, cursed empires, and razor-sharp dread. Discover atmospheric long-form dark fantasy audiobooks for late-night listening."
+        "metaTitle": "Best Long Dark Fantasy Audiobooks (2027) | TLBC",
+        "metaDescription": "Discover 60+ best long dark fantasy audiobooks (10 to 47+ hours), from Stephen King’s The Stand and Robin Hobb to SenLinYu and Christopher Ruocchio.",
+        "intro": "Where lush fantasy world-building meets nightmare monsters, cursed empires, and razor-sharp dread. Discover atmospheric long-form dark fantasy audiobooks for late-night listening.",
+        "faqs": [
+            {
+                "question": "What are the longest dark fantasy audiobooks worth 1 Audible credit?",
+                "answer": "Stephen King’s uncut [The Stand](/book/the-stand-stephen-king/) runs 47 hours and 47 minutes, Christopher Ruocchio’s [Shadows Upon Time](/book/shadows-upon-time-christopher-ruocchio/) runs 44 hours and 26 minutes, SenLinYu’s gothic alchemical epic [Alchemised](/book/alchemised-senlinyu/) clocks in at 36h 15m, and Robin Hobb’s [Ship of Magic](/book/ship-of-magic-robin-hobb/) runs 35h 21m."
+            },
+            {
+                "question": "What is the difference between Dark Fantasy and Grimdark Fantasy?",
+                "answer": "Dark Fantasy leans into gothic dread, supernatural horror, and cursed magic systems, whereas [Grimdark Fantasy](/collections/grimdark-fantasy/) centres on cynical antiheroes, brutal realism, and moral grey politics like Joe Abercrombie’s *The First Law*."
+            },
+            {
+                "question": "Which dark fantasy audiobook has standout atmospheric narration?",
+                "answer": "Try Grover Gardner on [The Stand](/book/the-stand-stephen-king/), Samuel Roukin on Christopher Ruocchio’s *Sun Eater* books like [Demon in White](/book/demon-in-white-christopher-ruocchio/) (35h 59m), or explore our [Dark Academia Collection](/collections/dark-academia/) for brooding occult campuses."
+            }
+        ]
     },
     {
         "genre": "Sci-Fi",
@@ -733,8 +842,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Winter",
-        "metaTitle": "Best Long Winter Audiobooks: Folklore, Noir & Fireside Epics | TLBC",
-        "intro": "Snowbound Slavic fairytales, candlelit Victorian ghost stories, icy Nordic noir, and sweeping wartime winter romances. Settle into atmospheric 10-to-48-hour winter audiobooks built for dark December evenings and freezing January nights."
+        "metaTitle": "Best Long Winter Audiobooks (2027 · 10+ Hours) | TLBC",
+        "metaDescription": "Settle in with 17 atmospheric long winter audiobooks (10 to 48 hours): Slavic folklore, Dickens fireside classics, ghost stories, and winter romance.",
+        "intro": "Snowbound Slavic fairytales, candlelit Victorian ghost stories, icy Nordic noir, and sweeping wartime winter romances. Settle into atmospheric 10-to-48-hour winter audiobooks built for dark December evenings and freezing January nights.",
+        "faqs": [
+            {
+                "question": "What are the longest winter audiobooks for dark January nights?",
+                "answer": "[Edgar Allan Poe: The Complete Works Collection](/book/complete-stories-edgar-allan-poe/) delivers 48 hours and 26 minutes of gothic fireside chills, Charles Dickens’s [The Pickwick Papers](/book/the-pickwick-papers-charles-dickens/) runs 32h 27m, and Paullina Simons’s wartime Leningrad romance [The Bronze Horseman](/book/the-bronze-horseman-paullina-simons/) spans 30h 43m."
+            },
+            {
+                "question": "What are the best winter folklore and ghost story audiobooks?",
+                "answer": "Try Naomi Novik’s [Spinning Silver](/book/spinning-silver-naomi-novik/) (17h 56m), Helene Wecker’s [The Golem and the Djinni](/book/the-golem-and-the-djinni-helene-wecker/) (19h 42m), or [M. R. James: The Complete Ghost Stories Collection](/book/complete-ghost-stories-m-r-james/) (18h 42m)."
+            },
+            {
+                "question": "Where can I browse winter audiobooks organised by mood?",
+                "answer": "Visit our 26-book [Best Long Winter Audiobooks Collection](/collections/winter-audiobooks/) (grouped into Folklore, Dark Academia, Nordic Noir, Romance, and Fireside Classics) or read our [Hibernation Listening Journal essay](/journal/hibernation-listening-why-long-winter-books-are-made-for-20-hour-audiobooks/)."
+            }
+        ]
     },
     {
         "genre": "Action & Adventure",

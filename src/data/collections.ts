@@ -65,6 +65,8 @@ export const collections: Collection[] = [
     {
         id: 'dune-universe',
         title: 'The Complete Dune Universe: Every Audiobook in Order',
+        metaTitle: 'Dune Audiobooks in Order: Complete 523+ Hour Guide | TLBC',
+        metaDescription: 'All 27 Dune audiobooks in order (523+ hours): Frank Herbert’s original 6 novels, Brian Herbert prequels, Dune: Part Three mapping, and edition Soundchecks.',
         slug: 'dune-universe',
         coverUrl: '/covers/dune-frank-herbert.jpg',
         cardOverview: 'From a car-manual publisher’s gamble to 523+ hours of sci-fi audio. Every Frank Herbert classic, expanded prequel, finale, and companion history mapped in order.',
@@ -198,6 +200,24 @@ export const collections: Collection[] = [
             ],
             footerMarkdown: 'Want a chapter-by-chapter breakdown of how Villeneuve’s three movies line up with Frank Herbert’s books? Read our [Dune: Part Three & Complete Audiobook Listening Guide](/journal/dune-part-three-books-in-order-how-the-films-map-to-frank-herberts-audiobooks/) in the Journal.'
         },
+        faqs: [
+            {
+                question: 'Should I listen to the Dune audiobooks in publication order or chronological order?',
+                answer: 'Always start in **publication order** with Frank Herbert’s original six novels (100h 25m total), beginning with [Dune](/book/dune-frank-herbert/) (21h 2m) and [Dune Messiah](/book/dune-messiah-frank-herbert/) (9h 7m). Once you finish [Chapterhouse: Dune](/book/chapterhouse-dune-frank-herbert/), branch into Brian Herbert and Kevin J. Anderson’s prequels like [Sisterhood of Dune](/book/sisterhood-of-dune-brian-herbert-kevin-j-anderson/) or the finale [Hunters of Dune](/book/hunters-of-dune-brian-herbert-kevin-j-anderson/).'
+            },
+            {
+                question: 'Which Dune audiobook does Denis Villeneuve’s Dune: Part Three adapt?',
+                answer: '*Dune: Part One* and *Part Two* adapted all of Book 1 ([Dune](/book/dune-frank-herbert/)). *Dune: Part Three* adapts Book 2, [Dune Messiah](/book/dune-messiah-frank-herbert/) (9h 7m), leaving Books 3 to 6—starting with [Children of Dune](/book/children-of-dune-frank-herbert/) (19h 42m)—still unadapted on the big screen.'
+            },
+            {
+                question: 'Which Dune Book 1 audiobook edition is better: 2007 full cast or the 2026 recording?',
+                answer: 'The 2007 edition alternates between full-cast scenes and Simon Vance/Scott Brick solo narration, whereas Macmillan’s November 2026 edition (23h 35m) offers a consistent single-lead performance. Compare both side by side on our [Dune review & Soundcheck page](/book/dune-frank-herbert/).'
+            },
+            {
+                question: 'How long does it take to listen to all 27 Dune audiobooks?',
+                answer: 'The complete 27-title archive totals **523 hours and 31 minutes** (461h 53m of novels plus 61h 38m of companion histories like [Dreamer of Dune](/book/dreamer-of-dune-brian-herbert/)). At one hour a day, that is well over a year of uninterrupted sci-fi listening.'
+            }
+        ],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Sage-Green.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/dune-universe-icon.svg',
         iconColor: '#2c5143',
@@ -206,6 +226,8 @@ export const collections: Collection[] = [
     {
         id: 'winter-audiobooks',
         title: 'Best Long Winter Audiobooks: Folklore, Frost & Fireside Epics',
+        metaTitle: 'Best Long Winter Audiobooks (2027 · 26 Picks) | TLBC',
+        metaDescription: '26 atmospheric long winter audiobooks (10 to 48 hours): snowbound folklore, candlelit ghost stories, icy Nordic noir, Dark Academia, and winter romance.',
         slug: 'winter-audiobooks',
         coverUrl: '/covers/spinning-silver-naomi-novik.jpg',
         cardOverview: 'Slavic winter fairytales, icy Nordic noir, snowbound Dark Academia, candlelit Dickens, and Cambridge ghost stories. 26 atmospheric 10-to-48-hour listens built for dark winter nights.',
@@ -247,6 +269,20 @@ export const collections: Collection[] = [
                 bookIds: ['707', '708', '709', '710', '711', '39', '687'],
             },
         ],
+        faqs: [
+            {
+                question: 'What is the best cozy winter fantasy audiobook on this list?',
+                answer: 'Start with Naomi Novik’s [Spinning Silver](/book/spinning-silver-naomi-novik/) (17h 56m) for frost-magic Slavic folklore, Katherine Arden’s [The Bear and the Nightingale](/book/the-bear-and-the-nightingale-katherine-arden/) (11h 48m), or Heather Fawcett’s [Emily Wilde’s Encyclopaedia of Faeries](/book/emily-wildes-encyclopaedia-of-faeries-heather-fawcett/) (12h 5m).'
+            },
+            {
+                question: 'Which winter audiobooks offer the longest runtime for 1 Audible credit?',
+                answer: 'Susanna Clarke’s [Jonathan Strange & Mr Norrell](/book/jonathan-strange-mr-norrell-susanna-clarke/) runs 32h 30m, Charles Dickens’s [The Pickwick Papers](/book/the-pickwick-papers-charles-dickens/) runs 32h 27m, Paullina Simons’s [The Bronze Horseman](/book/the-bronze-horseman-paullina-simons/) runs 30h 43m, and [Edgar Allan Poe: The Complete Works](/book/complete-stories-edgar-allan-poe/) stretches to 48h 26m.'
+            },
+            {
+                question: 'What is the best icy thriller or Nordic Noir audiobook for winter evenings?',
+                answer: 'Try Jo Nesbø’s standalone snowbound drama [The Kingdom](/book/the-kingdom-jo-nesbo/) (17h 45m), Fredrik Backman’s [Beartown](/book/beartown-fredrik-backman/) (13h 43m), or Hannah Kent’s Icelandic murder mystery [Burial Rites](/book/burial-rites-hannah-kent/) (11h 59m).'
+            }
+        ],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Purple.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/winter-audiobooks-icon.svg',
         iconColor: '#bba08f',
@@ -255,6 +291,8 @@ export const collections: Collection[] = [
     {
         id: 'best-long-books-2026',
         title: 'The Best Long Audiobooks of 2026',
+        metaTitle: 'The 21 Best Long Audiobooks of 2026 (Awards Edition) | TLBC',
+        metaDescription: 'Explore the 21 standout long audiobooks of 2026 (10 to 48 hours): Goodreads, Audie, Speakies, and Spotify #1 winners with verified Narrator Soundchecks.',
         slug: 'best-long-books-2026',
         coverUrl: '/covers/the-calamity-club-kathryn-stockett.jpg',
         cardOverview: 'Our final awards-edition showcase of 2026’s 21 finest long audiobooks: Goodreads, Audie, Speakies, Audible, and Spotify #1 winners across 10 to 48 hours.',
@@ -274,6 +312,20 @@ export const collections: Collection[] = [
                 description: '2026’s Audie, Speakies, Audible, Baillie Gifford, and Spotify #1 champions alongside Tana French’s nearly 20-hour Irish noir finale and sharp literary standouts.',
                 bookIds: ['746', '747', '748', '749', '750', '719', '671', '668', '667', '664', '665', '666'],
             },
+        ],
+        faqs: [
+            {
+                question: 'Which 2026 award-winning audiobooks are must-listens first?',
+                answer: 'Start with Audie winner [Sunrise on the Reaping](/book/sunrise-on-the-reaping-suzanne-collins/) (12h 48m), Goodreads champion [The Calamity Club](/book/the-calamity-club-kathryn-stockett/), Spotify’s #1 listen [Yesteryear](/book/yesteryear-caro-claire-burke/) (13h 47m), or Tana French’s atmospheric Irish crime finale [The Keeper](/book/the-keeper-tana-french/) (19h 45m).'
+            },
+            {
+                question: 'How long are the books in the Best of 2026 collection?',
+                answer: 'Every selection runs at least 10 hours, with flagship 2026 titans stretching from 20 to 48 hours for maximum single-credit return. Read our full editorial breakdown in [The Best Long Audiobooks of 2026 Journal guide](/journal/the-best-long-audiobooks-of-2026/).'
+            },
+            {
+                question: 'How can I get the best value buying these 2026 releases on Audible?',
+                answer: 'Use annual credits, 2-for-1 sales, and our cash-vs-credit break-even checklist inside the [2027 Audible Credit Value Playbook](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/).'
+            }
         ],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Green.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/best-of-2026-icon.svg',
@@ -411,6 +463,8 @@ export const collections: Collection[] = [
     {
         id: 'cozy-fantasy',
         title: 'Best Long Cozy Fantasy & Slice-of-Life Audiobooks',
+        metaTitle: 'Best Long Cozy Fantasy Audiobooks (2027 · 10 Picks) | TLBC',
+        metaDescription: '10 soothing long cozy fantasy audiobooks (8 to 31+ hours), from The House in the Cerulean Sea and Beware of Chicken to Emily Wilde, with Soundchecks.',
         slug: 'cozy-fantasy',
         coverUrl: '/covers/the-house-in-the-cerulean-sea-tj-klune.jpg',
         cardOverview: 'Warm teacups, seaside cottages, low-stakes comfort, and found-family sanctuaries. Soothing series-launch audiobooks delivering over 130 hours of stress-free, heart-warming escapism.',
@@ -419,6 +473,20 @@ export const collections: Collection[] = [
         editorialIntro: 'Cozy fantasy strips away world-ending perils in favor of seaside orphanages, magical bakeries, and gentle communal healing. Pioneered by novels like TJ Klune’s [The House in the Cerulean Sea](/book/the-house-in-the-cerulean-sea-tj-klune/), these slice-of-life listens prioritize warmth, eccentric found families, and comforting humor—proving that emotional stakes can be just as compelling as battlefield clashes.',
         description: 'Warm teacups, seaside cottages, low-stakes comfort, and found-family sanctuaries. Soothing series-launch audiobooks delivering over 130 hours of stress-free, heart-warming escapism.',
         bookIds: ['712', '706', '189', '190', '191', '192', '193', '194', '195', '196'],
+        faqs: [
+            {
+                question: 'Which cozy fantasy audiobook is the best long-form comfort listen?',
+                answer: 'Victoria Goddard’s [The Hands of the Emperor](/book/the-hands-of-the-emperor-victoria-goddard/) delivers 31 hours and 37 minutes of gentle world-healing and found family, while Casualfarmer’s [Beware of Chicken](/book/beware-of-chicken-casualfarmer/) (12h 35m) launches a multi-book cozy farming saga narrated by Travis Baldree.'
+            },
+            {
+                question: 'What is the best cozy fantasy audiobook if I loved Legends & Lattes?',
+                answer: 'After Travis Baldree’s [Legends & Lattes](/book/legends-and-lattes-travis-baldree/) (8h 35m), queue up Sarah Beth Durst’s [The Spellshop](/book/the-spellshop-sarah-beth-durst/) (12h 19m) for jam-making island magic, or TJ Klune’s [The House in the Cerulean Sea](/book/the-house-in-the-cerulean-sea-tj-klune/) (12h 12m).'
+            },
+            {
+                question: 'Where can I browse all 40+ cozy fantasy audiobooks in the archive?',
+                answer: 'Explore our full [Cozy Fantasy Genre Hub](/genre/cozy-fantasy/) to filter by longest runtime, Book 1s, or narrator style.'
+            }
+        ],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-Purple.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/cozy-fantasy-icon.svg',
         iconColor: '#bba08f',
@@ -443,6 +511,8 @@ export const collections: Collection[] = [
     {
         id: 'nordic-noir',
         title: 'Best Long Nordic Noir & Scandi Crime Audiobooks',
+        metaTitle: 'Best Long Nordic Noir Audiobooks (2027 · 11 Picks) | TLBC',
+        metaDescription: '11 gripping long Nordic Noir audiobooks (11 to 17+ hours), from Jo Nesbø and Stieg Larsson to Søren Sveistrup and Hannah Kent, with Narrator Soundchecks.',
         slug: 'nordic-noir',
         coverUrl: '/covers/the-girl-with-the-dragon-tattoo-stieg-larsson.jpg',
         cardOverview: 'Sub-zero procedural grit, isolated fjords, and bruised detectives uncovering dark secrets. Explore 107+ hours of bone-chilling Scandinavian suspense performed by world-class narrators.',
@@ -451,6 +521,20 @@ export const collections: Collection[] = [
         editorialIntro: 'Nordic Noir redefined international crime fiction by combining chilling sub-zero atmospheres with uncompromising social critique. From Stieg Larsson’s [The Girl with the Dragon Tattoo](/book/the-girl-with-the-dragon-tattoo-stieg-larsson/) to Jo Nesbø’s brooding detectives, these methodical investigations unfold with measured, atmospheric pacing. In audio, world-class narrators evoke every icy gust and silent interrogation with chilling, addictive precision.',
         description: 'Sub-zero procedural grit, isolated fjords, and bruised detectives uncovering dark secrets. Explore 107+ hours of bone-chilling Scandinavian suspense performed by world-class narrators.',
         bookIds: ['699', '700', '703', '173', '174', '175', '176', '177', '178', '179', '180'],
+        faqs: [
+            {
+                question: 'What is the best Nordic Noir audiobook to start with?',
+                answer: 'Stieg Larsson’s [The Girl with the Dragon Tattoo](/book/the-girl-with-the-dragon-tattoo-stieg-larsson/) (16h 14m) remains the essential classic, while Søren Sveistrup’s [The Chestnut Man](/book/the-chestnut-man-soren-sveistrup/) (17h 5m) and Jo Nesbø’s standalone [The Kingdom](/book/the-kingdom-jo-nesbo/) (17h 45m) offer gripping modern entry points.'
+            },
+            {
+                question: 'Are there standalone Scandinavian crime audiobooks that do not require a 10-book commitment?',
+                answer: 'Yes: Jo Nesbø’s [The Kingdom](/book/the-kingdom-jo-nesbo/) (17h 45m), Hannah Kent’s historical Icelandic drama [Burial Rites](/book/burial-rites-hannah-kent/) (11h 59m), and [The Chestnut Man](/book/the-chestnut-man-soren-sveistrup/) (17h 5m) all deliver complete standalone arcs.'
+            },
+            {
+                question: 'Where can I find even more long mystery and winter crime listens?',
+                answer: 'Explore our [Mystery Genre Hub](/genre/mystery/) (170+ books) or our seasonal [Best Long Winter Audiobooks Collection](/collections/winter-audiobooks/).'
+            }
+        ],
         topGraphic: '/assets/Collections-Cards-Gfx/Collection-Card-Top-DarkGrey.gif',
         iconSvg: '/assets/collections-hero-images/Collections Icons SVGs/nordic-noir-icon.svg',
         iconColor: '#e56a4e',
@@ -562,6 +646,8 @@ export const collections: Collection[] = [
     {
         id: 'romantasy',
         title: 'Epic Romantasy Long Audiobook Listens',
+        metaTitle: 'Best Long Romantasy Audiobooks (2027 · 14 Epics) | TLBC',
+        metaDescription: '14 binge-worthy long romantasy audiobooks (12 to 31+ hours), from Fourth Wing and ACOTAR to Priory of the Orange Tree and Kushiel’s Dart, with Soundchecks.',
         slug: 'romantasy',
         coverUrl: '/covers/iron-flame.jpg',
         cardOverview: 'High fantasy stakes meet scorching romance. Warring courts, deadly trials, and fierce enemies-to-lovers tension across immersive 20+ hour series-launch audio sagas.',
@@ -570,6 +656,20 @@ export const collections: Collection[] = [
         editorialIntro: 'Romantasy has revolutionized speculative fiction by infusing high-stakes epic fantasy with fierce romantic tension. From Sarah J. Maas’s court rivalries to Rebecca Yarros’s dragon-rider academies, these 20+ hour audiobooks deliver relentless pacing and emotional fireworks. Dynamic voice performances heighten every whispered bargain and battlefield clash into pure, binge-worthy audio addiction.',
         description: 'High fantasy stakes meet scorching romance. Warring courts, deadly trials, and fierce enemies-to-lovers tension across immersive 20+ hour series-launch audio sagas.',
         bookIds: ['224', '225', '159', '55', '113', '127', '111', '128', '112', '129', '130', '114', '147', '148'],
+        faqs: [
+            {
+                question: 'Which romantasy audiobook is the best entry point if I loved Fourth Wing?',
+                answer: 'After [Fourth Wing](/book/fourth-wing-rebecca-yarros/) (22h 2m), jump into Sarah J. Maas’s [A Court of Thorns and Roses](/book/a-court-of-thorns-and-roses-sarah-j-maas/) (16h 7m) or [A Court of Splintered Harmony](/book/a-court-of-splintered-harmony-sarah-j-maas/) (12h 1m), or Ilona Andrews’s [This Kingdom Will Not Kill Me](/book/this-kingdom-will-not-kill-me-maggie-the-undying-ilona-andrews/) (21h 33m).'
+            },
+            {
+                question: 'What are the longest slow-burn romantasy audiobooks on this shelf?',
+                answer: 'Jacqueline Carey’s lavish political fantasy [Kushiel’s Dart](/book/kushiels-dart-jacqueline-carey/) clocks in at 31 hours and 5 minutes, while Samantha Shannon’s dragon-filled standalone [The Priory of the Orange Tree](/book/the-priory-of-the-orange-tree-samantha-shannon/) delivers 25 hours and 52 minutes.'
+            },
+            {
+                question: 'Want to filter all 21 romantasy audiobooks by length or series starter?',
+                answer: 'Visit our [Romantasy Genre Hub](/genre/romantasy/) or read our Journal essay on [why the best romantasy demands a 20+ hour commitment](/journal/the-art-of-the-slow-burn-why-the-best-romantasy-requires-a-20-hour-commitment/).'
+            }
+        ],
         topGraphic: '/assets/Collections-Cards-Gfx/cc2-romantasy-top-gfx.gif'
     },
     {
