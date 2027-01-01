@@ -19,8 +19,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Adventure",
-        "metaTitle": "Best Long Adventure Audiobooks (20+ Hours) | TLBC",
-        "intro": "Embark on epic journeys with our curated list of long adventure audiobooks. Survival stories and grand expeditions that last for days."
+        "metaTitle": "Best Long Adventure Audiobooks (2027 · 10+ Hr) | TLBC",
+        "metaDescription": "Embark on 160+ best long adventure audiobooks (10 to 280+ hours), from Mark Twain and Jules Verne to Cycle of Arawn and Chrysalis, with Soundchecks.",
+        "intro": "Embark on epic journeys with our curated list of long adventure audiobooks. Survival stories and grand expeditions that last for days.",
+        "faqs": [
+            {
+                "question": "What are the longest adventure audiobooks for 1 Audible credit?",
+                "answer": "For record-breaking single-credit runtimes, [The Mark Twain Complete Collection](/book/the-mark-twain-complete-collection-mark-twain/) spans 280 hours, [The Cycle of Arawn](/book/the-cycle-of-arawn-edward-w-robertson/) runs 65h 54m, [The Jules Verne Collection](/book/the-jules-verne-collection-jules-verne/) runs 62h 29m, and [Chrysalis, Books 1-3](/book/chrysalis-books-1-3-rinoz/) runs 54h 41m."
+            },
+            {
+                "question": "What is the best modern adventure audiobook to listen to first?",
+                "answer": "Try Pirateaba’s portal marathon [The Wandering Inn: Book 1](/book/the-wandering-inn-book-1-pirateaba/) (43h 10m), Shannon Chakraborty’s high-seas caper [The Adventures of Amina al-Sirafi](/book/the-adventures-of-amina-al-sirafi-shannon-chakraborty/) (16h 59m), or Pierce Brown’s [Red Rising](/book/red-rising/) (16h 12m)."
+            },
+            {
+                "question": "Where can I narrow adventure listens down by subgenre?",
+                "answer": "Explore our [Action & Adventure](/genre/action-adventure/), [Pirates](/genre/pirates/), and [Space Opera](/genre/space-opera/) hubs, or filter all 745 marathons in the [Long Book Finder](/long-book-finder/)."
+            }
+        ]
     },
     {
         "genre": "Biography",
@@ -29,8 +44,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Classics",
-        "metaTitle": "Best Long Classic Audiobooks: Unabridged Epics | TLBC",
-        "intro": "Rediscover the greatest stories ever written in full, unabridged audio. From Russian doorstoppers and Victorian sagas to ancient myths, these timeless classic audiobooks reward dedicated listeners."
+        "metaTitle": "Best Long Classic Audiobooks (2027 · Unabridged) | TLBC",
+        "metaDescription": "Explore 85 unabridged long classic audiobooks (10 to 280+ hours), from Dostoyevsky, Dickens, and Dumas to Tolstoy and Sherlock Holmes, with Soundchecks.",
+        "intro": "Rediscover the greatest stories ever written in full, unabridged audio. From Russian doorstoppers and Victorian sagas to ancient myths, these timeless classic audiobooks reward dedicated listeners.",
+        "faqs": [
+            {
+                "question": "What are the longest classic audiobook box sets for 1 Audible credit?",
+                "answer": "[The Mark Twain Complete Collection](/book/the-mark-twain-complete-collection-mark-twain/) (280h), [The Fyodor Dostoyevsky Complete Collection](/book/dostoyevsky-complete-collection/) (266h 4m), [The Complete Novels of Charles Dickens: Part One](/book/complete-dickens-part-one/) (199h 26m), and Stephen Fry’s [Sherlock Holmes: The Definitive Collection](/book/sherlock-holmes-the-definitive-collection-arthur-conan-doyle/) (71h 57m) are unbeatable single-credit icons."
+            },
+            {
+                "question": "Which monumental classic novel is the easiest to enjoy in audio?",
+                "answer": "Start with Alexandre Dumas’s page-turning revenge classic [The Count of Monte Cristo](/book/the-count-of-monte-cristo-alexandre-dumas/) (52h 41m, narrated by Bill Homewood), or explore all 12 curated picks in our [Bucket List Classics Collection](/collections/bucket-list/)."
+            },
+            {
+                "question": "How do you avoid low-quality public-domain recordings on Audible?",
+                "answer": "Every classic on The Long Book Club is hand-vetted with a full Narrator Soundcheck and audio preview—plus check our [2027 Audible Credit Value Playbook](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/) for Whispersync and 2-for-1 savings on classic editions."
+            }
+        ]
     },
     {
         "genre": "Dark Academia",
@@ -39,8 +69,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Fantasy",
-        "metaTitle": "Best Epic Fantasy Audiobooks (20+ Hours) | TLBC",
-        "intro": "Get lost in massive worlds and intricate magic systems. The ultimate list of long fantasy audiobooks and sagas for serious fans."
+        "metaTitle": "Best Long Fantasy Audiobooks (2027 · 220+ Epics) | TLBC",
+        "metaDescription": "Discover 220+ best long fantasy audiobooks (10 to 65+ hours), from Brandon Sanderson and Pirateaba to Robin Hobb and Joe Abercrombie, with Soundchecks.",
+        "intro": "Get lost in massive worlds and intricate magic systems. The ultimate list of long fantasy audiobooks and sagas for serious fans.",
+        "faqs": [
+            {
+                "question": "What are the longest fantasy audiobooks available for 1 Audible credit?",
+                "answer": "Edward W. Robertson’s [The Cycle of Arawn: The Complete Trilogy](/book/the-cycle-of-arawn-edward-w-robertson/) runs 65h 54m, Brandon Sanderson’s [Wind and Truth](/book/wind-and-truth-brandon-sanderson/) runs 62h 48m, Pirateaba’s [The Wandering Inn: Book 2](/book/the-wandering-inn-book-2-pirateaba/) runs 61h 4m, and [Rhythm of War](/book/rhythm-of-war-brandon-sanderson/) clocks in at 57h 26m."
+            },
+            {
+                "question": "How should I choose between fantasy subgenres for a long listen?",
+                "answer": "Browse [Epic Fantasy](/genre/epic-fantasy/) for sweeping world-saving sagas, [Grimdark](/genre/grimdark/) for cynical antiheroes, [Cozy Fantasy](/genre/cozy-fantasy/) for low-stakes comfort, [Romantasy](/genre/romantasy/) for slow-burn romance, or [LitRPG](/genre/litrpg/) and [Cultivation](/genre/cultivation/) for addictive power progression."
+            },
+            {
+                "question": "Is Audible or Spotify better for 40-to-60-hour fantasy audiobooks?",
+                "answer": "Because 45-to-62-hour fantasy bricks exceed even Spotify’s top paid monthly hour caps, single-credit Audible ownership saves substantial money—see the exact math in our [Spotify vs. Audible 2027 guide](/journal/spotify-vs-audible-for-40-hour-audiobooks/)."
+            }
+        ]
     },
     {
         "genre": "Fiction",
@@ -49,8 +94,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Historical Fiction",
-        "metaTitle": "Long Historical Fiction Audiobooks & Sagas | TLBC",
-        "intro": "Travel back in time with sweeping historical epics. The best long historical fiction audiobooks covering the Civil War, Rome, and more."
+        "metaTitle": "Best Long Historical Fiction Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 120+ best long historical fiction audiobooks (10 to 68+ hours), from Shōgun and The Pillars of the Earth to War and Peace and A Suitable Boy.",
+        "intro": "Travel back in time with sweeping historical epics. The best long historical fiction audiobooks covering the Civil War, Rome, and more.",
+        "faqs": [
+            {
+                "question": "What are the longest historical fiction audiobooks for 1 Audible credit?",
+                "answer": "Vikram Seth’s post-independence Indian family epic [A Suitable Boy](/book/a-suitable-boy-vikram-seth/) runs 68h 44m, Victor Hugo’s [Les Misérables](/book/les-misrables-victor-hugo/) runs 67h, Leo Tolstoy’s [War and Peace](/book/war-and-peace-leo-tolstoy/) runs 61h 8m, and James Clavell’s feudal Japan masterwork [Shōgun](/book/shogun-james-clavell/) runs 53h 33m."
+            },
+            {
+                "question": "What are the most addictive modern historical fiction epics in audio?",
+                "answer": "Start with James Clavell’s [Shōgun](/book/shogun-james-clavell/) (53h 33m, Ralph Lister), Ken Follett’s medieval cathedral saga [The Pillars of the Earth](/book/the-pillars-of-the-earth-ken-follett/) (40h 55m, John Lee), or Paullina Simons’s wartime Leningrad epic [The Bronze Horseman](/book/the-bronze-horseman-paullina-simons/) (30h 43m)."
+            },
+            {
+                "question": "Want real-world history and monumental biographies alongside historical fiction?",
+                "answer": "Browse our [Long Life Stories Biography Collection](/collections/long-life-stories/) and our [World War II Hub](/genre/world-war-ii/) for 40-to-66-hour narrative non-fiction."
+            }
+        ]
     },
     {
         "genre": "History",
@@ -59,13 +119,43 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Horror",
-        "metaTitle": "Long Horror Audiobooks: Scares That Last | TLBC",
-        "intro": "Terror that doesn't end quickly. Discover long horror audiobooks, supernatural epics, and slow-burn suspense to keep you up all night."
+        "metaTitle": "Best Long Horror Audiobooks (2027 · 10+ Hours) | TLBC",
+        "metaDescription": "Discover 39 chilling long horror audiobooks (10 to 48+ hours), from Stephen King’s It and The Stand to Dan Simmons and Edgar Allan Poe, with Soundchecks.",
+        "intro": "Terror that doesn't end quickly. Discover long horror audiobooks, supernatural epics, and slow-burn suspense to keep you up all night.",
+        "faqs": [
+            {
+                "question": "What are the longest horror audiobooks worth 1 Audible credit?",
+                "answer": "[Edgar Allan Poe: The Complete Works Collection](/book/complete-stories-edgar-allan-poe/) clocks in at 48h 26m, Stephen King’s [The Stand](/book/the-stand-stephen-king/) runs 47h 47m, Steven Weber’s iconic performance of [It](/book/it-stephen-king/) spans 44h 57m, and Dan Simmons’s psychic-vampire epic [Carrion Comfort](/book/carrion-comfort-dan-simmons/) runs 39h 27m."
+            },
+            {
+                "question": "Which horror audiobook has the best narrator performance?",
+                "answer": "Steven Weber’s theatrical tour de force on Stephen King’s [It](/book/it-stephen-king/) (44h 57m) is a consensus all-timer, while Dan Simmons’s Arctic expedition nightmare [The Terror](/book/the-terror-dan-simmons/) and Justin Cronin’s [The Passage](/book/the-passage-justin-cronin/) (36h 49m) deliver relentless dread."
+            },
+            {
+                "question": "Where can I find supernatural horror blended with fantasy or survival?",
+                "answer": "Explore our [Dark Fantasy Hub](/genre/dark-fantasy/), our [Post-Apocalyptic Survival Collection](/collections/post-apocalyptic-survival/), or [Folk Horror](/genre/folk-horror/)."
+            }
+        ]
     },
     {
         "genre": "Literary Fiction",
-        "metaTitle": "Long Literary Fiction Audiobooks | The Long Book Club",
-        "intro": "Masterpieces that demand your time. A selection of complex, beautifully written long literary fiction audiobooks for the thoughtful listener."
+        "metaTitle": "Best Long Literary Fiction Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 60+ acclaimed long literary fiction audiobooks (10 to 68+ hours), from A Suitable Boy and Infinite Jest to 1Q84 and The Goldfinch, with Soundchecks.",
+        "intro": "Masterpieces that demand your time. A selection of complex, beautifully written long literary fiction audiobooks for the thoughtful listener.",
+        "faqs": [
+            {
+                "question": "What are the longest literary fiction audiobooks in the TLBC archive?",
+                "answer": "Vikram Seth’s [A Suitable Boy](/book/a-suitable-boy-vikram-seth/) runs 68h 44m, David Foster Wallace’s [Infinite Jest](/book/infinite-jest-david-foster-wallace/) runs 56h 11m, Haruki Murakami’s [1Q84](/book/1q84-haruki-murakami/) runs 46h 50m, and Gregory David Roberts’s [Shantaram](/book/shantaram-gregory-david-roberts/) delivers 43 hours."
+            },
+            {
+                "question": "Which modern award-winning literary audiobooks make the best starting point?",
+                "answer": "Try Paul Murray’s [The Bee Sting](/book/the-bee-sting-paul-murray/) (26h 10m), Donna Tartt’s [The Secret History](/book/the-secret-history-donna-tartt/) (22h 4m), Barbara Kingsolver’s [Demon Copperhead](/book/demon-copperhead-barbara-kingsolver/), or browse our [Best Long Audiobooks of 2026 Collection](/collections/best-long-books-2026/)."
+            },
+            {
+                "question": "Where can I find surreal or atmospheric literary marathons?",
+                "answer": "Visit our [Magical Realism Collection](/collections/magical-realism/) (featuring David Mitchell, Márquez, and Murakami) or our [Dark Academia Collection](/collections/dark-academia/)."
+            }
+        ]
     },
     {
         "genre": "Non-Fiction",
@@ -74,13 +164,43 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Science Fiction",
-        "metaTitle": "Long Sci-Fi Audiobooks & Space Operas | TLBC",
-        "intro": "Explore the galaxy with massive space operas and futuristic epics. The best long sci-fi audiobooks for deep immersion."
+        "metaTitle": "Best Long Sci-Fi Audiobooks (2027 · 99 Epics) | TLBC",
+        "metaDescription": "Explore 99 best long sci-fi audiobooks (10 to 85 hours), from Galaxy Outlaws, Dune, and Project Hail Mary to Peter F. Hamilton, with Soundchecks.",
+        "intro": "Explore the galaxy with massive space operas and futuristic epics. The best long sci-fi audiobooks for deep immersion.",
+        "faqs": [
+            {
+                "question": "What are the longest science fiction audiobooks for 1 Audible credit?",
+                "answer": "J.S. Morin’s [Galaxy Outlaws](/book/galaxy-outlaws-js-morin/) spans 85h 6m, [The Jules Verne Collection](/book/the-jules-verne-collection-jules-verne/) runs 62h 29m, Peter F. Hamilton’s [The Naked God](/book/the-naked-god-peter-f-hamilton/) runs 48h 37m, and Neal Stephenson’s [Cryptonomicon](/book/cryptonomicon-neal-stephenson/) runs 42h 53m."
+            },
+            {
+                "question": "What is the best sci-fi audiobook to listen to first in 2027?",
+                "answer": "Try Andy Weir’s [Project Hail Mary](/book/project-hail-mary/) (16h 10m) for standalone brilliance, Frank Herbert’s [Dune](/book/dune-frank-herbert/) (21h 2m) for classic empire building, or James S.A. Corey’s [Leviathan Wakes](/book/leviathan-wakes-james-sa-corey/) (19h 9m) for solar-system intrigue."
+            },
+            {
+                "question": "How can I browse sci-fi by subgenre on The Long Book Club?",
+                "answer": "Jump straight into our [Space Opera](/genre/space-opera/), [Hard Sci-Fi](/genre/hard-sci-fi/), [Post-Apocalyptic](/genre/post-apocalyptic/), and [Time Travel Collection](/collections/time-travel/) hubs."
+            }
+        ]
     },
     {
         "genre": "Thriller",
-        "metaTitle": "Long Thriller Audiobooks: Suspense & Mystery | TLBC",
-        "intro": "Suspense that builds for hours. Discover long thriller and mystery audiobooks with twisting plots that keep you guessing until the end."
+        "metaTitle": "Best Long Thriller Audiobooks (2027 · 10+ Hr) | TLBC",
+        "metaDescription": "Discover 50 gripping long thriller audiobooks (10 to 44+ hours), from Stephen King’s 11/22/63 and I Am Pilgrim to Dan Simmons, with Narrator Soundchecks.",
+        "intro": "Suspense that builds for hours. Discover long thriller and mystery audiobooks with twisting plots that keep you guessing until the end.",
+        "faqs": [
+            {
+                "question": "What are the longest thriller audiobooks worth 1 Audible credit?",
+                "answer": "Stephen King’s [It](/book/it-stephen-king/) (44h 57m), [Under the Dome](/book/under-the-dome-stephen-king/) (34h 24m), and [11/22/63](/book/112263-stephen-king/) (30h 40m) anchor the marathon tier, alongside Dan Simmons’s [Carrion Comfort](/book/carrion-comfort-dan-simmons/) (39h 27m) and Terry Hayes’s [I Am Pilgrim](/book/i-am-pilgrim-terry-hayes/) (22h 41m)."
+            },
+            {
+                "question": "What are the best fast-paced spy and crime thrillers over 12 hours?",
+                "answer": "Explore our [Spy Thriller Hub](/genre/spy-thriller/), our [British Espionage Collection](/collections/british-espionage/), or our [Nordic Noir Hub](/genre/nordic-noir/) for relentless procedural suspense."
+            },
+            {
+                "question": "Are long thrillers better on Audible or Spotify Premium?",
+                "answer": "Any thriller past 15 hours hits Spotify’s standard monthly cap right before the climax—check our [Spotify vs. Audible 2027 comparison](/journal/spotify-vs-audible-for-40-hour-audiobooks/) to avoid mid-chapter cliffhangers."
+            }
+        ]
     },
     {
         "genre": "Cinematic Audio",
@@ -133,8 +253,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Nordic Noir",
-        "metaTitle": "Best Long Nordic Noir & Scandi Crime Audiobooks | The Long Book Club",
-        "intro": "Bleak frozen landscapes, societal critique, flawed detectives, and bone-chilling procedural mysteries. Nordic Noir has redefined modern crime fiction by trading flashy Hollywood action for brooding psychological depth and atmospheric isolation. These extended 10+ hour audiobooks offer the ultimate immersive listening experience for cold winter nights."
+        "metaTitle": "Best Long Nordic Noir Audiobooks (2027 · 73 Books) | TLBC",
+        "metaDescription": "Explore 73 chilling Nordic Noir and Scandi crime audiobooks (10 to 25+ hours), from Stieg Larsson and Jo Nesbø to Camilla Läckberg and Fredrik Backman.",
+        "intro": "Bleak frozen landscapes, societal critique, flawed detectives, and bone-chilling procedural mysteries. Nordic Noir has redefined modern crime fiction by trading flashy Hollywood action for brooding psychological depth and atmospheric isolation. These extended 10+ hour audiobooks offer the ultimate immersive listening experience for cold winter nights.",
+        "faqs": [
+            {
+                "question": "What are the longest Nordic Noir audiobooks in the TLBC archive?",
+                "answer": "Stieg Larsson’s [The Girl Who Kicked the Hornets’ Nest](/book/the-girl-who-kicked-the-hornets-nest-stieg-larsson/) leads at 25h 6m (following [The Girl Who Played with Fire](/book/the-girl-who-played-with-fire-stieg-larsson/) at 20h 49m), alongside Camilla Läckberg’s [The Girl in the Woods](/book/the-girl-in-the-woods-camilla-lackberg/) (21h 41m) and Fredrik Backman’s [The Winners](/book/the-winners-fredrik-backman/) (21h 22m)."
+            },
+            {
+                "question": "Which Jo Nesbø or Scandinavian detective audiobook should I try first?",
+                "answer": "Try Jo Nesbø’s standalone [The Kingdom](/book/the-kingdom-jo-nesbo/) (17h 45m) or Harry Hole heavyweight [The Leopard](/book/the-leopard-jo-nesbo/) (19h 26m), or start with our curated 11-book [Nordic Noir Collection](/collections/nordic-noir/)."
+            },
+            {
+                "question": "Looking for more atmospheric winter crime and detective listens?",
+                "answer": "Explore our [Crime Hub](/genre/crime/) (105 books), our [Mystery Hub](/genre/mystery/) (172 books), and our seasonal [Best Long Winter Audiobooks Collection](/collections/winter-audiobooks/)."
+            }
+        ]
     },
     {
         "genre": "Scandi Crime",
@@ -143,8 +278,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Grimdark",
-        "metaTitle": "Best Long Grimdark Audiobooks (10+ Hours) | The Long Book Club",
-        "intro": "Blood-slicked battlefields, morally bankrupt antiheroes, razor-sharp wit, and uncompromising realism. Grimdark stripped away high fantasy chivalry to deliver raw, character-driven grit. Explore our curated selection of 10+ to 40+ hour audio epics performed by the finest narrators in the medium."
+        "metaTitle": "Best Long Grimdark Audiobooks (2027 · 49 Epics) | TLBC",
+        "metaDescription": "Discover 49 brutal, witty long grimdark audiobooks (10 to 48+ hours), from George R.R. Martin, Joe Abercrombie, and Steven Erikson, with Soundchecks.",
+        "intro": "Blood-slicked battlefields, morally bankrupt antiheroes, razor-sharp wit, and uncompromising realism. Grimdark stripped away high fantasy chivalry to deliver raw, character-driven grit. Explore our curated selection of 10+ to 40+ hour audio epics performed by the finest narrators in the medium.",
+        "faqs": [
+            {
+                "question": "What are the longest grimdark fantasy audiobooks for 1 Audible credit?",
+                "answer": "George R.R. Martin’s [A Dance with Dragons](/book/a-dance-with-dragons-george-rr-martin/) (48h 55m) and [A Storm of Swords](/book/a-storm-of-swords-george-rr-martin/) (47h 34m) lead the pack, closely followed by Steven Erikson’s Malazan giants [The Crippled God](/book/the-crippled-god-steven-erikson/) (45h 20m) and [Toll the Hounds](/book/toll-the-hounds-steven-erikson/) (44h)."
+            },
+            {
+                "question": "What is the best grimdark audiobook for voice narration?",
+                "answer": "Steven Pacey’s performance of Joe Abercrombie’s [The Blade Itself](/book/the-blade-itself-joe-abercrombie/) (22h 15m) is universally celebrated as a landmark of character voice acting—see our full starter lineup in the [Grimdark Fantasy Collection](/collections/grimdark-fantasy/)."
+            },
+            {
+                "question": "Want gothic dread alongside brutal grimdark politics?",
+                "answer": "Cross over into our [Dark Fantasy Hub](/genre/dark-fantasy/) (63 books) or [Epic Fantasy Hub](/genre/epic-fantasy/) (98 books)."
+            }
+        ]
     },
     {
         "genre": "Cozy Fantasy",
@@ -248,8 +398,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Post-Apocalyptic",
-        "metaTitle": "Best Long Post-Apocalyptic Audiobooks | The Long Book Club",
-        "intro": "Wastelands, pandemic survivors, crumbling civilizations, and the rebirth of humanity. Immerse yourself in monumental post-apocalyptic audio epics that test the absolute limits of human endurance and hope."
+        "metaTitle": "Best Long Post-Apocalyptic Audiobooks (2027) | TLBC",
+        "metaDescription": "Explore 38 gripping post-apocalyptic audiobooks (10 to 47+ hours), from The Stand, Swan Song, and The Passage to Seveneves and Wool, with Soundchecks.",
+        "intro": "Wastelands, pandemic survivors, crumbling civilizations, and the rebirth of humanity. Immerse yourself in monumental post-apocalyptic audio epics that test the absolute limits of human endurance and hope.",
+        "faqs": [
+            {
+                "question": "What are the longest post-apocalyptic audiobooks for 1 Audible credit?",
+                "answer": "Stephen King’s uncut [The Stand](/book/the-stand-stephen-king/) leads at 47h 47m, followed by the full-cast sci-fi epic [Battlefield Earth](/book/battlefield-earth-l-ron-hubbard/) (45h 53m), Justin Cronin’s [The Passage](/book/the-passage-justin-cronin/) (36h 49m), Robert McCammon’s [Swan Song](/book/swan-song-robert-mccammon/) (34h 19m), and Neal Stephenson’s [Seveneves](/book/seveneves-neal-stephenson/) (31h 55m)."
+            },
+            {
+                "question": "What is the best post-apocalyptic audiobook if I want something tighter under 16 hours?",
+                "answer": "Start with Hugh Howey’s underground bunker thriller [Wool](/book/wool-hugh-howey/) (14h 53m), Max Brooks’s full-cast oral history [World War Z](/book/world-war-z-max-brooks/) (13h 56m), or Emily St. John Mandel’s lyrical [Station Eleven](/book/station-eleven-emily-st-john-mandel/) (10h 50m)."
+            },
+            {
+                "question": "Want our curated survival starter pack and genre history?",
+                "answer": "Visit our [Post-Apocalyptic Survival Collection](/collections/post-apocalyptic-survival/) or read our Journal deep-dive [From Noah’s Mud to Silo’s Dust](/journal/from-noahs-mud-to-silos-dust-the-4000-year-history-of-post-apocalyptic-fiction/)."
+            }
+        ]
     },
     {
         "genre": "Court Intrigue",
@@ -293,8 +458,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Magic Systems",
-        "metaTitle": "Best Long Audiobooks with Intricate Magic Systems (20+ Hours) | TLBC",
-        "intro": "Hard magic, internal consistency, and rule-bound sorcery. Explore long-form audiobooks where the mechanics, costs, and limits of magic are as deeply engineered as the plot."
+        "metaTitle": "Best Long Magic System Audiobooks (2027 · 82 Books) | TLBC",
+        "metaDescription": "Discover 82 long fantasy audiobooks with intricate magic systems (10 to 62+ hours), from Brandon Sanderson and Brent Weeks to James Islington.",
+        "intro": "Hard magic, internal consistency, and rule-bound sorcery. Explore long-form audiobooks where the mechanics, costs, and limits of magic are as deeply engineered as the plot.",
+        "faqs": [
+            {
+                "question": "Which audiobooks have the most famous hard magic systems?",
+                "answer": "Brandon Sanderson’s *Stormlight Archive* leads the genre—running from [The Way of Kings](/book/the-way-of-kings-brandon-sanderson/) (45h 37m) and [Words of Radiance](/book/words-of-radiance-brandon-sanderson/) (48h 14m) up to [Wind and Truth](/book/wind-and-truth-brandon-sanderson/) (62h 48m)—alongside Brent Weeks’s [The Black Prism](/book/the-black-prism-brent-weeks/) (21h 26m) and James Islington’s [The Will of the Many](/book/the-will-of-the-many-james-islington/) (28h 14m)."
+            },
+            {
+                "question": "What is the best magic-system audiobook for a newcomer to hard magic?",
+                "answer": "Start with Robert Jackson Bennett’s [Foundryside](/book/foundryside-robert-jackson-bennett/) (19h 34m) or Sanderson’s [The Final Empire](/book/the-final-empire-brandon-sanderson/)—or explore our curated 13-book [Hard Magic Systems Collection](/collections/hard-magic-systems/)."
+            },
+            {
+                "question": "Want to learn why rule-based magic thrives in long-form audio?",
+                "answer": "Read our Journal essay [Magic as Physics and Code](/journal/magic-as-physics-and-code-hard-magic-system-audiobooks/) or jump into [Progression Fantasy](/genre/progression-fantasy/) and [Cultivation](/genre/cultivation/)."
+            }
+        ]
     },
     {
         "genre": "Police Procedural",
@@ -452,13 +632,43 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Isekai",
-        "metaTitle": "Best Long Isekai & Portal Fantasy Audiobooks (20+ Hours) | TLBC",
-        "intro": "An ordinary person wakes up in a strange new realm—or watches Earth itself get absorbed into a lethal cosmic System. From cozy tavern-building marathons like The Wandering Inn and sharp-tongued portal epics like He Who Fights with Monsters to relentless multiverse survival sagas like Defiance of the Fall, explore our longest, highest-value Isekai audiobooks."
+        "metaTitle": "Best Long Isekai Audiobooks (2027 · 57 Epics) | TLBC",
+        "metaDescription": "Explore 57 best long Isekai and portal fantasy audiobooks (10 to 61 hours), from The Wandering Inn and Chrysalis to He Who Fights with Monsters.",
+        "intro": "An ordinary person wakes up in a strange new realm—or watches Earth itself get absorbed into a lethal cosmic System. From cozy tavern-building marathons like The Wandering Inn and sharp-tongued portal epics like He Who Fights with Monsters to relentless multiverse survival sagas like Defiance of the Fall, explore our longest, highest-value Isekai audiobooks.",
+        "faqs": [
+            {
+                "question": "What are the longest Isekai audiobooks for 1 Audible credit?",
+                "answer": "Pirateaba’s [The Wandering Inn: Book 2](/book/the-wandering-inn-book-2-pirateaba/) leads at 61h 4m (following Book 1’s 43h 10m), while RinoZ’s monster-reincarnation omnibus [Chrysalis, Books 1-3](/book/chrysalis-books-1-3-rinoz/) delivers 54 hours and 41 minutes of Jeff Hays narration for one credit."
+            },
+            {
+                "question": "What is the best Isekai audiobook for beginners?",
+                "answer": "Start with Shirtaloon’s witty portal adventure [He Who Fights with Monsters](/book/he-who-fights-with-monsters-shirtaloon-travis-deverell/) (28h 54m), Casualfarmer’s cozy Xianxia parody [Beware of Chicken](/book/beware-of-chicken-casualfarmer/) (12h 35m), or Pirateaba’s [The Wandering Inn: Book 1](/book/the-wandering-inn-book-1-pirateaba/) (43h 10m)."
+            },
+            {
+                "question": "Where can I find more LitRPG, Cultivation, and Progression Fantasy listens?",
+                "answer": "Explore our sister hubs for [LitRPG](/genre/litrpg/) (105 books), [Progression Fantasy](/genre/progression-fantasy/) (65 books), and [Cultivation](/genre/cultivation/) (53 books), or browse our [LitRPG & GameLit Collection](/collections/litrpg-gamelit/)."
+            }
+        ]
     },
     {
         "genre": "Crime",
-        "metaTitle": "Best Long Crime Audiobooks & Unabridged Thrillers | TLBC",
-        "intro": "Gritty underworld sagas, cold-case investigations, and morally grey antiheroes. Explore our curated collection of long crime audiobooks built for deep, suspenseful listening."
+        "metaTitle": "Best Long Crime Audiobooks (2027 · 105 Listens) | TLBC",
+        "metaDescription": "Explore 105 gripping long crime audiobooks (10 to 72 hours), from Sherlock Holmes and Shantaram to Tana French, Jo Nesbø, and Neal Stephenson.",
+        "intro": "Gritty underworld sagas, cold-case investigations, and morally grey antiheroes. Explore our curated collection of long crime audiobooks built for deep, suspenseful listening.",
+        "faqs": [
+            {
+                "question": "What are the longest crime audiobooks for 1 Audible credit?",
+                "answer": "Stephen Fry’s [Sherlock Holmes: The Definitive Collection](/book/sherlock-holmes-the-definitive-collection-arthur-conan-doyle/) spans 71h 57m, Gregory David Roberts’s Bombay underworld saga [Shantaram](/book/shantaram-gregory-david-roberts/) runs 43h, Roberto Bolaño’s [2666](/book/2666-roberto-bolao/) runs 39h 15m, and Neal Stephenson’s cyber-crime thriller [Reamde](/book/reamde-neal-stephenson/) runs 38h."
+            },
+            {
+                "question": "What are the best modern detective and underworld crime listens?",
+                "answer": "Try Tana French’s [The Keeper](/book/the-keeper-tana-french/) (19h 45m), Jo Nesbø’s [The Kingdom](/book/the-kingdom-jo-nesbo/) (17h 45m), or Stieg Larsson’s [The Girl with the Dragon Tattoo](/book/the-girl-with-the-dragon-tattoo-stieg-larsson/) (16h 14m)."
+            },
+            {
+                "question": "How can I browse crime audiobooks by mood (gritty vs. cozy)?",
+                "answer": "Visit our [Nordic Noir Collection](/collections/nordic-noir/) for sub-zero procedurals, our [Cozy Crime Collection](/collections/cozy-crime/) for clever village mysteries, or our [Mystery Hub](/genre/mystery/)."
+            }
+        ]
     },
     {
         "genre": "Epic Fantasy",
@@ -542,8 +752,23 @@ export const genreData: GenreMeta[] = [
     },
     {
         "genre": "Romance",
-        "metaTitle": "Best Long Romance Audiobooks & Slow-Burn Epics | TLBC",
-        "intro": "Sweeping emotional arcs, unforgettable chemistry, and slow-burn devotion given the room to truly breathe. Discover our best long romance audiobooks across historical, contemporary, and fantasy worlds."
+        "metaTitle": "Best Long Romance Audiobooks (2027 · 50 Epics) | TLBC",
+        "metaDescription": "Discover 50 sweeping long romance audiobooks (10 to 61 hours), from Diana Gabaldon’s Outlander saga and Gone with the Wind to romantasy and classics.",
+        "intro": "Sweeping emotional arcs, unforgettable chemistry, and slow-burn devotion given the room to truly breathe. Discover our best long romance audiobooks across historical, contemporary, and fantasy worlds.",
+        "faqs": [
+            {
+                "question": "What are the longest romance audiobooks for 1 Audible credit?",
+                "answer": "Diana Gabaldon’s *Outlander* epics dominate marathon romance—[A Breath of Snow and Ashes](/book/a-breath-of-snow-and-ashes-diana-gabaldon/) runs 57h 48m, [The Fiery Cross](/book/the-fiery-cross-diana-gabaldon/) runs 55h 32m, and [Go Tell the Bees That I Am Gone](/book/go-tell-the-bees-that-i-am-gone-diana-gabaldon/) runs 49h 27m—alongside Margaret Mitchell’s [Gone with the Wind](/book/gone-with-the-wind-margaret-mitchell/) (49h 7m)."
+            },
+            {
+                "question": "What is the best sweeping historical or fantasy romance to start first?",
+                "answer": "Begin with Diana Gabaldon’s [Outlander](/book/outlander-diana-gabaldon/) (narrated by Davina Porter), Paullina Simons’s wartime classic [The Bronze Horseman](/book/the-bronze-horseman-paullina-simons/) (30h 43m), or jump into fantasy romance via our [Romantasy Hub](/genre/romantasy/)."
+            },
+            {
+                "question": "Why do slow-burn romances work so well past the 20-hour mark?",
+                "answer": "Read our Journal essay [The Art of the Slow Burn](/journal/the-art-of-the-slow-burn-why-the-best-romantasy-requires-a-20-hour-commitment/) or explore our curated [Epic Romantasy Collection](/collections/romantasy/)."
+            }
+        ]
     },
     {
         "genre": "Magic",
