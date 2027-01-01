@@ -136,20 +136,29 @@ export const CuratorFaq: React.FC<CuratorFaqProps> = ({
             `}</style>
 
             <div style={{ marginBottom: '2.5rem' }}>
-                <span
+                <div
                     style={{
                         display: 'inline-block',
                         fontFamily: 'Inter, sans-serif',
-                        fontSize: '0.75rem',
+                        fontSize: '0.8rem',
                         fontWeight: 700,
                         letterSpacing: '0.14em',
                         textTransform: 'uppercase',
                         color: 'var(--color-brand-coral)',
-                        marginBottom: '0.55rem',
+                        marginBottom: '1.25rem',
                     }}
                 >
                     {eyebrow}
-                </span>
+                </div>
+                <div
+                    style={{
+                        width: '42px',
+                        height: '1px',
+                        backgroundColor: 'var(--color-brand-forrest)',
+                        margin: '0 auto 1.5rem auto',
+                        opacity: 0.55,
+                    }}
+                />
                 <h2
                     style={{
                         fontFamily: 'var(--font-serif-accent), Lora, Georgia, serif',
@@ -174,7 +183,8 @@ export const CuratorFaq: React.FC<CuratorFaqProps> = ({
                         style={{
                             width: '100%',
                             padding: '1.75rem 0.5rem',
-                            borderTop: idx === 0 ? 'none' : '1px solid rgba(44, 81, 67, 0.12)',
+                            borderTop: '1px solid rgba(44, 81, 67, 0.14)',
+                            borderBottom: idx === items.length - 1 ? '1px solid rgba(44, 81, 67, 0.14)' : 'none',
                         }}
                     >
                         <summary
