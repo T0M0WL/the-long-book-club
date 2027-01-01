@@ -954,7 +954,7 @@
       "note": "11/12 submitted (the-siege-of-abythos-phil-tucker verified already indexed prior to submission). Completes 100% of Dec 28 audit + new catalog backlog. /narrators/leaderboard/ exceeded GSC daily quota."
     }
   ],
-  "nextUpcomingBatch": "None (Catalog 100% submitted — run fresh GSC audit next)",
+  "nextUpcomingBatch": "Batch 48 (Day 48 - Wave 1-3 Priority Recrawls: 2027 Guides, Top Collections & Borderline Genres)",
   "batches": {
     "Batch 3 (Day 3 - New Editorial, Shelley Hub & Verified Unindexed Marquee Titles)": [
       "https://thelongbookclub.com/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/",
@@ -1566,8 +1566,36 @@
       "https://thelongbookclub.com/book/the-last-full-measure-jeff-shaara/",
       "https://thelongbookclub.com/ledger/",
       "https://thelongbookclub.com/genre/vampires/"
+    ],
+    "Batch 48 (Day 48 - Wave 1-3 Priority Recrawls: 2027 Guides, Top Collections & Borderline Genres)": [
+      "https://thelongbookclub.com/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/",
+      "https://thelongbookclub.com/journal/spotify-vs-audible-for-40-hour-audiobooks/",
+      "https://thelongbookclub.com/collections/graphic-audio/",
+      "https://thelongbookclub.com/collections/dune-universe/",
+      "https://thelongbookclub.com/collections/longest-ever/",
+      "https://thelongbookclub.com/genre/romantasy/",
+      "https://thelongbookclub.com/genre/litrpg/",
+      "https://thelongbookclub.com/genre/cultivation/",
+      "https://thelongbookclub.com/genre/mystery/",
+      "https://thelongbookclub.com/genre/spy-thriller/",
+      "https://thelongbookclub.com/narrators/leaderboard/",
+      "https://thelongbookclub.com/narrator/andy-serkis/"
+    ],
+    "Batch 49 (Day 49 - Wave 2-3 High-Opportunity Recrawls: Borderline Genres, Seasonal Hubs & Top Narrators)": [
+      "https://thelongbookclub.com/genre/pirates/",
+      "https://thelongbookclub.com/genre/epic-fantasy/",
+      "https://thelongbookclub.com/genre/progression-fantasy/",
+      "https://thelongbookclub.com/genre/action-adventure/",
+      "https://thelongbookclub.com/genre/cozy-fantasy/",
+      "https://thelongbookclub.com/genre/dark-fantasy/",
+      "https://thelongbookclub.com/genre/hard-sci-fi/",
+      "https://thelongbookclub.com/genre/winter/",
+      "https://thelongbookclub.com/collections/cozy-fantasy/",
+      "https://thelongbookclub.com/collections/winter-audiobooks/",
+      "https://thelongbookclub.com/collections/best-long-books-2026/",
+      "https://thelongbookclub.com/narrator/rob-inglis/"
     ]
   },
   "totalIndexedInGSC": 1221,
-  "totalRemainingToSubmit": 0
+  "totalRemainingToSubmit": 24
 }
