@@ -1,6 +1,39 @@
 {
   "drafts": [
     {
+      "id": "openaudible-discontinued-audiobook-library-backups-2027",
+      "categoryTag": "AUDIO TECH",
+      "headline": "Is Your Audiobook Library Safe? Popular Backup Tool OpenAudible Shuts Down",
+      "subHeadline": "The sudden retirement of the desktop backup utility highlights digital ownership worries for marathon listeners.",
+      "paragraph": "Audiobook archivists woke up to unwelcome news on New Year's Day: OpenAudible has officially ceased active development. The popular desktop utility allowed listeners to download their purchased libraries into DRM-free files for offline preservation and device freedom. While existing software installs still function locally, developers confirmed no future patches will be released, meaning upcoming changes to Amazon server authentication could break download functionality permanently. When you have invested dozens of credits in 40-hour sagas, learning [how to squeeze every drop of value out of your Audible credits](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/) is only half the battle. Discovering enduring doorstoppers in our [single credit survival kit](/journal/the-single-credit-survival-kit-audiobooks-that-last-an-entire-month/) makes keeping track of your digital bookshelf feel more vital than ever.",
+      "ctaText": "Read our guide to squeezing value from Audible credits →",
+      "ctaLink": "/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/",
+      "suggestedPlacement": "live",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2027-01-01",
+      "addedAt": "2027-01-01",
+      "sources": [
+        "https://goodereader.com/blog/audiobooks/openaudible-has-been-discontinued"
+      ]
+    },
+    {
+      "id": "public-domain-day-2027-classic-audiobooks-1931",
+      "categoryTag": "AUDIO NEWS",
+      "headline": "Which 1931 Literary Masterpieces Just Entered the Public Domain Today?",
+      "subHeadline": "Public Domain Day 2027 frees iconic novels for new audiobooks, dramatised productions, and indie narrators.",
+      "paragraph": "Every 1 January brings a fresh wave of cultural treasures into the public domain, and 2027 marks the arrival of works first published in 1931. In the United States, novels including Pearl S. Buck's Pulitzer-winning The Good Earth, Virginia Woolf's experimental masterpiece The Waves, and William Faulkner's Southern gothic tale Sanctuary are now legally free to adapt. For audio enthusiasts, this opens the door for independent narrators and boutique publishers to record fresh unabridged editions without licensing restrictions. While volunteer recordings will take time to arrive on LibriVox, marathon listeners looking to tick off immortal [classics](/genre/classics/) can explore our definitive [bucket list classic long listens](/collections/bucket-list/) to start the new year right.",
+      "ctaText": "Browse classic doorstopper audiobooks in our library →",
+      "ctaLink": "/genre/classics/",
+      "suggestedPlacement": "live",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2027-01-01",
+      "addedAt": "2027-01-01",
+      "sources": [
+        "https://cspd.law.duke.edu/public-domain-day-2027/",
+        "https://standardebooks.org/blog/public-domain-day-2027-in-literature"
+      ]
+    },
+    {
       "id": "audible-amazon-sponsored-products-free-beta-ends-january-2026",
       "categoryTag": "INDUSTRY SHIFT",
       "headline": "Say Goodbye to Clean Search: Audible's Free Ad Beta Ends This January",

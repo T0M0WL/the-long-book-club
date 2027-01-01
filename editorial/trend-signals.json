@@ -1,5 +1,41 @@
 [
   {
+    "date": "2027-01-01",
+    "missingBooks": [
+      {
+        "title": "A Court of Forgotten Melody",
+        "author": "Sarah J. Maas",
+        "narrator": "Elizabeth Evans",
+        "approxLength": "Check runtime upon January 12 release",
+        "reason": "The upcoming seventh instalment in Maas's blockbuster fantasy sequence lands on 12 January and already commands massive pre-order anticipation."
+      },
+      {
+        "title": "The Last Days of Vic & Coco",
+        "author": "Taylor Jenkins Reid",
+        "narrator": "Jennifer Beals, Julia Whelan, Edoardo Ballerini, Danny Burstein",
+        "approxLength": "Approx. 12h",
+        "reason": "A star-studded quartet of premier narrators leads this high-stakes 1970s pool hustle novel highlighted across early 2027 streaming previews."
+      },
+      {
+        "title": "The Neverending Story",
+        "author": "Michael Ende",
+        "narrator": "Tom Hiddleston",
+        "approxLength": "Approx. 14h",
+        "reason": "Tom Hiddleston voices over 65 distinct characters in a brand-new unabridged audio recording dropping in late January."
+      }
+    ],
+    "risingSubgenres": [
+      "Public Domain Classic Revivals",
+      "Full-Cast 1970s Historical Drama",
+      "Romantasy Audio Spin-offs"
+    ],
+    "industryTopics": [
+      "DRM and Long-Term Digital Ownership for Marathon Audiobook Libraries",
+      "The Exact Multiplier of Big-Budget Film Trailers on Backlist Audio Listening",
+      "The Production Timeline from Public Domain Clearance to Studio Audio Releases"
+    ]
+  },
+  {
     "date": "2026-12-31",
     "missingBooks": [
       {
