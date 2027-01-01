@@ -23,14 +23,14 @@ The Long Book Club’s core identity is built upon **Dual Functionality**—two 
 2. **Dedicated Creator Directories:** Curated homepages for qualifying authors and narrators ($\ge 2$ books in the library).
 3. **Interactive Commute & Value Calculators:** Dynamic widgets translating runtime into commute weeks and pennies-per-hour entertainment value.
 
-- **Current Live Catalog Scale:**
-  - **463 Curated Audiobooks**
-  - **17 Curated Thematic Collections**
-  - **174 Niche Subgenres** (with $\ge 2$ books)
-  - **75 Dedicated Author Hubs**
-  - **71 Dedicated Narrator Hubs**
-  - **3 In-Depth Journal Articles**
-  - **820 Prerendered Static URLs**
+- **Current Live Catalog Scale (Jan 2027):**
+  - **745 Curated Audiobooks**
+  - **23 Curated Thematic Collections**
+  - **183 Niche Subgenres** (with $\ge 2$ books)
+  - **115 Dedicated Author Hubs**
+  - **130 Dedicated Narrator Hubs**
+  - **11 In-Depth Journal Articles** & **65 Ledger Dispatches**
+  - **1,230 Prerendered Static Sitemap URLs**
 - **Content Rhythm (Weekly Cadence):** The site publishes **one new curated collection or trending niche spotlight every week** strictly alternating with an in-depth Journal deep-dive, establishing TLBC as the definitive, living index of modern audio trends.
 
 ---
@@ -130,10 +130,14 @@ Because each audiobook appears across multiple URLs on the website (and because 
 - **Rule:** Hostinger forces a trailing slash on directories (e.g., `/collections` becomes `/collections/`). All internal links across React components, review copy, and static pre-render routes MUST end with a trailing slash (`/`).
 - **Rule:** Any routing logic in `App.tsx` MUST check for both the base path and the version with the trailing slash.
 
-### **3. "Thick" Prerendering & SEO Safeguards**
+### **3. "Thick" Prerendering, SEO Title Discipline & Curator FAQs**
 - We do **NOT** serve a thin, empty SPA shell.
-- Every single route (`/book/*`, `/genre/*`, `/collections/*`, `/authors/*`, `/narrators/*`, `/journal/*`) serves rich, crawlable HTML inside `<div id="root">` via `scripts/prerender.cjs`.
-- Interactive calculators, audio previews, and reviews are injected into static `#no-js-content` blocks and schema JSON-LD so Googlebot indexes every word, rating, and runtime on first pass.
+- Every single route (`/book/*`, `/genre/*`, `/collections/*`, `/authors/*`, `/narrators/*`, `/journal/*`) serves rich, crawlable HTML inside `<div id="root">` via `scripts/prerender.cjs` with synced JSON-LD `@graph` schema (`CollectionPage` + `ItemList` + `BreadcrumbList` + `FAQPage` on Collections/Genres; `ProfilePage` + `BreadcrumbList` on Narrators; `BlogPosting` + `BreadcrumbList` on Journal posts).
+- **SEO `<title>` & `<meta description>` Discipline (Mandatory for all new Collections, Journal posts & Genre Hubs):**
+  - Keep the on-page H1 (`title`) expressive and magazine-style, and provide a dedicated **`metaTitle` (strictly ≤ 60 characters)** that always preserves our **`"Long"`** USP (and/or runtime hook like `10+ Hours` / `20+ Hr`), exact primary search keyword, and current year where relevant, ending with the concise **`| TLBC`** suffix (never `| The Long Book Club Collections` / `Journal`, which causes SERP truncation).
+  - Provide a dedicated **`metaDescription` (140–158 characters)** front-loading book counts, total hours, Soundchecks, or the concrete verdict inside the first 150 characters.
+  - Narrator pages automatically generate dynamic SEO titles (`[Narrator] Best Long Audiobooks ([Hours]+ Hours) | TLBC`) and ≤160-char descriptions leading with book count, hours, and flagship title.
+- **Curator's Quick Guide FAQs (`CuratorFaq.tsx`):** New Collections and priority Genre hubs should include 3–4 tailored `faqs` with crawlable internal Markdown links, rendered in our centered borderless Lora italic style (`42px` Forrest hairline under `CURATOR'S QUICK GUIDE`, rotating coral chevron beneath each question, top/bottom list hairlines) and auto-emitted as `FAQPage` JSON-LD.
 
 ### **4. Global Affiliate Architecture**
 - **Primary Affiliate Tag:** `thelongbookclub-21` (UK Amazon Associates).

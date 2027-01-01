@@ -144,6 +144,19 @@ Every collection added or updated in `src/data/collections.ts` MUST adhere to th
 5. **Editorial Heading (`collection.editorialHeading`, optional) — 2–5 Words:**
    - Crisp eyebrow tag above the editorial intro (e.g., `"The Art of Organic Technology"`), defaulting to `"Curator's Briefing"`.
 
+### Mandatory SEO Metadata & Curator FAQ Standard (Collections, Journal & Niche Genres)
+Every **new Curated Collection (`src/data/collections.ts`)**, **Journal post (`src/data/journal.ts`)**, and **high-priority Genre Hub (`src/data/genreData.ts`)** MUST ship with search-optimized metadata separate from its expressive on-page H1:
+1. **`metaTitle` (Strict ≤ 60 characters):**
+   - Keep the on-page `title` (H1) expressive and magazine-style, and write a crisp `metaTitle` specifically for Google's `<title>` tag so it never truncates.
+   - **Always preserve our `"Long"` USP** (and/or runtime hook such as `10+ Hours` or `20+ Hr`) alongside the primary target keyword and the current year on best-of/comparison hubs.
+   - **Always use the concise `| TLBC` brand suffix** (7 chars) instead of `| The Long Book Club Collections` or `| The Long Book Club Journal`, since Google already displays "The Long Book Club" as the site name above the link.
+   - *Examples:* `Best Long GraphicAudio & Full-Cast Audiobooks (2027) | TLBC` (59c), `Spotify vs. Audible (2027): Best for Long Audiobooks? | TLBC` (60c), `Best Long LitRPG Audiobooks (2027 · 10+ Hours) | TLBC` (53c).
+2. **`metaDescription` (Strict 140–158 characters):**
+   - Front-load the concrete hook (book count, runtime range, Soundchecks/audio previews, or clear comparison verdict) inside the first 150 characters so Google never slices off the click magnet.
+3. **Curator's Quick Guide FAQs (`faqs`, 3–4 items for Collections & priority Genres):**
+   - Populate `faqs: [{ question, answer }]` with 3–4 high-intent questions listeners actually search (best beginner starting point, longest 1-credit pick, Audible vs. Spotify availability, subgenre distinctions) using natural Markdown internal links (`[Book Title](/book/slug/)`, `[Guide](/journal/slug/)`) with trailing slashes.
+   - Automatically renders via `CuratorFaq.tsx` (centered Lora italic, `42px` Forrest hairline rule under `CURATOR'S QUICK GUIDE`, coral chevron underneath each question, top/bottom list hairlines) and injects `FAQPage` JSON-LD alongside `CollectionPage` + `ItemList` + `BreadcrumbList` in `scripts/prerender.cjs`.
+
 ### Collection Ordering & Additions Rule
 - **Always Check Curated Collections for Every New Book:** Whenever adding any new audiobook to `src/data/books.ts`, ALWAYS review all existing Curated Collections in `src/data/collections.ts` (e.g., `mythology-epics`, `bucket-list`, `longest-ever`, `dark-academia`, `magical-realism`, `graphic-audio`, etc.) and suggest/add it to any strong-fit collections so new additions immediately strengthen our collection hubs.
 - **New Additions Always Feature First (Index 0):** When adding books to `collection.bookIds` in `src/data/collections.ts`, always place new additions at the **beginning of the array (`[newId, ...existingIds]`)**. This ensures returning visitors and readers immediately see the freshest releases/additions as the first item on collection pages, rather than scrolling to the bottom.
