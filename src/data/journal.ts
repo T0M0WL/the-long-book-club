@@ -157,6 +157,8 @@ If you want a prequel set right next to Denis Villeneuve's films rather than 10,
 
 *(Want the complete chronological map of all 27 books and **523+ hours** of Dune audio—spanning Frank Herbert's original six, **Legends of Dune**, **Great Schools of Dune**, **Prelude to Dune**, **Princess of Dune**, **The Caladan Trilogy**, **Heroes of Dune**, **Hunters & Sandworms of Dune**, plus the biography, lost drafts, philosophy, and film history? Explore our brand-new [Complete Dune Universe Curated Collection](/collections/dune-universe/).)*
 
+**Planning a 100+ Hour Dune Marathon on a Budget?** Because a six-to-twenty-seven-book sci-fi binge quickly overflows hourly streaming caps, check our [Spotify vs. Audible 2027 guide](/journal/spotify-vs-audible-for-40-hour-audiobooks/) and our [2027 Audible Credit Value Playbook](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/) before spending your credits. Love the full-cast theatrical style of the classic *Dune* recording? Browse our [Best Long GraphicAudio & Full-Cast Audiobooks](/collections/graphic-audio/) shelf next.
+
 Ready to start your own desert marathon? Dive into the full 27-book hub in our [Complete Dune Universe Collection](/collections/dune-universe/), browse all six core reviews on our [Frank Herbert](/author/frank-herbert/) author page, or explore more sprawling galactic sagas in our [Space Opera](/collections/space-opera/) collection.`
     },
     {
@@ -662,7 +664,8 @@ Not every standout 2026 release wanted to crowd our flagship twenty-one. These f
 Across our twenty-one flagship picks alone, **The 2026 Long List** represents **over 390 hours** of award-winning storytelling, masterclass narration, and unbeatable single-credit value.
 
 * Browse every flagship pick side-by-side in our curated [Best Long Audiobooks of 2026](/collections/best-long-books-2026/) collection.
-* Want to filter all 730+ curated marathons by genre, narrator, or exact runtime? Jump straight into the [Long Book Finder](/long-book-finder/) to plan your next month in headphones.
+* Stretch every monthly token across these 20-to-48-hour releases with our [2027 Audible Credit Value Playbook](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/) and [Spotify vs. Audible 2027 comparison](/journal/spotify-vs-audible-for-40-hour-audiobooks/).
+* Exploring a specific mood next? Jump into our top long-form hubs for [GraphicAudio & Full-Cast Dramas](/collections/graphic-audio/), [Mystery](/genre/mystery/), [Spy Thrillers](/genre/spy-thriller/), [LitRPG](/genre/litrpg/), [Cultivation](/genre/cultivation/), and [Pirate Adventures](/genre/pirates/), or filter all 745 curated marathons in the [Long Book Finder](/long-book-finder/).
 `,
     },
     {
