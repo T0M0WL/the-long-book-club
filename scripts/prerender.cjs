@@ -128,8 +128,9 @@ function formatRichTextHtml(text) {
     // 3. Escape remaining text safely
     processed = escapeHtml(processed);
 
-    // 4. Convert basic Markdown bold **text** to <strong>
+    // 4. Convert basic Markdown bold **text** and italic *text* to HTML
     processed = processed.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    processed = processed.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>');
 
     // 5. Restore crawlable <a> tags
     links.forEach((htmlLink, idx) => {
@@ -467,27 +468,51 @@ async function prerender() {
             const absoluteUrl = BASE_URL + '/journal/' + slug + '/';
             const absoluteCoverUrl = coverUrl.startsWith('http') ? coverUrl : BASE_URL + coverUrl;
 
-            const formattedJournalBody = fullContent
-                ? fullContent.split('\n\n').map(p => {
-                    const trimmed = p.trim();
-                    if (trimmed.startsWith('[Book: ') && trimmed.endsWith(']')) {
-                        const bookSlug = trimmed.replace('[Book: ', '').replace(']', '').trim();
-                        const b = allBooks.find(item => item.slug === bookSlug);
-                        if (b) {
-                            return `<div class="inline-book-card" style="margin: 2rem 0; background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: hidden; display: flex; flex-direction: row; align-items: stretch;">
-                                <div style="width: 120px; height: 120px; flex-shrink: 0;">
-                                    <img src="${b.coverUrl}" alt="${escapeHtml(b.title)}" style="width: 100%; height: 100%; object-fit: cover;" />
-                                </div>
-                                <div style="padding: 1rem 1.5rem; display: flex; flex-direction: column; justify-content: center; text-align: left;">
-                                    <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: #2c5143;">${escapeHtml(b.title)}</h4>
-                                    <p style="margin: 0 0 0.5rem 0; font-size: 0.95rem; color: #666;">${escapeHtml(b.author)} • ${escapeHtml(b.length)}</p>
-                                    <a href="/book/${b.slug}/" style="color: #e56a4e; font-weight: bold; text-decoration: none;">View Book Details &rarr;</a>
-                                </div>
-                            </div>`;
-                        }
+            const formatJournalBlock = (rawBlock) => {
+                const trimmed = rawBlock.trim();
+                if (!trimmed) return '';
+                if (trimmed.startsWith('[Book: ') && trimmed.endsWith(']')) {
+                    const bookSlug = trimmed.replace('[Book: ', '').replace(']', '').trim();
+                    const b = allBooks.find(item => item.slug === bookSlug);
+                    if (b) {
+                        return `<div class="inline-book-card" style="margin: 2rem 0; background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: hidden; display: flex; flex-direction: row; align-items: stretch;">
+                            <div style="width: 120px; height: 120px; flex-shrink: 0;">
+                                <img src="${b.coverUrl}" alt="${escapeHtml(b.title)}" style="width: 100%; height: 100%; object-fit: cover;" />
+                            </div>
+                            <div style="padding: 1rem 1.5rem; display: flex; flex-direction: column; justify-content: center; text-align: left;">
+                                <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: #2c5143;">${escapeHtml(b.title)}</h4>
+                                <p style="margin: 0 0 0.5rem 0; font-size: 0.95rem; color: #666;">${escapeHtml(b.author)} • ${escapeHtml(b.length)}</p>
+                                <a href="/book/${b.slug}/" style="color: #e56a4e; font-weight: bold; text-decoration: none;">View Book Details &rarr;</a>
+                            </div>
+                        </div>`;
                     }
-                    return `<p>${formatRichTextHtml(trimmed)}</p>`;
-                }).join('')
+                }
+                if (/^[-*_]{3,}$/.test(trimmed)) return '<hr />';
+                if (trimmed.startsWith('> ')) {
+                    const quoteText = trimmed.split('\n').map(l => l.replace(/^>\s?/, '')).join('<br />');
+                    return `<blockquote><p>${formatRichTextHtml(quoteText)}</p></blockquote>`;
+                }
+                const lines = trimmed.split('\n');
+                const headingMatch = lines[0].match(/^(#{2,4})\s+(.+)$/);
+                if (headingMatch) {
+                    const level = headingMatch[1].length;
+                    const headingHtml = `<h${level}>${formatRichTextHtml(headingMatch[2].trim())}</h${level}>`;
+                    const rest = lines.slice(1).join('\n').trim();
+                    return rest ? `${headingHtml}${formatJournalBlock(rest)}` : headingHtml;
+                }
+                if (lines.every(l => /^\s*([*\-•])\s+/.test(l))) {
+                    const items = lines.map(l => `<li>${formatRichTextHtml(l.replace(/^\s*[*\-•]\s+/, '').trim())}</li>`).join('');
+                    return `<ul>${items}</ul>`;
+                }
+                if (lines.every(l => /^\s*\d+\.\s+/.test(l))) {
+                    const items = lines.map(l => `<li>${formatRichTextHtml(l.replace(/^\s*\d+\.\s+/, '').trim())}</li>`).join('');
+                    return `<ol>${items}</ol>`;
+                }
+                return `<p>${formatRichTextHtml(trimmed).replace(/\n/g, '<br />')}</p>`;
+            };
+
+            const formattedJournalBody = fullContent
+                ? fullContent.split(/\n\s*\n/).map(formatJournalBlock).filter(Boolean).join('')
                 : `<p>${formatRichTextHtml(excerpt)}</p>`;
 
             const bodyContent = `

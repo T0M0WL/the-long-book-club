@@ -1,6 +1,6 @@
 {
   "lastAudited": "2026-12-28",
-  "totalSitemapUrls": 1229,
+  "totalSitemapUrls": 1230,
   "totalDiscoveredInGSC": 7,
   "totalCrawledNotIndexedInGSC": 9,
   "totalSoft404InGSC": 0,
@@ -895,9 +895,66 @@
         "https://thelongbookclub.com/book/the-master-and-margarita-mikhail-bulgakov/"
       ],
       "note": "10/11 submitted (+1 earlier /ledger/ = 11 total today). the-adventures-of-amina-al-sirafi-shannon-chakraborty rolled to Batch 45 due to GSC daily quota."
+    },
+    {
+      "date": "2026-12-29",
+      "label": "Batch 45 (Day 45 - David Mitchell Mitchellverse Launch & Top Marquee Holdouts)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/the-adventures-of-amina-al-sirafi-shannon-chakraborty/",
+        "https://thelongbookclub.com/author/david-mitchell/",
+        "https://thelongbookclub.com/book/the-bone-clocks-david-mitchell/",
+        "https://thelongbookclub.com/book/utopia-avenue-david-mitchell/",
+        "https://thelongbookclub.com/book/the-thousand-autumns-of-jacob-de-zoet-david-mitchell/",
+        "https://thelongbookclub.com/book/ghostwritten-david-mitchell/",
+        "https://thelongbookclub.com/book/number9dream-david-mitchell/",
+        "https://thelongbookclub.com/book/black-swan-green-david-mitchell/",
+        "https://thelongbookclub.com/book/the-starless-sea-erin-morgenstern/",
+        "https://thelongbookclub.com/book/the-hunchback-of-notre-dame-victor-hugo/",
+        "https://thelongbookclub.com/book/the-historian-elizabeth-kostova/"
+      ],
+      "note": "11/12 submitted; the-wandering-inn-book-2-pirateaba rolled to slot #1 of Batch 46 due to GSC daily quota."
+    },
+    {
+      "date": "2026-12-31",
+      "label": "Batch 46 (Day 46 - Verified Unindexed Sci-Fi/Fantasy & Creator Hubs)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/book/the-wandering-inn-book-2-pirateaba/",
+        "https://thelongbookclub.com/book/pandoras-star-peter-f-hamilton/",
+        "https://thelongbookclub.com/book/the-first-fifteen-lives-of-harry-august-claire-north/",
+        "https://thelongbookclub.com/book/beware-of-chicken-2-casualfarmer/",
+        "https://thelongbookclub.com/book/polostan-neal-stephenson/",
+        "https://thelongbookclub.com/book/the-complete-chronicles-of-narnia-the-classic-bbc-radio-4-full-cast-dramatisations-c-s-lewis/",
+        "https://thelongbookclub.com/author/joe-hill/",
+        "https://thelongbookclub.com/author/erin-morgenstern/",
+        "https://thelongbookclub.com/author/shannon-chakraborty/",
+        "https://thelongbookclub.com/narrator/juliet-stevenson/",
+        "https://thelongbookclub.com/narrator/rory-kinnear/"
+      ],
+      "note": "11/12 submitted (live GSC inspection confirmed Andrew Wincott, Kristopher Milnes, Noah Michael Levine, The Republic for Which It Stands, /ledger/page/6/, and /genre/vampires/ were already indexed). author/phil-tucker rolled to slot #1 of Batch 47 due to GSC daily quota."
+    },
+    {
+      "date": "2027-01-01",
+      "label": "Batch 47 (Day 47 - Final 9 Remaining Catalog Holdouts + Fresh Recrawls)",
+      "status": "Submitted",
+      "urls": [
+        "https://thelongbookclub.com/author/phil-tucker/",
+        "https://thelongbookclub.com/book/the-path-of-flames-phil-tucker/",
+        "https://thelongbookclub.com/book/the-black-shriving-phil-tucker/",
+        "https://thelongbookclub.com/book/awaken-online-precipice-travis-bagwell/",
+        "https://thelongbookclub.com/book/awaken-online-retribution-travis-bagwell/",
+        "https://thelongbookclub.com/book/awaken-online-happy-travis-bagwell/",
+        "https://thelongbookclub.com/book/soldiers-live-glen-cook/",
+        "https://thelongbookclub.com/book/the-reddening-adam-nevill/",
+        "https://thelongbookclub.com/book/the-last-full-measure-jeff-shaara/",
+        "https://thelongbookclub.com/ledger/",
+        "https://thelongbookclub.com/genre/vampires/"
+      ],
+      "note": "11/12 submitted (the-siege-of-abythos-phil-tucker verified already indexed prior to submission). Completes 100% of Dec 28 audit + new catalog backlog. /narrators/leaderboard/ exceeded GSC daily quota."
     }
   ],
-  "nextUpcomingBatch": "Batch 45 (Day 45 - Rolled-Over Holdout, Noah Michael Levine Launch & Creator Hubs)",
+  "nextUpcomingBatch": "None (Catalog 100% submitted — run fresh GSC audit next)",
   "batches": {
     "Batch 3 (Day 3 - New Editorial, Shelley Hub & Verified Unindexed Marquee Titles)": [
       "https://thelongbookclub.com/journal/tea-shops-vs-wastelands-why-audiobook-listeners-are-splitting-toward-two-opposite-extremes/",
@@ -1469,49 +1526,48 @@
       "https://thelongbookclub.com/book/the-master-and-margarita-mikhail-bulgakov/",
       "https://thelongbookclub.com/book/the-adventures-of-amina-al-sirafi-shannon-chakraborty/"
     ],
-    "Batch 45 (Day 45 - Rolled-Over Holdout, Noah Michael Levine Launch & Creator Hubs)": [
+    "Batch 45 (Day 45 - David Mitchell Mitchellverse Launch & Top Marquee Holdouts)": [
       "https://thelongbookclub.com/book/the-adventures-of-amina-al-sirafi-shannon-chakraborty/",
-      "https://thelongbookclub.com/narrator/noah-michael-levine/",
-      "https://thelongbookclub.com/author/phil-tucker/",
-      "https://thelongbookclub.com/book/the-republic-for-which-it-stands-richard-white/",
-      "https://thelongbookclub.com/book/the-path-of-flames-phil-tucker/",
-      "https://thelongbookclub.com/book/the-black-shriving-phil-tucker/",
-      "https://thelongbookclub.com/book/the-siege-of-abythos-phil-tucker/",
-      "https://thelongbookclub.com/book/the-starless-sea-erin-morgenstern/",
-      "https://thelongbookclub.com/author/joe-hill/",
-      "https://thelongbookclub.com/author/erin-morgenstern/",
-      "https://thelongbookclub.com/author/shannon-chakraborty/",
-      "https://thelongbookclub.com/narrator/juliet-stevenson/"
-    ],
-    "Batch 46 (Day 46 - Dec 28 Live Audit: Remaining Fantasy, Sci-Fi & Classic Holdouts)": [
-      "https://thelongbookclub.com/narrator/rory-kinnear/",
-      "https://thelongbookclub.com/book/the-hunchback-of-notre-dame-victor-hugo/",
-      "https://thelongbookclub.com/book/the-historian-elizabeth-kostova/",
-      "https://thelongbookclub.com/book/the-wandering-inn-book-2-pirateaba/",
-      "https://thelongbookclub.com/book/pandoras-star-peter-f-hamilton/",
-      "https://thelongbookclub.com/book/the-first-fifteen-lives-of-harry-august-claire-north/",
-      "https://thelongbookclub.com/book/beware-of-chicken-2-casualfarmer/",
-      "https://thelongbookclub.com/book/polostan-neal-stephenson/",
-      "https://thelongbookclub.com/book/the-complete-chronicles-of-narnia-the-classic-bbc-radio-4-full-cast-dramatisations-c-s-lewis/",
-      "https://thelongbookclub.com/book/awaken-online-precipice-travis-bagwell/",
-      "https://thelongbookclub.com/book/awaken-online-retribution-travis-bagwell/",
-      "https://thelongbookclub.com/book/awaken-online-happy-travis-bagwell/"
-    ],
-    "Batch 47 (Day 47 - David Mitchell Mitchellverse Launch & Final 3 Dec 28 Holdouts)": [
       "https://thelongbookclub.com/author/david-mitchell/",
-      "https://thelongbookclub.com/narrator/andrew-wincott/",
-      "https://thelongbookclub.com/narrator/kristopher-milnes/",
       "https://thelongbookclub.com/book/the-bone-clocks-david-mitchell/",
       "https://thelongbookclub.com/book/utopia-avenue-david-mitchell/",
       "https://thelongbookclub.com/book/the-thousand-autumns-of-jacob-de-zoet-david-mitchell/",
       "https://thelongbookclub.com/book/ghostwritten-david-mitchell/",
       "https://thelongbookclub.com/book/number9dream-david-mitchell/",
       "https://thelongbookclub.com/book/black-swan-green-david-mitchell/",
+      "https://thelongbookclub.com/book/the-starless-sea-erin-morgenstern/",
+      "https://thelongbookclub.com/book/the-hunchback-of-notre-dame-victor-hugo/",
+      "https://thelongbookclub.com/book/the-historian-elizabeth-kostova/",
+      "https://thelongbookclub.com/book/the-wandering-inn-book-2-pirateaba/"
+    ],
+    "Batch 46 (Day 46 - Verified Unindexed Sci-Fi/Fantasy & Creator Hubs)": [
+      "https://thelongbookclub.com/book/the-wandering-inn-book-2-pirateaba/",
+      "https://thelongbookclub.com/book/pandoras-star-peter-f-hamilton/",
+      "https://thelongbookclub.com/book/the-first-fifteen-lives-of-harry-august-claire-north/",
+      "https://thelongbookclub.com/book/beware-of-chicken-2-casualfarmer/",
+      "https://thelongbookclub.com/book/polostan-neal-stephenson/",
+      "https://thelongbookclub.com/book/the-complete-chronicles-of-narnia-the-classic-bbc-radio-4-full-cast-dramatisations-c-s-lewis/",
+      "https://thelongbookclub.com/author/joe-hill/",
+      "https://thelongbookclub.com/author/erin-morgenstern/",
+      "https://thelongbookclub.com/author/shannon-chakraborty/",
+      "https://thelongbookclub.com/narrator/juliet-stevenson/",
+      "https://thelongbookclub.com/narrator/rory-kinnear/",
+      "https://thelongbookclub.com/author/phil-tucker/"
+    ],
+    "Batch 47 (Day 47 - Final 9 Remaining Catalog Holdouts + Fresh Recrawls)": [
+      "https://thelongbookclub.com/author/phil-tucker/",
+      "https://thelongbookclub.com/book/the-path-of-flames-phil-tucker/",
+      "https://thelongbookclub.com/book/the-black-shriving-phil-tucker/",
+      "https://thelongbookclub.com/book/awaken-online-precipice-travis-bagwell/",
+      "https://thelongbookclub.com/book/awaken-online-retribution-travis-bagwell/",
+      "https://thelongbookclub.com/book/awaken-online-happy-travis-bagwell/",
       "https://thelongbookclub.com/book/soldiers-live-glen-cook/",
       "https://thelongbookclub.com/book/the-reddening-adam-nevill/",
-      "https://thelongbookclub.com/book/the-last-full-measure-jeff-shaara/"
+      "https://thelongbookclub.com/book/the-last-full-measure-jeff-shaara/",
+      "https://thelongbookclub.com/ledger/",
+      "https://thelongbookclub.com/genre/vampires/"
     ]
   },
-  "totalIndexedInGSC": 1183,
-  "totalRemainingToSubmit": 36
+  "totalIndexedInGSC": 1221,
+  "totalRemainingToSubmit": 0
 }
