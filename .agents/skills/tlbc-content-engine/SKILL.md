@@ -27,6 +27,9 @@ This skill governs how Antigravity (and any spawned `research` or `self` sub-age
   - **Buzz Over Star Ratings:** No minimum Goodreads or Reddit star rating is required. Instead, prioritize **volume of online chatter, gossip, controversy, and community buzz** (Reddit, BookTok, bookish media) when choosing new subgenre themes and titles.
   - **Narrators:** No restrictive selection rules on narrators.
 - **Weekly Release Cadence:** The site targets publishing **one new curated subgenre collection / trending niche spotlight every week** (e.g. Silkpunk, Grimdark, Romantasy, Cozy Fantasy, LitRPG) with accompanying Journal deep-dives, establishing TLBC as the definitive tastemaker for audio trends.
+- **News-Cycle & Cultural Timing Strategy (First-Mover SEO & Discover):**
+  - **Proactive (4–8 Weeks Ahead):** Stock source audiobooks early for newly commissioned or upcoming **TV/film adaptations**, **announced series sequels / pre-orders** (`isPreOrder: true` with `schema.org/PreOrder`), **major literary/audio awards** (Audie, Pulitzer, Hugo, Booker, Nobel), **milestone anniversaries**, **Audible/Prime/Black Friday/Christmas credit waves**, and **seasonal travel/autumn listening spikes**. Always run a fresh 1–3 day **Pre-Publish Research Gate** before publishing scheduled guides.
+  - **Reactive (24–48 Hours):** Watch for breaking **TV/film commissions & casting**, **newly announced series instalments or credible trade/retailer leaks** (always distinguishing confirmed announcements from credible trade reports), **viral podcast/BookTok/world-news "context reading" moments**, and **dignified *In Memoriam* tributes** when major authors, iconic narrators, or towering historical/cultural figures pass away (celebrating their craft and definitive long audiobooks/biographies with literary warmth—never opportunistic or tabloid).
 
 ---
 

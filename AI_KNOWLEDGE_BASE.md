@@ -24,14 +24,30 @@ The Long Book Club’s core identity is built upon **Dual Functionality**—two 
 3. **Interactive Commute & Value Calculators:** Dynamic widgets translating runtime into commute weeks and pennies-per-hour entertainment value.
 
 - **Current Live Catalog Scale (Jan 2027):**
-  - **745 Curated Audiobooks**
+  - **801 Curated Audiobooks**
   - **23 Curated Thematic Collections**
-  - **183 Niche Subgenres** (with $\ge 2$ books)
-  - **115 Dedicated Author Hubs**
-  - **130 Dedicated Narrator Hubs**
-  - **11 In-Depth Journal Articles** & **65 Ledger Dispatches**
-  - **1,230 Prerendered Static Sitemap URLs**
+  - **184 Niche Subgenres** (with $\ge 2$ books)
+  - **121 Dedicated Author Hubs**
+  - **143 Dedicated Narrator Hubs**
+  - **12 Live In-Depth Journal Articles** (+ staged calendar drafts) & **65+ Ledger Dispatches**
+  - **1,307 Prerendered Static Sitemap URLs**
 - **Content Rhythm (Weekly Cadence):** The site publishes **one new curated collection or trending niche spotlight every week** strictly alternating with an in-depth Journal deep-dive, establishing TLBC as the definitive, living index of modern audio trends.
+
+---
+
+## 📡 News-Cycle & Cultural Timing Engine (Proactive + Reactive Growth)
+
+To capture first-mover organic search and Google Discover traffic before larger publishers react, TLBC pairs **proactive calendar planning** with **automated daily news-cycle scouting** (`scripts/ledger-scout.mjs` + `scripts/editorial-radar.mjs`):
+
+### 1. Proactive Horizon Engine (Build 4–8 Weeks Before Search Volume Peaks)
+- **TV & Film Commissions, Rights Deals & Premieres:** Stock missing source books and preceding series instalments as soon as major adaptations are commissioned, cast, or dated, then launch dedicated Journal listening guides **4–6 weeks ahead of premiere** (following the `#1` *Dune: Part Three* formula) after passing a mandatory 1–3 day **Pre-Publish Fresh Research Gate**.
+- **New Series Announcements, Pre-Orders & Credible Updates:** Create early `isPreOrder: true` (`schema.org/PreOrder`) book pages for high-demand upcoming 10+ hour releases (plus preceding series pre-listens) as soon as verified Amazon UK pre-order links exist; track launch dates to flip `isPreOrder: false` and sync Apple audio previews on release week.
+- **Annual Awards, Anniversaries & Retail Spikes:** Prepare guides and catalog depth ahead of fixed annual surges: **Audie Awards** (Feb–Mar), **Pulitzer** (May), **Hugo/Nebula** (Spring–Aug), **Booker** (Jul–Nov), **Nobel Prize in Literature** (Oct), **Oscars/BAFTAs/Emmys**, milestone book/historical anniversaries (e.g., *Public Domain Day* Jan 1, *Harry Potter* 30th Jun 2027, *The Silmarillion* 50th Sep 2027), **Audible 99p/2-for-1/Prime Day/Black Friday/Christmas Credit** windows, and seasonal listening waves (Jan commute reset, summer travel marathons, Oct gothic/spooky season, winter doorstoppers).
+
+### 2. Reactive Rapid-Response Engine (24–48 Hour Window via Daily Ledger Scout)
+- **In Memoriam & Legacy Tributes (`IN MEMORIAM`):** When an iconic author, beloved audiobook narrator/voice actor, or towering historical/cultural/scientific figure passes away, search demand for their best audiobooks and definitive 10+ hour biographies spikes immediately. **Mandatory Tone Guardrail:** Always frame tributes as warm, dignified, reflective literary appreciations celebrating their craft and enduring voice—never opportunistic, gossipy, or sensationalist. Keep living literary/narration legend hubs well-stocked ahead of time so tributes link straight into authoritative, indexed pages.
+- **Breaking TV/Film Commissions & Series News/Leaks (`ADAPTATION WATCH` / `SERIES NEWS`):** Catch early studio rights acquisitions, greenlights, surprise teaser drops, retailer pre-order leaks, and credible author progress updates. Always distinguish confirmed studio/publisher announcements from trade-reported news (*Variety*, *Deadline*, *THR*, *Publishers Weekly*, *The Bookseller*, official author newsletters, or verified ISBN/Audible listings)—never publish unverified social rumours as fact.
+- **Viral Podcasts, Book Clubs & Real-World Context Reading (`CULTURAL MOMENT`):** Capitalise on major podcasts (*The Rest Is History*, *Hardcore History*, *Service95*, *Lex Fridman*), celebrity book clubs, viral BookTok revivals, and major science/space/world events that drive sudden appetite for 15–40 hour non-fiction or prophetic sci-fi deep dives.
 
 ---
 

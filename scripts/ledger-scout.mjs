@@ -17,17 +17,21 @@ const TREND_SIGNALS_PATH = path.join(ROOT_DIR, 'editorial/trend-signals.json');
 const ALLOWED_TAGS = new Set([
     'NEW RELEASE',
     'SCREEN ADAPTATION',
+    'ADAPTATION WATCH',
     'STAGE & SCREEN',
+    'SERIES NEWS',
+    'SERIES FINALE',
+    'SERIES SPOTLIGHT',
+    'UPCOMING FINALE',
     'INDUSTRY SHIFT',
     'AWARDS RESULT',
     'AWARDS WATCH',
     'AUDIO TECH',
     'AUDIO NEWS',
     'CREDIT HACK',
-    'SERIES FINALE',
-    'SERIES SPOTLIGHT',
-    'CURATOR SPOTLIGHT',
-    'UPCOMING FINALE'
+    'IN MEMORIAM',
+    'CULTURAL MOMENT',
+    'CURATOR SPOTLIGHT'
 ]);
 
 function normalizeInternalLink(rawHref) {
@@ -196,6 +200,18 @@ function buildPrBody({ today, model, liveAdded, backlogAdded, sourceDatesById, t
 
     if (trendSignals) {
         lines.push('### Background Editorial Brain Signals Logged');
+        if (trendSignals.rapidAlerts?.length) {
+            lines.push('**⚡ Rapid-Response Alerts (Series News / Tributes / Cultural Spikes):**');
+            trendSignals.rapidAlerts.forEach(a => {
+                lines.push(`- \`${String(a.type || 'alert').toUpperCase()}\` **${a.subject}** — ${a.actionHint}`);
+            });
+        }
+        if (trendSignals.adaptationCommissions?.length) {
+            lines.push('**🎬 TV & Film Commissions / Adaptation Watch:**');
+            trendSignals.adaptationCommissions.forEach(a => {
+                lines.push(`- **${a.title}** by ${a.author || 'Unknown'} (${a.platformOrStudio || 'Studio TBA'} · ${a.stage || 'Development'}${a.window ? ` · ${a.window}` : ''})`);
+            });
+        }
         if (trendSignals.missingBooks?.length) {
             lines.push('**Missing 10+ Hour Books Spotted:**');
             trendSignals.missingBooks.forEach(b => {
@@ -256,6 +272,8 @@ Voice & Editorial Standards:
   * TLBC gold standard: "Who Is Speaking? Audible Adds Live Character Guides" / "Dune: Part Three: Which Book Does It Actually Adapt?"
 - Keep the Long Book Club angle front and centre: runtime value per credit, narrator craft, series stamina, adaptation timing, or how to stretch your monthly credit.
 - Avoid AI clichés ("It's not X, it's Y", "Far more than X", "Not just X, but Y") and keep em-dashes very rare (prefer commas, colons, or clean full stops).
+- IN MEMORIAM & TRIBUTE TONE: When reporting the passing of an author, beloved audiobook narrator/voice actor, or major historical/cultural/scientific figure, adopt a warm, dignified, reflective literary voice celebrating their craft, voice, and the definitive long audiobooks or biographies they leave behind. Never sound opportunistic, gossipy, or sensationalist.
+- LEAKS, RUMOURS & EARLY COMMISSIONS: When covering early TV/film rights acquisitions, casting chatter, retailer pre-order listings, or credible series leaks/updates, explicitly attribute what is officially confirmed versus reported by credible trade outlets (Variety, Deadline, The Hollywood Reporter, Publishers Weekly, The Bookseller, official author blogs/newsletters, or verified ISBN/Audible listings). Never treat unverified social speculation as confirmed fact.
 - NEVER use Markdown *italics* or **bold** inside story paragraphs. Plain text plus inline Markdown links [Anchor Text](/path/) ONLY.
 - NEVER invent facts, release dates, award winners, runtimes, or narrator names. If Google Search cannot verify a detail, omit it.
 - NEVER report prior-year articles (e.g. from ${currentYear - 2} or ${currentYear - 1}) as current news, even if the month name matches today's month. Always verify the exact publication YEAR (${currentYear}) on every source before drafting.
@@ -282,23 +300,28 @@ CRITICAL FRESHNESS RULE: Every story you draft MUST be backed by a genuine news 
 - Do NOT use Wikipedia or undated evergreen pages as your sole news trigger.
 - If nothing genuinely newsworthy happened in the last few days of ${currentYear} that isn't already covered, return "stories": [] rather than padding with old news.
 
-Search the web for genuine audiobook industry news from the past 48–72 hours (${minSourceDate} to ${today}) across:
-1. Platform shifts & offers (Audible UK/US deals, Spotify Audiobooks, Libby/OverDrive, Apple Books, AI narration debates, publishing deals).
-2. Major audiobook awards, bestseller reports, and year-end/seasonal lists (Audie Awards, Goodreads, Booker, Hugo, NYT/Guardian/NPR audio).
-3. Major screen/stage adaptations of book series with strong audiobook appeal (film/TV casting, trailers, release dates).
-4. Big 10+ hour audiobook releases, series finales, or standout narrator news (sci-fi, fantasy, LitRPG, cozy fantasy, historical, crime/thriller, literary epics).
+Search the web for genuine audiobook, publishing, and cultural-listening news from the past 48–72 hours (${minSourceDate} to ${today}) across all 7 beats:
+1. Platform shifts, deals & audio tech (Audible UK/US promos such as 99p/3-month, 2-for-1, or cash sales; Spotify Audiobooks; Libby/OverDrive; Apple Books; AI narration debates; publishing deals).
+2. TV & film commissions, rights deals & screen adaptations (early studio/streamer book-rights acquisitions, series greenlights, showrunner/director attachments, casting announcements, teaser/trailer drops, and premiere dates for book series with strong audiobook appeal — use ADAPTATION WATCH for early commissions/casting and SCREEN ADAPTATION for trailers/premieres).
+3. New series instalments, pre-order drops & credible author/series news or leaks (newly announced books in major sci-fi, fantasy, LitRPG, thriller, historical, or literary series; surprise Audible/ISBN pre-order listings; title, cover, or narrator reveals; release-date shifts; credible publisher/author progress updates or trade-reported leaks around long-awaited books — use SERIES NEWS, NEW RELEASE, or UPCOMING FINALE).
+4. Major awards, bestsellers & seasonal lists (Audie Awards, Booker & International Booker, Pulitzer, Hugo, Nebula, Nobel Prize in Literature, Goodreads Choice, Oscars/BAFTAs/Emmys book-adaptation bumps, NYT/Guardian/NPR audio charts).
+5. In Memoriam & legacy tributes (passing of notable authors, iconic audiobook narrators/voice actors, or towering historical, cultural, political, or scientific figures whose landmark audiobooks or definitive 10+ hour biographies spark reader tribute — use IN MEMORIAM with a dignified, appreciative tone, and placement: "live" when breaking today).
+6. Real-world cultural, science & viral listening moments (major podcasts like The Rest Is History, Hardcore History, or Service95, celebrity book clubs, viral BookTok revivals, major science/space/world news, or milestone literary/historical anniversaries sparking demand for deep-dive long audiobooks — use CULTURAL MOMENT).
+7. Standout 10+ hour audiobook releases, full-cast/GraphicAudio editions, series finales, and celebrated narrator signings.
 
 Draft **up to 3** high-signal Ledger dispatches (return 0 stories if nothing genuinely newsworthy happened in the last 72 hours that isn't already covered).
 Decide for each story:
-- placement: "live" ONLY if it is urgent/breaking today (e.g. drops today, expires soon, breaking award winner); otherwise "backlog" so our automated queue can drip-feed 2–3 stories/day on slower news days.
+- placement: "live" ONLY if it is urgent/breaking today (e.g. breaking In Memoriam tribute, drops today, expires soon, surprise major book/adaptation announcement, breaking award winner); otherwise "backlog" so our automated queue can drip-feed 2–3 stories/day on slower news days.
 - timeliness: "breaking" or "evergreen"
 - sourcePublishedDate: REQUIRED exact "YYYY-MM-DD" publication/announcement date of the news event (must be between ${minSourceDate} and ${today}).
 - expiresAfter: optional "YYYY-MM-DD" cutoff if a deal/event expires soon (e.g. a promo end date or cinema release date), otherwise null.
 
 Also extract **trendSignals** for our Weekly Editorial Radar:
-- missingBooks: up to 3 buzzing 10+ hour audiobooks or series spotted in the news that are NOT already in our LIVE BOOK CATALOG below.
+- missingBooks: up to 4 buzzing 10+ hour audiobooks, biographies, or series spotted in the news that are NOT already in our LIVE BOOK CATALOG below.
+- adaptationCommissions: up to 3 newly commissioned, acquired, cast, or dated TV/film adaptations of long books/series spotted this week.
+- rapidAlerts: up to 3 actionable alerts for breaking series announcements/leaks, In Memoriam tributes where we should add books/biographies, viral podcast/news spikes, or sudden Audible deal windows.
 - risingSubgenres: up to 3 rising subgenres/tropes worth watching.
-- industryTopics: up to 3 industry angles that could inspire a deep-dive Journal essay.
+- industryTopics: up to 3 industry or cultural angles that could inspire a deep-dive Journal essay.
 
 STRICT OUTPUT SCHEMA (return pure JSON only, no commentary outside JSON):
 {
@@ -309,8 +332,8 @@ STRICT OUTPUT SCHEMA (return pure JSON only, no commentary outside JSON):
       "timeliness": "breaking" | "evergreen",
       "sourcePublishedDate": "YYYY-MM-DD",
       "expiresAfter": "YYYY-MM-DD" | null,
-      "categoryTag": "NEW RELEASE" | "SCREEN ADAPTATION" | "STAGE & SCREEN" | "INDUSTRY SHIFT" | "AWARDS RESULT" | "AWARDS WATCH" | "AUDIO TECH" | "AUDIO NEWS" | "CREDIT HACK" | "SERIES FINALE" | "SERIES SPOTLIGHT" | "CURATOR SPOTLIGHT" | "UPCOMING FINALE",
-      "headline": "Tantalising, listener-first headline keeping the key SEO name/topic (6-13 words; question or gentle intrigue welcome, never dry press-release copy)",
+      "categoryTag": "NEW RELEASE" | "SCREEN ADAPTATION" | "ADAPTATION WATCH" | "STAGE & SCREEN" | "SERIES NEWS" | "SERIES FINALE" | "SERIES SPOTLIGHT" | "UPCOMING FINALE" | "INDUSTRY SHIFT" | "AWARDS RESULT" | "AWARDS WATCH" | "AUDIO TECH" | "AUDIO NEWS" | "CREDIT HACK" | "IN MEMORIAM" | "CULTURAL MOMENT" | "CURATOR SPOTLIGHT",
+      "headline": "Tantalising, listener-first headline keeping the key SEO name/topic (6-13 words; question or gentle intrigue welcome, never dry press-release copy; keep IN MEMORIAM headlines warm and dignified)",
       "subHeadline": "Warm, intriguing 1-sentence standfirst with concrete listener stakes (10-18 words).",
       "paragraph": "80-120 words in warm, lively British book-club voice talking to marathon listeners, with 2-4 natural, distinct inline Markdown links [text](/exact-url/) strictly from the catalog below (linking mentioned books, authors, narrators, plus a complementary genre/collection hub). No italics/bold markdown, no corporate trade jargon.",
       "ctaText": "Descriptive internal link label matching the exact ctaLink destination and ending with →",
@@ -328,8 +351,24 @@ STRICT OUTPUT SCHEMA (return pure JSON only, no commentary outside JSON):
         "reason": "1 concise sentence explaining why it is trending"
       }
     ],
+    "adaptationCommissions": [
+      {
+        "title": "Book or Series Title",
+        "author": "Author Name",
+        "platformOrStudio": "e.g. Apple TV+, Netflix, HBO, A24",
+        "stage": "e.g. Rights Acquired, Series Commissioned, Casting Announced, Trailer Dropped",
+        "window": "e.g. 2027, 2028, or TBA"
+      }
+    ],
+    "rapidAlerts": [
+      {
+        "type": "series-news" | "in-memoriam" | "cultural-spike" | "deal-window",
+        "subject": "Short subject (e.g. Author/Series/Figure/Event)",
+        "actionHint": "1 concise sentence on what TLBC should add, update, or write next"
+      }
+    ],
     "risingSubgenres": ["Subgenre or trope"],
-    "industryTopics": ["Broader audio industry talking point"]
+    "industryTopics": ["Broader audio industry or cultural talking point"]
   }
 }
 
@@ -462,12 +501,20 @@ ${catalog.promptCatalog}`;
         const missingBooks = (Array.isArray(trendSignals.missingBooks) ? trendSignals.missingBooks : [])
             .filter(b => b && b.title && !catalogTitles.has(String(b.title).toLowerCase()))
             .slice(0, 4);
+        const adaptationCommissions = (Array.isArray(trendSignals.adaptationCommissions) ? trendSignals.adaptationCommissions : [])
+            .filter(a => a && a.title)
+            .slice(0, 4);
+        const rapidAlerts = (Array.isArray(trendSignals.rapidAlerts) ? trendSignals.rapidAlerts : [])
+            .filter(a => a && a.subject && a.actionHint)
+            .slice(0, 4);
         const risingSubgenres = (Array.isArray(trendSignals.risingSubgenres) ? trendSignals.risingSubgenres : []).slice(0, 4);
         const industryTopics = (Array.isArray(trendSignals.industryTopics) ? trendSignals.industryTopics : []).slice(0, 4);
-        if (missingBooks.length || risingSubgenres.length || industryTopics.length) {
+        if (missingBooks.length || adaptationCommissions.length || rapidAlerts.length || risingSubgenres.length || industryTopics.length) {
             cleanedTrendSignals = {
                 date: today,
                 missingBooks,
+                ...(adaptationCommissions.length ? { adaptationCommissions } : {}),
+                ...(rapidAlerts.length ? { rapidAlerts } : {}),
                 risingSubgenres,
                 industryTopics
             };

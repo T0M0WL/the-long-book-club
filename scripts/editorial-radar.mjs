@@ -46,14 +46,14 @@ Editorial Philosophy:
 - Write in crisp, direct, actionable British English.`;
 
     const prompt = `Today is ${today} (Week of ${today}).
-Review the accumulated trend signals from our Daily Ledger News Scout, our recent 20 Ledger stories, and our live catalog below. Also run targeted Google Searches on what is surging across audiobook communities right now (r/audiobooks, r/audible, r/Fantasy, BookTok, Audible UK/US charts, Spotify Audiobooks, upcoming screen adaptations).
+Review the accumulated trend signals from our Daily Ledger News Scout (including adaptation commissions and rapid-response alerts), our recent 20 Ledger stories, and our live catalog below. Also run targeted Google Searches on what is surging across audiobook communities right now (r/audiobooks, r/audible, r/Fantasy, BookTok, Audible UK/US charts, Spotify Audiobooks, newly commissioned/acquired TV & film book adaptations, newly announced series instalments or credible author/publisher leaks, major awards, literary/historical anniversaries, viral podcast reading waves, and dignified In Memoriam tributes for major authors, narrators, or public figures).
 
-Produce a sharp, scannable **Weekly Editorial Radar** Markdown report with **exactly these three sections**:
+Produce a sharp, scannable **Weekly Editorial Radar** Markdown report with **exactly these four sections**:
 
 ## 1. Top 5 Missing 10+ Hour Audiobooks to Add
-Rank the 5 highest-opportunity audiobooks/series NOT yet in our LIVE BOOK CATALOG below. For each, list:
+Rank the 5 highest-opportunity audiobooks, series, or definitive biographies NOT yet in our LIVE BOOK CATALOG below. For each, list:
 - **Title & Author** — Narrator · Verified/Approx Runtime (note clearly if runtime still needs Audible UK confirmation)
-- **Why Now:** 1–2 sentences on the current buzz/news/adaptation trigger
+- **Why Now:** 1–2 sentences on the current buzz, TV/film commission, series announcement, viral podcast/news trigger, or legacy tribute
 - **Funnel Fit:** Which existing TLBC Collections and Creator hubs it immediately strengthens
 
 ## 2. 2 Curated Collection Pitches
@@ -63,10 +63,17 @@ Propose 2 fresh collection themes distinct from all ${catalog.collections.length
 - **New Books Needed to Hit 8+ Titles:** Suggest 3–5 qualifying 10+ hour additions
 
 ## 3. 2 Journal Essay Ideas (Google Discover & Search)
-Propose 2 timely, essay-style deep dives sparked by the last fortnight's audiobook industry news (not repeating existing Journal essays). For each:
+Propose 2 timely, essay-style deep dives sparked by the last fortnight's audiobook, adaptation, series-announcement, or cultural news (not repeating existing Journal essays). For each:
 - **Headline & Discover Angle**
 - **Core Argument & Listener Psychology** (why marathon listeners care right now)
 - **Internal Funnel Links to Weave In** (exact existing /collections/..., /book/..., and /genre/... paths from the catalog below)
+
+## 4. Horizon Watch & Rapid-Response Triggers (Next 4–8 Weeks + Breaking Radar)
+Give Thomas a concise early-warning briefing across four quick sub-bullets (omit any bullet with no credible verified news):
+- **🎬 New TV & Film Commissions / Casting:** Newly greenlit or acquired book-to-screen projects worth stocking early (distinguish confirmed trade news from credible reports).
+- **📚 New Series Announcements & Credible Updates/Leaks:** Newly announced instalments, pre-order listings, cover/narrator reveals, or credible progress updates on major awaited series.
+- **🗓️ Upcoming 4–8 Week Calendar Spikes:** Imminent premieres, literary/audio awards (Audie, Booker, Pulitzer, Hugo, Nobel), milestone book/historical anniversaries, or Audible/seasonal sale windows to prep *before* search volume peaks.
+- **🕯️ Cultural Moments & Dignified Tribute Alerts:** Any breaking In Memoriam moments (authors, iconic narrators, towering cultural/historical figures) or major viral podcast/world-news reading waves where adding a definitive book/biography or linking an existing hub would serve listeners well.
 
 ---
 ### RECENT TREND SIGNALS (LAST 14 DAYS)

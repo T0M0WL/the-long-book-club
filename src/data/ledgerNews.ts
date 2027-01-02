@@ -50,13 +50,13 @@ export function getLedgerTopic(categoryTag: string): Exclude<LedgerTopic, 'All'>
     if (tag.includes('AWARD') || tag.includes('PRIZE')) {
         return 'Awards';
     }
-    if (tag.includes('RELEASE') || tag.includes('FINALE') || tag.includes('UPCOMING') || tag.includes('PRE-ORDER')) {
+    if (tag.includes('RELEASE') || tag.includes('FINALE') || tag.includes('UPCOMING') || tag.includes('PRE-ORDER') || tag.includes('SERIES NEWS')) {
         return 'New Releases';
     }
     if (tag.includes('CREDIT') || tag.includes('OFFER') || tag.includes('DEAL') || tag.includes('VALUE') || tag.includes('SALE')) {
         return 'Offers & Value';
     }
-    if (tag.includes('SPOTLIGHT') || tag.includes('SPECIAL') || tag.includes('COLLECTION') || tag.includes('CLUB')) {
+    if (tag.includes('SPOTLIGHT') || tag.includes('SPECIAL') || tag.includes('COLLECTION') || tag.includes('CLUB') || tag.includes('MEMORIAM') || tag.includes('TRIBUTE') || tag.includes('CULTURAL') || tag.includes('ANNIVERSARY')) {
         return 'Club Spotlights';
     }
     return 'Industry & Tech';

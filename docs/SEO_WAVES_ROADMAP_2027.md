@@ -52,6 +52,19 @@
 - **May 4:** *The Heretics* (confirm Steven Pacey + final runtime!) & *The Fire* (Kristin Hannah)
 - **Sep 21:** *The Deep and Secret Things* (confirm narrator + final runtime!)
 
+### 2027 Awards, Anniversaries, Retail & Reactive Watchlist (Wired into Daily Ledger Scout & Weekly Radar)
+| Window | Trigger / Event | TLBC Opportunity (Catalog + Journal / Ledger) |
+|---|---|---|
+| **Feb – Mar** | **Audie Awards** (Finalists → Winners) + **Oscars / BAFTAs** | Pure high-intent audiobook search spike + second wave for adapted novels |
+| **May** | **Pulitzer Prizes**, **International Booker** & ***Star Wars* 50th Anniversary** | Deep non-fiction/history/biography push + Space Opera spotlight |
+| **Jun** | ***Harry Potter & the Philosopher's Stone* 30th Anniversary** + **Summer Travel Marathons** | Massive UK/global Potter nostalgia + HBO series chatter + *"Best 30-Hour Holiday Audiobooks"* |
+| **Jul** | **Amazon Prime Day** + **Booker Prize Longlist** | High-converting Audible deal push + literary fiction hub links |
+| **Aug** | **Hugo Awards** + **80th Anniversary of Indian Independence & Partition** | Sci-fi/fantasy heartland spike + long history & literary epics |
+| **Sep** | ***The Silmarillion* 50th Anniversary** + **Booker Shortlist** | Major Tolkien / Andy Serkis / Martin Shaw hub surge |
+| **Oct** | **Nobel Prize in Literature** + **Spooky Season** + **Prime Big Deal Days** | Instant global *"where to start"* search spike + Gothic/Witches/Folk Horror/Dark Academia hubs |
+| **Nov – Dec** | **Booker Winner**, **Goodreads Choice**, **Black Friday** & **Christmas Gift Credits** | Peak annual Audible credit conversion window (*"Best Long Audiobooks to Spend Your Credits On"*) |
+| **Year-Round (Automated Daily Scout)** | **TV/Film Commissions, Series Announcements/Leaks, Viral Podcasts & Dignified *In Memoriam* Tributes** | Caught within 24h by `scripts/ledger-scout.mjs` (`ADAPTATION WATCH`, `SERIES NEWS`, `CULTURAL MOMENT`, `IN MEMORIAM`) and surfaced in Weekly Radar Horizon Watch |
+
 ---
 
 ## Parked Next Steps (GSC & Wave 5)
