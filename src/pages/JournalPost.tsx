@@ -110,6 +110,20 @@ export const JournalPost = () => {
 
                         {/* Book Details */}
                         <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', flex: 1, textAlign: 'left' }}>
+                            {book.isPreOrder && (
+                                <span style={{
+                                    display: 'inline-block',
+                                    fontFamily: 'Inter, sans-serif',
+                                    fontSize: '0.7rem',
+                                    fontWeight: 700,
+                                    letterSpacing: '0.1em',
+                                    textTransform: 'uppercase',
+                                    color: 'var(--color-brand-coral)',
+                                    marginBottom: '0.35rem'
+                                }}>
+                                    {book.releaseDate ? `Pre-Order · ${book.releaseDate}` : '2027 Pre-Order'}
+                                </span>
+                            )}
                             <h4 style={{
                                 fontFamily: 'var(--font-serif-accent)',
                                 fontSize: '1.4rem',
@@ -139,7 +153,7 @@ export const JournalPost = () => {
                                     width: 'fit-content'
                                 }}
                             >
-                                View Book Details &rarr;
+                                {book.isPreOrder ? 'View Pre-Order Details →' : 'View Book Details →'}
                             </span>
                         </div>
                     </Link>

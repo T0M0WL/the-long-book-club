@@ -135,7 +135,7 @@ const SEARCH_ALIASES: SearchAlias[] = [
         matchBook: e => e.authorNorm.includes('sarah j maas')
     },
     {
-        triggers: ['acotar'],
+        triggers: ['acotar', 'acotar 7', 'valkyrie cycle'],
         matchBook: e => e.seriesNorm.includes('court of thorns and roses') || (e.authorNorm.includes('sarah j maas') && e.titleNorm.includes('court of '))
     },
     {
@@ -253,8 +253,24 @@ const SEARCH_ALIASES: SearchAlias[] = [
         matchBook: e => e.seriesNorm.includes('malazan') || e.authorNorm.includes('steven erikson')
     },
     {
-        triggers: ['first law'],
-        matchBook: e => e.seriesNorm.includes('first law') || e.authorNorm.includes('joe abercrombie')
+        triggers: ['first law', 'the devils', 'devils 2'],
+        matchBook: e => e.seriesNorm.includes('first law') || e.seriesNorm.includes('devils') || e.authorNorm.includes('joe abercrombie')
+    },
+    {
+        triggers: ['tyrant philosophers'],
+        matchBook: e => e.seriesNorm.includes('tyrant philosophers') || e.titleNorm.includes('grave of perfection')
+    },
+    {
+        triggers: ['great silence', 'empire of the wolf'],
+        matchBook: e => e.seriesNorm.includes('great silence') || e.authorNorm.includes('richard swan')
+    },
+    {
+        triggers: ['hexologists', 'wilby'],
+        matchBook: e => e.seriesNorm.includes('hexologists') || e.titleNorm.includes('hexologists')
+    },
+    {
+        triggers: ['preorder', 'pre order', '2027', 'upcoming'],
+        matchBook: e => Boolean(e.book.isPreOrder)
     },
     {
         triggers: ['expanse'],

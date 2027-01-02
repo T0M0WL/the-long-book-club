@@ -80,10 +80,10 @@ export const BookDetails = () => {
             "@type": "Offer",
             "price": "0.00", // Subscription model indicator or actual price
             "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
+            "availability": book.isPreOrder ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
             "url": book.affiliateLink
         },
-        ...(book.narrator && {
+        ...(book.narrator && !/^(tba|tbd|to be announced|to be confirmed)$/i.test(book.narrator.trim()) && {
             "readBy": {
                 "@type": "Person",
                 "name": book.narrator
@@ -176,6 +176,23 @@ export const BookDetails = () => {
 
                     {/* CTAs Moved Here */}
                     <div className="audible-cta-container" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', width: '100%', marginTop: '3.5rem' }}>
+                        {book.isPreOrder && (
+                            <div style={{
+                                textAlign: 'center',
+                                fontFamily: 'Inter, sans-serif',
+                                fontSize: '0.75rem',
+                                fontWeight: 700,
+                                letterSpacing: '0.12em',
+                                textTransform: 'uppercase',
+                                color: 'var(--color-brand-coral)',
+                                padding: '0.35rem 0.75rem',
+                                borderRadius: '999px',
+                                backgroundColor: 'rgba(237, 131, 94, 0.12)',
+                                alignSelf: 'center'
+                            }}>
+                                {book.releaseDate ? `Pre-Order · Releases ${book.releaseDate}` : 'Upcoming 2027 Pre-Order'}
+                            </div>
+                        )}
                         <div className="audible-buttons-wrapper" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', width: '100%' }}>
                             {book.affiliateLink && (
                                 <a
@@ -202,10 +219,10 @@ export const BookDetails = () => {
                                     onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--color-primary)'}
                                 >
                                     {book.affiliateLink.includes('libro.fm') ? (
-                                        <>Listen on Libro.fm (DRM-Free) &rarr;</>
+                                        <>{book.isPreOrder ? 'Pre-Order on Libro.fm' : 'Listen on Libro.fm (DRM-Free)'} &rarr;</>
                                     ) : (
                                         <>
-                                            Listen on Audible
+                                            {book.isPreOrder ? 'Pre-Order on Audible' : 'Listen on Audible'}
                                             <img src="/audible-chevron.png" alt="" style={{ width: '21px', height: 'auto' }} />
                                         </>
                                     )}

@@ -83,6 +83,30 @@ export const BookCard = memo(({ book, navigationState, rank }: BookCardProps) =>
                     </div>
                 )}
 
+                {book.isPreOrder && (
+                    <div
+                        style={{
+                            position: 'absolute',
+                            top: '12px',
+                            right: '12px',
+                            backgroundColor: 'var(--color-brand-coral)',
+                            color: '#ffffff',
+                            padding: '0.3rem 0.65rem',
+                            borderRadius: '999px',
+                            fontFamily: 'Inter, sans-serif',
+                            fontSize: '0.625rem',
+                            fontWeight: 700,
+                            letterSpacing: '0.08em',
+                            textTransform: 'uppercase',
+                            boxShadow: '0 2px 8px rgba(0,0,0,0.22)',
+                            zIndex: 3,
+                            lineHeight: 1.1
+                        }}
+                    >
+                        2027 Pre-Order
+                    </div>
+                )}
+
                 <img
                     src={book.coverUrl}
                     alt={book.title}
@@ -245,7 +269,7 @@ export const BookCard = memo(({ book, navigationState, rank }: BookCardProps) =>
                             textTransform: 'none'
                         }}
                     >
-                        Read Full Review <span style={{ fontSize: '1.1em', lineHeight: 1, fontFamily: 'var(--font-body)' }}>&rarr;</span>
+                        {book.isPreOrder ? 'View Pre-Order Details' : 'Read Full Review'} <span style={{ fontSize: '1.1em', lineHeight: 1, fontFamily: 'var(--font-body)' }}>&rarr;</span>
                     </Link>
                 </div>
             </div>

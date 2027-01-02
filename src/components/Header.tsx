@@ -32,7 +32,16 @@ export const Header = () => {
                 b.narrator.replace(/\((UK|US|Unabridged|GraphicAudio|Anniversary[^\)]*)\)/gi, '')
                           .split(/,|\/| and |&/i).forEach(n => {
                     const clean = n.trim().replace(/^Full Cast$/i, '').replace(/^[,\s]+|[,\s]+$/g, '');
-                    if (clean.length > 2 && !clean.toLowerCase().includes('full cast') && !clean.toLowerCase().includes('graphicaudio')) {
+                    const cleanLower = clean.toLowerCase();
+                    if (
+                        clean.length > 2 &&
+                        !cleanLower.includes('full cast') &&
+                        !cleanLower.includes('graphicaudio') &&
+                        cleanLower !== 'tba' &&
+                        cleanLower !== 'tbd' &&
+                        !cleanLower.includes('to be announced') &&
+                        !cleanLower.includes('to be confirmed')
+                    ) {
                         narrators.add(clean);
                     }
                 });

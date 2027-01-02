@@ -59,10 +59,15 @@ export const parseNarrators = (raw?: string): string[] => {
             .replace(/\bet al\.?\b/gi, '')
             .replace(/^Full Cast$/i, '')
             .replace(/^[,\s]+|[,\s]+$/g, '');
+        const pLower = p.toLowerCase();
         if (
             p.length > 2 &&
-            !p.toLowerCase().includes('full cast') &&
-            !p.toLowerCase().includes('graphicaudio')
+            !pLower.includes('full cast') &&
+            !pLower.includes('graphicaudio') &&
+            pLower !== 'tba' &&
+            pLower !== 'tbd' &&
+            !pLower.includes('to be announced') &&
+            !pLower.includes('to be confirmed')
         ) {
             if (!results.includes(p)) {
                 results.push(p);

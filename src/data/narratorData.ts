@@ -2483,5 +2483,124 @@ export const narratorData: Record<string, NarratorProfile> = {
             'number9dream-david-mitchell',
             'black-swan-green-david-mitchell'
         ]
+    },
+    'david-thorpe': {
+        slug: 'david-thorpe',
+        name: 'David Thorpe',
+        heroBio: 'Versatile British stage, screen, and audiobook actor acclaimed as the unmistakable voice of [Adrian Tchaikovsky](/author/adrian-tchaikovsky/)’s complete 104-hour *Tyrant Philosophers* quintet, from [City of Last Chances](/book/city-of-last-chances-adrian-tchaikovsky/) to 2027’s grand finale [The Grave of Perfection](/book/the-grave-of-perfection-adrian-tchaikovsky/).',
+        styleBadges: ['character-chameleon', 'dialect-immersion'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=David+Thorpe&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://www.audible.co.uk/search?searchNarrator=David+Thorpe',
+        referenceLabel: 'Narrator Credits',
+        topGenres: ['Industrial Fantasy', 'Dark Fantasy', 'Military Fantasy', 'Political Intrigue'],
+        vocalHallmarksKeywords: [
+            'Sardonic',
+            'Wit,',
+            'Ensemble',
+            'Mastery,',
+            'Crisp',
+            'Stamina'
+        ],
+        vocalHallmarksSummary: 'Thorpe balances bone-dry British satire with vivid multi-class accent separation, keeping sprawling twenty-hour fantasy ensembles effortlessly distinct by ear.',
+        archiveQuote: {
+            quote: 'David Thorpe turns in an astonishing feat of vocal choreography across nearly twenty hours, letting Tchaikovsky’s wicked political satire cut twice as deep.',
+            bookTitle: 'City of Last Chances',
+            bookSlug: 'city-of-last-chances-adrian-tchaikovsky'
+        },
+        soundcheckBookSlug: 'city-of-last-chances-adrian-tchaikovsky',
+        topBookSlugs: [
+            'house-of-open-wounds-adrian-tchaikovsky',
+            'days-of-shattered-faith-adrian-tchaikovsky',
+            'pretenders-to-the-throne-of-god-adrian-tchaikovsky',
+            'city-of-last-chances-adrian-tchaikovsky',
+            'the-grave-of-perfection-adrian-tchaikovsky'
+        ]
+    },
+    'nathaniel-priestley': {
+        slug: 'nathaniel-priestley',
+        name: 'Nathaniel Priestley',
+        heroBio: 'Atmospheric British voice actor who co-narrates [Richard Swan](/author/richard-swan/)’s dark flintlock-and-horror sequence *The Great Silence* across [Grave Empire](/book/grave-empire-richard-swan/) and [Steel Gods](/book/steel-gods-richard-swan/).',
+        styleBadges: ['historical-gravitas', 'propulsive-momentum'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Nathaniel+Priestley&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://www.audible.co.uk/search?searchNarrator=Nathaniel+Priestley',
+        referenceLabel: 'Narrator Credits',
+        topGenres: ['Flintlock Fantasy', 'Grimdark', 'Dark Fantasy', 'Gothic'],
+        vocalHallmarksKeywords: [
+            'Gravelly',
+            'Gravitas,',
+            'Gothic',
+            'Dread,',
+            'Battle',
+            'Control'
+        ],
+        vocalHallmarksSummary: 'Priestley anchors frontier combat, occult conspiracies, and naval horror with dark British authority and measured, creeping suspense.',
+        archiveQuote: {
+            quote: 'Priestley commands the frontier battlefields and occult horror threads with gravelly authority and bleak atmospheric control.',
+            bookTitle: 'Grave Empire',
+            bookSlug: 'grave-empire-richard-swan'
+        },
+        soundcheckBookSlug: 'grave-empire-richard-swan',
+        topBookSlugs: [
+            'grave-empire-richard-swan',
+            'steel-gods-richard-swan'
+        ]
+    },
+    'zoe-mills': {
+        slug: 'zoe-mills',
+        name: 'Zoe Mills',
+        heroBio: 'Acclaimed British audiobook narrator bringing poised political intelligence and steel-spined warmth to Ambassador Renata Rainer in [Richard Swan](/author/richard-swan/)’s flintlock-fantasy epics [Grave Empire](/book/grave-empire-richard-swan/) and [Steel Gods](/book/steel-gods-richard-swan/).',
+        styleBadges: ['fireside-warmth', 'historical-gravitas'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Zoe+Mills&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://www.audible.co.uk/search?searchNarrator=Zoe+Mills',
+        referenceLabel: 'Narrator Credits',
+        topGenres: ['Flintlock Fantasy', 'Grimdark', 'Dark Fantasy', 'Gothic'],
+        vocalHallmarksKeywords: [
+            'Poised',
+            'Intensity,',
+            'Diplomatic',
+            'Nuance,',
+            'Crisp',
+            'Clarity'
+        ],
+        vocalHallmarksSummary: 'Mills excels at high-stakes courtroom and diplomatic perspectives, conveying sharp wit, exhaustion, and quiet defiance under mounting supernatural peril.',
+        archiveQuote: {
+            quote: 'Mills anchors Renata Rainer’s chapters with intelligent, grounded composure that gradually sharpens under mounting political peril.',
+            bookTitle: 'Grave Empire',
+            bookSlug: 'grave-empire-richard-swan'
+        },
+        soundcheckBookSlug: 'grave-empire-richard-swan',
+        topBookSlugs: [
+            'grave-empire-richard-swan',
+            'steel-gods-richard-swan'
+        ]
+    },
+    'sarah-slimani': {
+        slug: 'sarah-slimani',
+        name: 'Sarah Slimani',
+        heroBio: 'Sparkling British voice actor celebrated for bringing [Josiah Bancroft](/author/josiah-bancroft/)’s whimsical gaslamp detective series *The Hexologists* to vivid life across [The Hexologists](/book/the-hexologists-josiah-bancroft/) and [A Tangle of Time](/book/a-tangle-of-time-josiah-bancroft/).',
+        styleBadges: ['fireside-warmth', 'character-chameleon'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Sarah+Slimani&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://www.audible.co.uk/search?searchNarrator=Sarah+Slimani',
+        referenceLabel: 'Narrator Credits',
+        topGenres: ['Fantasy', 'Mystery', 'Steampunk', 'Time Travel'],
+        vocalHallmarksKeywords: [
+            'Theatrical',
+            'Wit,',
+            'Playful',
+            'Clarity,',
+            'Warm',
+            'Chemistry'
+        ],
+        vocalHallmarksSummary: 'Slimani pairs crisp British diction with agile comic timing and affectionate character warmth, making intricate gaslamp puzzles and chronomantic twists effortless by ear.',
+        archiveQuote: {
+            quote: 'Sarah Slimani is a sublime match for Josiah Bancroft’s whimsical, richly worded gaslamp fantasy, giving Isolde and Warren effortless domestic banter.',
+            bookTitle: 'The Hexologists',
+            bookSlug: 'the-hexologists-josiah-bancroft'
+        },
+        soundcheckBookSlug: 'the-hexologists-josiah-bancroft',
+        topBookSlugs: [
+            'a-tangle-of-time-josiah-bancroft',
+            'the-hexologists-josiah-bancroft'
+        ]
     }
 };

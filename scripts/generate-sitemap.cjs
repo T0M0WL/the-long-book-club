@@ -146,7 +146,16 @@ function generateSitemap() {
             const results = [];
             for (const part of parts) {
                 const p = part.trim().replace(/\bet al\.?\b/gi, '').replace(/^Full Cast$/i, '').replace(/^[,\s]+|[,\s]+$/g, '');
-                if (p.length > 2 && !p.toLowerCase().includes('full cast') && !p.toLowerCase().includes('graphicaudio')) {
+                const pLower = p.toLowerCase();
+                if (
+                    p.length > 2 &&
+                    !pLower.includes('full cast') &&
+                    !pLower.includes('graphicaudio') &&
+                    pLower !== 'tba' &&
+                    pLower !== 'tbd' &&
+                    !pLower.includes('to be announced') &&
+                    !pLower.includes('to be confirmed')
+                ) {
                     if (!results.includes(p)) results.push(p);
                 }
             }

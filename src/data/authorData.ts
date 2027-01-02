@@ -892,5 +892,22 @@ export const authorProfiles: Record<string, AuthorProfile> = {
         referenceLabel: 'Author Profile',
         startHereSlug: 'cloud-atlas-david-mitchell',
         relatedCollectionSlugs: ['magical-realism']
+    },
+    'kristin-hannah': {
+        slug: 'kristin-hannah',
+        name: 'Kristin Hannah',
+        editorialBio: "Multi-million-copy bestselling novelist Kristin Hannah crafts emotionally gripping survival epics and contemporary family dramas built around resilience, sisterhood, and fierce human courage. Paired repeatedly in audio with Audie-winning narrator Julia Whelan across fan favorites like *The Great Alone* and her 2027 release *The Fire*, Hannah delivers unforgettable, propulsive listening tailored for marathon sessions.",
+        referenceUrl: 'https://kristinhannah.com/',
+        referenceLabel: 'Official Website',
+        startHereSlug: 'the-great-alone-kristin-hannah'
+    },
+    'richard-swan': {
+        slug: 'richard-swan',
+        name: 'Richard Swan',
+        editorialBio: "British dark fantasy author Richard Swan pairs razor-sharp legal and diplomatic intrigue with flintlock warfare and creeping gothic dread across his *Empire of the Wolf* universe and *The Great Silence* trilogy (*Grave Empire*, *Steel Gods*, and 2027's finale *Blood Dynasty*). Anchored in audio by Nathaniel Priestley and Zoe Mills, Swan's sprawling imperial epics deliver gripping suspense and standout credit value.",
+        referenceUrl: 'https://www.richardswan.co.uk/',
+        referenceLabel: 'Official Website',
+        startHereSlug: 'grave-empire-richard-swan',
+        relatedCollectionSlugs: ['grimdark-fantasy']
     }
 };

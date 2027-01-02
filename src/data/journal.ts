@@ -18,6 +18,150 @@ export const stagedJournalPosts: JournalPost[] = [];
 
 export const journalPosts: JournalPost[] = [
     {
+        id: '1798880000000',
+        slug: 'most-anticipated-long-audiobooks-of-2027',
+        title: "The Most Anticipated Long Audiobooks of 2027: Confirmed Release Dates & What to Listen to While You Wait",
+        metaTitle: "Most Anticipated Long Audiobooks of 2027 (Dates) | TLBC",
+        metaDescription: "2027’s biggest confirmed long audiobooks: Sarah J. Maas, Joe Abercrombie, Ken Follett, Adrian Tchaikovsky & Kristin Hannah, plus pre-order credit picks.",
+        date: '2027-01-02',
+        updatedDate: '2027-01-02',
+        author: 'The Long Book Club',
+        coverUrl: '/assets/journal/most-anticipated-2027.jpg',
+        excerpt: "From Sarah J. Maas’s January Prythian return and Adrian Tchaikovsky’s February quintet finale to Joe Abercrombie’s bloody May sequel and Ken Follett’s Victorian autumn epic, here are the confirmed 2027 long audiobooks worth saving your credits for.",
+        tags: ['2027 Releases', 'Listening Guides', 'Epic Fantasy', 'Science Fiction', 'Romantasy', 'Historical Fiction'],
+        content: `A fresh calendar year means twelve new monthly Audible credits (or twenty-four on an annual plan), and **2027 is already stacked with heavyweight releases** from the biggest names in long-form audio.
+
+Whether you are counting down the days until Sarah J. Maas returns to Prythian this month, saving a February credit for Adrian Tchaikovsky’s twenty-hour *Tyrant Philosophers* finale, waiting on Joe Abercrombie’s savage May sequel, or eyeing Ken Follett’s Victorian South Wales brick in September, planning your credits ahead stops you from wasting tokens on forgettable filler.
+
+Below is The Long Book Club’s living **2027 Long Audiobook Release Calendar**, focused strictly on **confirmed 2027 audiobooks and major series installments**. Wherever an Audible UK pre-order page is already live, you can click straight into our dedicated Pre-Order Preview page to check narrator credits, credit-value math, and pre-order links, alongside our **"Listen While You Wait"** marathons from the archive.
+
+
+---
+
+
+## 1. Imminent January 2027 Drops (Queue These First)
+
+### *A Court of Forgotten Melody* by Sarah J. Maas (January 12, 2027)
+Few launches will hit the charts harder this winter than [Sarah J. Maas](/author/sarah-j-maas/)’s seventh *A Court of Thorns and Roses* volume, carrying *The Valkyrie Cycle* through Movements II and III as alliances fracture across Prythian and Koschei the Deathless stirs. Recorded Books has officially confirmed fan-favorite narrator **Elizabeth Evans** on the cover. (One smart note for credit trackers: early Amazon UK pre-order pages display a placeholder 7h 30m duration even though the hardcover runs roughly 900 pages, so expect the final runtime to surge dramatically when master audio locks in on launch day.)
+
+[Book: a-court-of-forgotten-melody-sarah-j-maas]
+
+**Listen While You Wait:** Keep every thread fresh with [A Court of Splintered Harmony](/book/a-court-of-splintered-harmony-sarah-j-maas/) (12h 1m), revisit [A Court of Silver Flames](/book/a-court-of-silver-flames-sarah-j-maas/) (21h 48m), or browse our full [Romantasy Collection](/collections/romantasy/).
+
+### *Changing Worlds* by R.R. Haywood (January 12, 2027 · 16h 54m)
+UK bestseller R.R. Haywood kicks off the year with nearly seventeen hours of high-velocity British multiverse sci-fi, voiced by longtime collaborator **Carl Prekopp**. When washed-up writer Tim Drake watches his familiar streets warp into alternate realities, he is swept alongside a battered multiverse soldier and an operative from five millennia ahead into a cross-time chase to stop a terrorist shattering entire timelines.
+
+[Book: changing-worlds-r-r-haywood]
+
+**Listen While You Wait:** Dive into temporal stakes with Stephen King’s [11/22/63](/book/112263-stephen-king/) (30h 44m) or browse our [Time Travel Collection](/collections/time-travel/).
+
+### *Beasts of the Wild Black: Three Deep Space Novellas* by R.J. Barker (January 5, 2027 · 13h 44m)
+While the standalone first novella slipped out in October 2026 at just over five hours, Podium Audio’s **collected January 5, 2027 omnibus** bundles all three deep-space adventures (*Beasts of the Wild Black*, *Pride of the Wild Black*, and *Lost in the Wild Black*) into one satisfying **13h 44m** single-credit package performed by Clare Corbett and Vidish Athavale. Sci-fi fans can also keep an eye on Forrest Brazeal’s workplace time-travel satire *Paradox, Inc.* dropping the same day.
+
+
+---
+
+
+## 2. Mega-Series Getting Major 2027 Installments
+
+### *The Grave of Perfection* (*The Tyrant Philosophers* #5) by Adrian Tchaikovsky (February 9, 2027 · 19h 51m)
+Nobody matches [Adrian Tchaikovsky](/author/adrian-tchaikovsky/)’s blend of prolific output and inventive worldbuilding. Returning to occupied Ilmar a decade after the Gownhall Rising, *The Grave of Perfection* brings his acclaimed **five-book *Tyrant Philosophers* quintet** to its grand climax across nearly twenty hours, with [David Thorpe](/narrator/david-thorpe/) back behind the microphone to maintain unbroken continuity across the entire 104-hour saga.
+
+[Book: the-grave-of-perfection-adrian-tchaikovsky]
+
+**Listen While You Wait:** Catch up on the complete *Tyrant Philosophers* sequence in order before February 9: start with [City of Last Chances](/book/city-of-last-chances-adrian-tchaikovsky/) (19h 50m), follow it with [House of Open Wounds](/book/house-of-open-wounds-adrian-tchaikovsky/) (23h 1m) and [Days of Shattered Faith](/book/days-of-shattered-faith-adrian-tchaikovsky/) (21h 45m), and finish the winter siege of [Pretenders to the Throne of God](/book/pretenders-to-the-throne-of-god-adrian-tchaikovsky/) (20h 1m).
+
+### *Blood Dynasty* (*The Great Silence* #3) by Richard Swan (April 6, 2027 · 14h)
+[Richard Swan](/author/richard-swan/) closes out his gritty flintlock-and-occult trilogy set inside the wider *Empire of the Wolf* universe. As Hell’s legions spill across entire continents, Renata Rainer races to bind treacherous global powers together while Lyzander descends into the afterlife for a weapon capable of felling a demon prince.
+
+[Book: blood-dynasty-richard-swan]
+
+**Listen While You Wait:** Binge the full prelude performed by [Nathaniel Priestley](/narrator/nathaniel-priestley/) and [Zoe Mills](/narrator/zoe-mills/), starting with Book 1, [Grave Empire](/book/grave-empire-richard-swan/) (16h 34m), and Book 2, [Steel Gods](/book/steel-gods-richard-swan/) (16h 34m), or explore our [Flintlock Fantasy Hub](/genre/flintlock-fantasy/).
+
+### *The Heretics* (*The Devils* #2) by Joe Abercrombie (May 4 UK / May 11 US, 2027)
+Following the roaring reception of [The Devils](/book/the-devils-joe-abercrombie/), [Joe Abercrombie](/author/joe-abercrombie/) shifts the action into the rotting, succession-torn city of Zeitz, where disgraced Inquisitor Mother Beckert gets one desperate shot at redemption by unleashing the Chapel’s squad of monsters and misfits on entrenched heresy. With a manuscript hovering near 192,000 words (pointing squarely toward an 18-to-20-hour audiobook), every grimdark listener is holding their breath for official word on whether [Steven Pacey](/narrator/steven-pacey/) returns to the booth.
+
+[Book: the-heretics-joe-abercrombie]
+
+**Listen While You Wait:** Start straight at Book 1 with [The Devils](/book/the-devils-joe-abercrombie/) (25h 6m, narrated by Steven Pacey), or experience the classic author-narrator pairing that launched [Grimdark Fantasy](/collections/grimdark-fantasy/) in [The Blade Itself](/book/the-blade-itself-joe-abercrombie/) (22h 15m).
+
+### *The Primal Hunter 18* by Zogarth (May 19, 2027)
+LitRPG listeners know few series deliver steadier marathon momentum than [Zogarth](/author/zogarth/)’s multiverse powerhouse. While the UK audiobook pre-order page is not live just yet, Book 18 is locked in for May with Travis Baldree’s tireless narration anchoring one of the safest single-credit investments in [LitRPG](/genre/litrpg/).
+
+**Listen While You Wait:** Catch up on the latest arc with [The Primal Hunter 16](/book/the-primal-hunter-16-zogarth/) (20h 9m) or start Jake’s journey from scratch in [The Primal Hunter](/book/the-primal-hunter-zogarth/) (25h 5m).
+
+[Book: the-primal-hunter-16-zogarth]
+
+### *The Hexologists: A Tempest of Titans* (*The Hexologists* #3) by Josiah Bancroft (2027)
+Fans of [Josiah Bancroft](/author/josiah-bancroft/)’s whimsical, eerie prose have the third supernatural detective outing ahead as married investigators Isolde and Warren Wilby confront a towering spectral threat. Physical pre-orders are open first, with the audio edition expected to follow.
+
+**Listen While You Wait:** Binge both preceding volumes performed by [Sarah Slimani](/narrator/sarah-slimani/) in order: start with Book 1, [The Hexologists](/book/the-hexologists-josiah-bancroft/) (13h 12m), then dive straight into Book 2, [A Tangle of Time](/book/a-tangle-of-time-josiah-bancroft/) (14h 27m), or explore Bancroft’s Tower of Babel quartet beginning with [Senlin Ascends](/book/senlin-ascends-josiah-bancroft/) (14h 37m).
+
+[Book: the-hexologists-josiah-bancroft]
+
+### Quick LitRPG & Progression Pulse for 2027
+* **The Wandering Inn (Pirateaba):** Continues rolling out colossal 40-to-60-hour audio volumes throughout the year. Newcomers can plunge into the 43-hour opener [The Wandering Inn: Book 1](/book/the-wandering-inn-book-1-pirateaba/).
+* **Dungeon Crawler Carl (Matt Dinniman):** After Book 8 ([A Parade of Horribles](/book/a-parade-of-horribles-matt-dinniman/)), the franchise expands into Vault Comics’ official graphic novel series starting **January 20, 2027**. Haven’t heard Jeff Hays’s legendary vocal work yet? Start with [Dungeon Crawler Carl](/book/dungeon-crawler-carl-matt-dinniman/).
+* **He Who Fights with Monsters (Shirtaloon):** Deluxe hardcover reissues hit shelves in February and April 2027 while audio fans keep bingeing Heath Miller’s massive backlist starting with [He Who Fights with Monsters](/book/he-who-fights-with-monsters-shirtaloon-travis-deverell/) (28h 54m).
+
+[Book: dungeon-crawler-carl-matt-dinniman]
+
+
+---
+
+
+## 3. Sweeping Historical, Literary & Gothic Blockbusters
+
+### *Serious Music* by Percival Everett (March 2, 2027 · ~9h)
+Fresh off Pulitzer Prize triumph with *James* and already tapped as a BBC Radio 2 Book Club pick, Percival Everett returns with a darkly comic twentieth-century odyssey following Arthur Champion, a Black Oberlin conservatory student drafted into the Somme trenches who charts an astonishing path through Harlem, 1920s Paris jazz clubs, and Woodrow Wilson’s White House. Audie winner **Dominic Hoffman** returns to narrate.
+
+[Book: serious-music-percival-everett]
+
+### *The Lady of Thorns* by Tasha Suri (April 6, 2027 · 14h)
+World Fantasy Award winner Tasha Suri moves into decadent gothic romantasy with a condemned heroine sent into the wraith-haunted city of Moonscarrow to pierce a feared sorceress’s heart, only to question every story she was told. Confirmed narrator **Shiromi Arserio** brings a hypnotic vocal cadence tailor-made for fourteen hours of atmospheric dread and slow-burn longing.
+
+[Book: the-lady-of-thorns-tasha-suri]
+
+### *The Fire* by Kristin Hannah (May 4, 2027 · ~14h)
+Stepping into contemporary America, [Kristin Hannah](/author/kristin-hannah/) follows Merritt Locke after a shocking public betrayal shatters her neatly ordered life and sends her on an impulsive, high-stakes cross-country road trip to reach her estranged daughter. Best of all for audio fans, **Julia Whelan** is officially confirmed back at the microphone.
+
+[Book: the-fire-kristin-hannah]
+
+**Listen While You Wait:** Queue up Julia Whelan’s powerhouse performance of Hannah’s wild Alaskan survival drama [The Great Alone](/book/the-great-alone-kristin-hannah/) (15h 1m).
+
+### *The Deep and Secret Things* by Ken Follett (September 21, 2027)
+When [Ken Follett](/author/ken-follett/) announces a new historical novel, marathon audiobook listeners clear their autumn calendars. Opening in 1853 across industrial South Wales and London, *The Deep and Secret Things* pits forbidden scientific ambition against Quaker family rivalries, class scandal, and a wheelmaking dynasty torn between two clashing cousins.
+
+[Book: the-deep-and-secret-things-ken-follett]
+
+**Listen While You Wait:** Revisit Follett’s gold-standard Kingsbridge epics, led by John Lee’s towering 40-hour recording of [The Pillars of the Earth](/book/the-pillars-of-the-earth-ken-follett/) and its 24-hour prequel [The Evening and the Morning](/book/the-evening-and-the-morning-ken-follett/).
+
+### Shorter Literary Palate Cleansers to Watch in 2027
+* ***Miss Lambert Steps Aboard Danger* by Kazuo Ishiguro:** The Nobel laureate pivots into a sly pre-war spy caper and screwball comedy about a traveller convinced his charming music-hall companion is a jewel thief. At just **5 hours and 13 minutes**, it sits below our long-book threshold for a standalone club review, but it makes a crisp weekend treat between thirty-hour marathons (or pair it with our [British Espionage Collection](/collections/british-espionage/)).
+* ***The Last Days of Vic & Coco* by Taylor Jenkins Reid:** An emotional 1974 summer road-trip drama crafted for big-hearted character acting later in 2027.
+
+
+---
+
+
+## 4. Pro Tip: Using Expiring Credits on 2027 Pre-Orders
+
+Planning to pause or cancel your Audible membership while catching up on your backlog? Remember the golden credit-protection rule: **cancelling forfeits unused monthly credits, whereas pre-ordered audiobooks still deliver straight to your permanent library on release day even after you cancel.**
+
+If you have a spare credit sitting idle in January, locking in a confirmed 2027 release like [The Heretics](/book/the-heretics-joe-abercrombie/), [The Grave of Perfection](/book/the-grave-of-perfection-adrian-tchaikovsky/), or [The Deep and Secret Things](/book/the-deep-and-secret-things-ken-follett/) is one of the smartest ways to protect your token. For the full US and UK pricing math (including annual plans, 2-for-1 sales, and Whispersync stacking), read our [2027 Audible Credit Value Playbook](/journal/how-to-squeeze-every-drop-of-value-out-of-your-audible-credits-and-free-trials/) and our [Spotify vs. Audible 2027 comparison](/journal/spotify-vs-audible-for-40-hour-audiobooks/).
+
+
+---
+
+
+## What About *The Doors of Stone*, *Red God*, and Donna Tartt?
+
+Wondering why Patrick Rothfuss, Pierce Brown’s *Red God*, George R.R. Martin’s *The Winds of Winter*, Scott Lynch, Donna Tartt, and David Mitchell’s next novel are absent from the confirmed calendar above? Simply put, none of them have a locked 2027 publication date yet (and Brandon Sanderson is taking a rare adult-Cosmere outlining breather in 2027 after [Wind and Truth](/book/wind-and-truth-brandon-sanderson/)). We are dedicating a separate upcoming Journal feature entirely to those famous "long wait" white whales and the best 40-hour audiobooks to keep you immersed until they finally arrive.
+
+In the meantime, catch up on last year’s biggest winners in our [Best Long Audiobooks of 2026 Collection](/collections/best-long-books-2026/), or filter all 763 vetted marathons by length, narrator, and pre-order status in the [Long Book Finder](/long-book-finder/).
+`
+    },
+    {
         id: '1797180000000',
         slug: 'dune-part-three-books-in-order-how-the-films-map-to-frank-herberts-audiobooks',
         title: "Dune: Part Three and the Books in Order: How Denis Villeneuve's Films Map to Frank Herbert's 100-Hour Audio Saga",

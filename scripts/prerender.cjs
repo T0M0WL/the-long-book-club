@@ -314,6 +314,8 @@ async function prerender() {
             const teaser = extractField(cleanBlock, 'teaser');
             const cardOverview = extractField(cleanBlock, 'cardOverview');
             const audioPreviewUrl = extractField(cleanBlock, 'audioPreviewUrl');
+            const isPreOrder = /\bisPreOrder:\s*true\b/.test(cleanBlock);
+            const releaseDate = extractField(cleanBlock, 'releaseDate');
 
             let graphicAudioParts = [];
             const gaMatch = cleanBlock.match(/graphicAudioParts:\s*(\[\s*\{[\s\S]*?\}\s*\])(?=\s*,\s*relatedBookIds)/);
@@ -345,7 +347,9 @@ async function prerender() {
                 teaser,
                 cardOverview,
                 graphicAudioParts,
-                audioPreviewUrl
+                audioPreviewUrl,
+                isPreOrder,
+                releaseDate
             });
         }
     }
@@ -371,7 +375,7 @@ async function prerender() {
 
     let bookCount = 0;
     for (const book of allBooks) {
-        const { id: bookId, slug, title, author, description: bookDesc, coverUrl, narrator: bookNarrator, length, genres, affiliateLink, graphicAudioParts, audioPreviewUrl } = book;
+        const { id: bookId, slug, title, author, description: bookDesc, coverUrl, narrator: bookNarrator, length, genres, affiliateLink, graphicAudioParts, audioPreviewUrl, isPreOrder, releaseDate } = book;
         const genreRaw = genres.join(', ');
         const bookCollections = bookToCollectionsMap.get(bookId) || [];
 
@@ -392,6 +396,7 @@ async function prerender() {
         const bodyContent = `
             <div id="no-js-content" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: sans-serif;">
                 <h1>${escapeHtml(title)}</h1>
+                ${isPreOrder ? `<p><strong>2027 Audiobook Pre-Order${releaseDate ? ` · Releases ${escapeHtml(releaseDate)}` : ''}</strong></p>` : ''}
                 <p><strong>Author:</strong> ${escapeHtml(author)} | <strong>Narrator:</strong> ${escapeHtml(narrator)}</p>
                 <p><strong>Runtime:</strong> ${escapeHtml(length)} | <strong>Genre:</strong> ${escapeHtml(genreRaw)}</p>
                 <hr />
@@ -437,6 +442,7 @@ async function prerender() {
         `;
 
         // JSON-LD
+        const offerAvailability = isPreOrder ? "https://schema.org/PreOrder" : "https://schema.org/InStock";
         const offers = [];
         if (affiliateLink) {
             offers.push({
@@ -446,7 +452,7 @@ async function prerender() {
                 "offeredBy": { "@type": "Organization", "name": "Audible" },
                 "price": "0.00",
                 "priceCurrency": "GBP",
-                "availability": "https://schema.org/InStock"
+                "availability": offerAvailability
             });
         }
         if (graphicAudioParts && graphicAudioParts.length > 0) {
@@ -458,11 +464,12 @@ async function prerender() {
                     "offeredBy": { "@type": "Organization", "name": "Audible" },
                     "price": "0.00",
                     "priceCurrency": "GBP",
-                    "availability": "https://schema.org/InStock"
+                    "availability": offerAvailability
                 });
             }
         }
 
+        const isPlaceholderNarrator = !narrator || /^(tba|tbd|to be announced|to be confirmed)$/i.test(narrator.trim());
         const jsonLd = {
             "@context": "https://schema.org",
             "@type": "Audiobook",
@@ -471,7 +478,7 @@ async function prerender() {
             "description": seoDescription,
             "image": absoluteCoverUrl,
             "genre": genres,
-            "readBy": { "@type": "Person", "name": narrator },
+            ...(!isPlaceholderNarrator && { "readBy": { "@type": "Person", "name": narrator } }),
             "url": absoluteUrl
         };
 
@@ -713,7 +720,8 @@ async function prerender() {
         const results = [];
         for (const part of parts) {
             const p = part.trim().replace(/\bet al\.?\b/gi, '').replace(/^Full Cast$/i, '').replace(/^[,\s]+|[,\s]+$/g, '');
-            if (p.length > 2 && !p.toLowerCase().includes('full cast') && !p.toLowerCase().includes('graphicaudio')) {
+            const pLower = p.toLowerCase();
+            if (p.length > 2 && !pLower.includes('full cast') && !pLower.includes('graphicaudio') && pLower !== 'tba' && pLower !== 'tbd' && !pLower.includes('to be announced') && !pLower.includes('to be confirmed')) {
                 if (!results.includes(p)) results.push(p);
             }
         }
@@ -935,7 +943,8 @@ async function prerender() {
         const results = [];
         for (const part of parts) {
             const p = part.trim().replace(/\bet al\.?\b/gi, '').replace(/^Full Cast$/i, '').replace(/^[,\s]+|[,\s]+$/g, '');
-            if (p.length > 2 && !p.toLowerCase().includes('full cast') && !p.toLowerCase().includes('graphicaudio')) {
+            const pLower = p.toLowerCase();
+            if (p.length > 2 && !pLower.includes('full cast') && !pLower.includes('graphicaudio') && pLower !== 'tba' && pLower !== 'tbd' && !pLower.includes('to be announced') && !pLower.includes('to be confirmed')) {
                 if (!results.includes(p)) results.push(p);
             }
         }
