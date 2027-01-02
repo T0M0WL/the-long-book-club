@@ -1,6 +1,39 @@
 {
   "drafts": [
     {
+      "id": "public-domain-day-1931-classics-horror-audiobooks-2027",
+      "categoryTag": "INDUSTRY SHIFT",
+      "headline": "Frankenstein, Dracula, and 1931 Classics Just Entered the Public Domain",
+      "subHeadline": "A fresh wave of gothic monsters and Golden Age detective gems is officially free to adapt.",
+      "paragraph": "Every New Year brings a welcome unlocking of cultural history, and January 1 just opened the gates to 1931. While [Mary Shelley](/author/mary-shelley/) birthed her creature long ago, the landmark 1931 film versions of [Frankenstein](/book/frankenstein-mary-shelley/) and [Dracula](/book/dracula-audible-edition-bram-stoker/) are now free of copyright restrictions in the United States, alongside literary works by Virginia Woolf and Pearl S. Buck. For marathon audio fans, public domain transitions routinely trigger a creative renaissance, inviting indie studios and voice actors to craft inventive dramatizations and atmospheric narrations without licensing friction. If you love classic chills, keep your listening queue primed for fresh reinventions across [gothic fiction](/genre/gothic/).",
+      "ctaText": "Explore atmospheric horror audiobooks on The Long Book Club →",
+      "ctaLink": "/genre/horror/",
+      "suggestedPlacement": "live",
+      "timeliness": "breaking",
+      "sourcePublishedDate": "2027-01-01",
+      "addedAt": "2027-01-02",
+      "sources": [
+        "https://cspd.law.duke.edu/publicdomainday/2027",
+        "https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/"
+      ]
+    },
+    {
+      "id": "stephen-fry-fireside-marathon-audiobook-spotlight-2026",
+      "categoryTag": "CURATOR SPOTLIGHT",
+      "headline": "Which Stephen Fry Audiobook Truly Delivers the Ultimate Fireside Marathon?",
+      "subHeadline": "Audible celebrates the British national treasure whose voice has carried listeners through hundreds of hours.",
+      "paragraph": "Few voices in spoken word command the warmth and authority of [Stephen Fry](/narrator/stephen-fry/), and Audible marked the closing days of the year with a spotlight on his legendary catalogue. From his witty reinventions of classical antiquity in [Mythos](/book/mythos/) and [Troy](/book/troy-stephen-fry/) to his definitive seventy-hour reading of [Sherlock Holmes: The Definitive Collection](/book/sherlock-holmes-the-definitive-collection-arthur-conan-doyle/), Fry remains the gold standard for marathon listeners seeking pure comfort. His delivery transforms hefty sagas into intimate fireside conversations, proving that great narration is as much about companionship as pacing. If winter demands an immersive listen, diving into [ancient mythological retellings](/collections/mythology-epics/) read by Fry guarantees unmatched credit value.",
+      "ctaText": "Explore all audiobooks narrated by Stephen Fry on The Long Book Club →",
+      "ctaLink": "/narrator/stephen-fry/",
+      "suggestedPlacement": "backlog",
+      "timeliness": "evergreen",
+      "sourcePublishedDate": "2026-12-29",
+      "addedAt": "2027-01-02",
+      "sources": [
+        "https://www.audible.com/blog/article-the-best-of-stephen-fry"
+      ]
+    },
+    {
       "id": "openaudible-discontinued-audiobook-library-backups-2027",
       "categoryTag": "AUDIO TECH",
       "headline": "Is Your Audiobook Library Safe? Popular Backup Tool OpenAudible Shuts Down",

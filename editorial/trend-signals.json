@@ -1,5 +1,34 @@
 [
   {
+    "date": "2027-01-02",
+    "missingBooks": [
+      {
+        "title": "Ravenous",
+        "author": "Mark D. Freeman",
+        "narrator": "TBA",
+        "approxLength": "12h 30m",
+        "reason": "Buzzing January 2027 eco-horror debut featured across Audible and bookstore anticipated lists."
+      },
+      {
+        "title": "The Stars Look Like Home",
+        "author": "TJ Klune",
+        "narrator": "Daniel Henning",
+        "approxLength": "14h 15m",
+        "reason": "Highly anticipated early 2027 release leading library hold queues and monthly audio picks."
+      }
+    ],
+    "risingSubgenres": [
+      "Eco-Horror & Climate Thrillers",
+      "Public Domain Classic Horror Reimaginings",
+      "Multi-Cast Romantic Fantasy Doorstoppers"
+    ],
+    "industryTopics": [
+      "Public Domain Rollovers as Catalysts for Indie Full-Cast Dramatisations",
+      "Streaming Hours vs. Credit Sales: How 20+ Hour Epics Influence Platform Payouts",
+      "The Enduring Loyalty to Single-Voice Narrator Legends Amid Multicast Trends"
+    ]
+  },
+  {
     "date": "2027-01-01",
     "missingBooks": [
       {
