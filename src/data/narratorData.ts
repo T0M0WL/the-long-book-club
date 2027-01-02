@@ -2602,5 +2602,96 @@ export const narratorData: Record<string, NarratorProfile> = {
             'a-tangle-of-time-josiah-bancroft',
             'the-hexologists-josiah-bancroft'
         ]
+    },
+    'peter-giles': {
+        slug: 'peter-giles',
+        name: 'Peter Giles',
+        heroBio: 'Razor-sharp American actor and longtime audio voice of [Michael Connelly](/author/michael-connelly/)’s iconic defense attorney Mickey Haller across the *Lincoln Lawyer* series, from [The Brass Verdict](/book/the-brass-verdict-michael-connelly/) through [Resurrection Walk](/book/resurrection-walk-michael-connelly/) and [The Proving Ground](/book/the-proving-ground-michael-connelly/).',
+        styleBadges: ['propulsive-momentum', 'character-chameleon'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Peter+Giles&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://www.audible.co.uk/search?searchNarrator=Peter+Giles',
+        referenceLabel: 'Narrator Credits',
+        topGenres: ['Thriller', 'Crime', 'Mystery', 'Suspense'],
+        vocalHallmarksKeywords: [
+            'Courtroom',
+            'Swagger,',
+            'L.A.',
+            'Noir,',
+            'Crisp',
+            'Velocity'
+        ],
+        vocalHallmarksSummary: 'Giles delivers slick Los Angeles legal poise, effortless courtroom cross-examination rhythm, and grounded human grit across more than eighty hours of Mickey Haller thrillers.',
+        archiveQuote: {
+            quote: 'Giles nails Mickey’s slick, caffeinated L.A. street smarts and persuasive courtroom cadence, making every cross-examination feel like front-row theatre.',
+            bookTitle: 'The Brass Verdict',
+            bookSlug: 'the-brass-verdict-michael-connelly'
+        },
+        soundcheckBookSlug: 'the-brass-verdict-michael-connelly',
+        topBookSlugs: [
+            'the-fifth-witness-michael-connelly',
+            'the-law-of-innocence-michael-connelly',
+            'the-brass-verdict-michael-connelly',
+            'resurrection-walk-michael-connelly'
+        ]
+    },
+    'bahni-turpin': {
+        slug: 'bahni-turpin',
+        name: 'Bahni Turpin',
+        heroBio: 'Audie Hall of Fame legend and Golden Voice narrator celebrated for bringing [Tomi Adeyemi](/author/tomi-adeyemi/)’s West African-inspired epic fantasy hits [Children of Blood and Bone](/book/children-of-blood-and-bone-tomi-adeyemi/) and [Children of Virtue and Vengeance](/book/children-of-virtue-and-vengeance-tomi-adeyemi/) to fiery audio life.',
+        styleBadges: ['character-chameleon', 'propulsive-momentum'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Bahni+Turpin&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://en.wikipedia.org/wiki/Bahni_Turpin',
+        referenceLabel: 'Bahni Turpin Profile',
+        topGenres: ['Fantasy', 'Epic Fantasy', 'Magic', 'Adventure'],
+        vocalHallmarksKeywords: [
+            'Fierce',
+            'Emotion,',
+            'Dynamic',
+            'Range,',
+            'Mythic',
+            'Rhythm'
+        ],
+        vocalHallmarksSummary: 'Turpin commands sprawling multi-POV fantasy ensembles with electric emotional intensity, effortless vocal distinction, and rhythmic command over mythic dialogue.',
+        archiveQuote: {
+            quote: 'Audie Hall of Famer Bahni Turpin turns in one of the defining fantasy performances of the past decade across nearly eighteen hours.',
+            bookTitle: 'Children of Blood and Bone',
+            bookSlug: 'children-of-blood-and-bone-tomi-adeyemi'
+        },
+        soundcheckBookSlug: 'children-of-blood-and-bone-tomi-adeyemi',
+        topBookSlugs: [
+            'children-of-blood-and-bone-tomi-adeyemi',
+            'children-of-virtue-and-vengeance-tomi-adeyemi'
+        ]
+    },
+    'rosalyn-landor': {
+        slug: 'rosalyn-landor',
+        name: 'Rosalyn Landor',
+        heroBio: 'Beloved British screen and audiobook icon celebrated as the unbroken voice of [Julia Quinn](/author/julia-quinn/)’s complete ninety-seven-hour *Bridgerton* saga, from [The Duke and I](/book/the-duke-and-i-julia-quinn/) and [The Viscount Who Loved Me](/book/the-viscount-who-loved-me-julia-quinn/) through Netflix Season 5’s [When He Was Wicked](/book/when-he-was-wicked-julia-quinn/).',
+        styleBadges: ['fireside-warmth', 'historical-gravitas'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Rosalyn+Landor&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://en.wikipedia.org/wiki/Rosalyn_Landor',
+        referenceLabel: 'Rosalyn Landor Profile',
+        topGenres: ['Romance', 'Historical Fiction', 'Family Saga', 'Comedy'],
+        vocalHallmarksKeywords: [
+            'Regency',
+            'Polish,',
+            'Arch',
+            'Wit,',
+            'Velvety',
+            'Warmth'
+        ],
+        vocalHallmarksSummary: 'Landor pairs crisp aristocratic British diction with sparkling comedic timing and aching romantic tenderness, effortlessly bringing eight siblings and Lady Whistledown to life.',
+        archiveQuote: {
+            quote: 'Veteran British narrator Rosalyn Landor is the undisputed secret weapon behind Bridgerton’s audio stardom across ninety-seven gleaming hours.',
+            bookTitle: 'The Duke and I',
+            bookSlug: 'the-duke-and-i-julia-quinn'
+        },
+        soundcheckBookSlug: 'the-viscount-who-loved-me-julia-quinn',
+        topBookSlugs: [
+            'romancing-mister-bridgerton-julia-quinn',
+            'on-the-way-to-the-wedding-julia-quinn',
+            'the-viscount-who-loved-me-julia-quinn',
+            'when-he-was-wicked-julia-quinn'
+        ]
     }
 };

@@ -896,10 +896,10 @@ export const authorProfiles: Record<string, AuthorProfile> = {
     'kristin-hannah': {
         slug: 'kristin-hannah',
         name: 'Kristin Hannah',
-        editorialBio: "Multi-million-copy bestselling novelist Kristin Hannah crafts emotionally gripping survival epics and contemporary family dramas built around resilience, sisterhood, and fierce human courage. Paired repeatedly in audio with Audie-winning narrator Julia Whelan across fan favorites like *The Great Alone* and her 2027 release *The Fire*, Hannah delivers unforgettable, propulsive listening tailored for marathon sessions.",
+        editorialBio: "Multi-million-copy bestselling novelist Kristin Hannah crafts emotionally gripping survival epics, World War II dramas, and contemporary family sagas built around resilience and fierce human courage. Spanning her WWII phenomenon *The Nightingale* (hitting cinemas March 2027), her Alaskan classic *The Great Alone*, and her May 2027 release *The Fire*, Hannah delivers unforgettable marathon listening.",
         referenceUrl: 'https://kristinhannah.com/',
         referenceLabel: 'Official Website',
-        startHereSlug: 'the-great-alone-kristin-hannah'
+        startHereSlug: 'the-nightingale-kristin-hannah'
     },
     'richard-swan': {
         slug: 'richard-swan',
@@ -909,5 +909,37 @@ export const authorProfiles: Record<string, AuthorProfile> = {
         referenceLabel: 'Official Website',
         startHereSlug: 'grave-empire-richard-swan',
         relatedCollectionSlugs: ['grimdark-fantasy']
+    },
+    'william-gibson': {
+        slug: 'william-gibson',
+        name: 'William Gibson',
+        editorialBio: "The visionary godfather of cyberpunk who coined the term cyberspace, William Gibson shaped modern speculative fiction across his landmark *Sprawl Trilogy* (*Neuromancer*, *Count Zero*, *Mona Lisa Overdrive*), the *Blue Ant* trilogy, and *The Peripheral*. Spanning nine sleek, atmospheric audiobooks across solo noir and multi-voice UK productions, Gibson's catalog is mandatory listening ahead of Apple TV+'s 2027 *Neuromancer* series.",
+        referenceUrl: 'https://williamgibsonbooks.com/',
+        referenceLabel: 'Official Website',
+        startHereSlug: 'neuromancer-william-gibson'
+    },
+    'tomi-adeyemi': {
+        slug: 'tomi-adeyemi',
+        name: 'Tomi Adeyemi',
+        editorialBio: "Nigerian-American bestselling fantasy novelist Tomi Adeyemi took the world by storm with her West African-inspired *Legacy of Orïsha* trilogy (*Children of Blood and Bone*, *Children of Virtue and Vengeance*, and *Children of Anguish and Anarchy*). Spanning over 41 hours of powerhouse narration by Audie Hall of Famer Bahni Turpin and Cynthia Erivo, her saga delivers fierce emotional momentum ahead of Paramount's 2027 theatrical film.",
+        referenceUrl: 'https://www.tomiadeyemi.com/',
+        referenceLabel: 'Official Website',
+        startHereSlug: 'children-of-blood-and-bone-tomi-adeyemi'
+    },
+    'michael-connelly': {
+        slug: 'michael-connelly',
+        name: 'Michael Connelly',
+        editorialBio: "Master of Los Angeles crime and courtroom suspense, Michael Connelly turned defense attorney Mickey Haller (*The Lincoln Lawyer* series) and detective Harry Bosch into modern thriller institutions. Spanning all eight volumes (93+ hours) anchored by Adam Grupper, Peter Giles, and Titus Welliver, Connelly's razor-sharp legal marathons deliver propulsive, twist-packed listening ahead of Netflix's 2027 *Resurrection Walk* Season 5.",
+        referenceUrl: 'https://www.michaelconnelly.com/',
+        referenceLabel: 'Official Website',
+        startHereSlug: 'the-lincoln-lawyer-michael-connelly'
+    },
+    'julia-quinn': {
+        slug: 'julia-quinn',
+        name: 'Julia Quinn',
+        editorialBio: "New York Times bestselling Regency romance phenomenon Julia Quinn created the global sensation *Bridgerton*, chronicling all eight sharp-tongued Bridgerton siblings across ninety-seven hours of sparkling, unbroken narration by Rosalyn Landor. From *The Duke and I* to Netflix's May 2027 Season 5 source novel *When He Was Wicked*, Quinn's catalog is pure ballroom escapism in audio.",
+        referenceUrl: 'https://juliaquinn.com/',
+        referenceLabel: 'Official Website',
+        startHereSlug: 'the-duke-and-i-julia-quinn'
     }
 };

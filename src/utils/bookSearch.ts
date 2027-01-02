@@ -269,6 +269,30 @@ const SEARCH_ALIASES: SearchAlias[] = [
         matchBook: e => e.seriesNorm.includes('hexologists') || e.titleNorm.includes('hexologists')
     },
     {
+        triggers: ['sprawl', 'sprawl trilogy', 'case', 'cyberspace'],
+        matchBook: e => e.seriesNorm.includes('sprawl') || e.authorNorm.includes('william gibson')
+    },
+    {
+        triggers: ['dunk and egg', 'dunk', 'hedge knight', 'seven kingdoms'],
+        matchBook: e => e.seriesNorm.includes('dunk and egg') || e.titleNorm.includes('knight of the seven kingdoms')
+    },
+    {
+        triggers: ['lincoln lawyer', 'mickey haller', 'haller', 'bosch'],
+        matchBook: e => e.seriesNorm.includes('lincoln lawyer') || e.authorNorm.includes('michael connelly')
+    },
+    {
+        triggers: ['orisha', 'legacy of orisha', 'zelie'],
+        matchBook: e => e.seriesNorm.includes('orisha') || e.authorNorm.includes('tomi adeyemi')
+    },
+    {
+        triggers: ['bridgerton', 'whistledown', 'lady whistledown'],
+        matchBook: e => e.seriesNorm.includes('bridgerton') || e.authorNorm.includes('julia quinn')
+    },
+    {
+        triggers: ['hobbit', 'bilbo', 'smaug', 'gollum', 'middle earth'],
+        matchBook: e => e.authorNorm.includes('tolkien') || e.titleNorm.includes('hobbit')
+    },
+    {
         triggers: ['preorder', 'pre order', '2027', 'upcoming'],
         matchBook: e => Boolean(e.book.isPreOrder)
     },
