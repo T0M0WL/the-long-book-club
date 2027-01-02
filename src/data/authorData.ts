@@ -621,9 +621,10 @@ export const authorProfiles: Record<string, AuthorProfile> = {
     'cixin-liu': {
         slug: 'cixin-liu',
         name: 'Cixin Liu',
-        editorialBio: "Hugo Award winner Cixin Liu stunned the world with *Remembrance of Earth's Past* (*The Three-Body Problem*, *The Dark Forest*, *Death's End*), a breathtaking hard science-fiction trilogy spanning Cultural Revolution China to the heat death of the universe. Filled with cosmic sociology, dimensional weaponry, and dizzying conceptual scale, Liu's saga delivers unforgettable intellectual awe in audio.",
+        editorialBio: "Hugo Award winner Cixin Liu stunned the world with *Remembrance of Earth's Past* (*The Three-Body Problem*, *The Dark Forest*, *Death's End*) alongside standalone hard-sci-fi triumphs *Ball Lightning*, *The Wandering Earth*, *The Supernova Era*, and *Hold Up the Sky*. Spanning seven audiobooks and over 119 hours of cosmic sociology, quantum weapons, and planetary mega-engineering, Liu's library delivers unmatched intellectual awe in audio.",
         referenceUrl: 'https://en.wikipedia.org/wiki/Liu_Cixin',
         referenceLabel: 'Cixin Liu on Wikipedia',
+        startHereSlug: 'the-three-body-problem-cixin-liu',
         relatedCollectionSlugs: ['space-opera', 'bucket-list']
     },
     'david-lagercrantz': {
@@ -941,5 +942,13 @@ export const authorProfiles: Record<string, AuthorProfile> = {
         referenceUrl: 'https://juliaquinn.com/',
         referenceLabel: 'Official Website',
         startHereSlug: 'the-duke-and-i-julia-quinn'
+    },
+    'jacques-vallee': {
+        slug: 'jacques-vallee',
+        name: 'Jacques Vallée',
+        editorialBio: "Pioneering French-American computer scientist, ARPANET alumnus, venture capitalist, and renowned UAP researcher Jacques Vallée transformed how scientists and defense insiders study anomalous contact. Spanning over thirty-four hours across his foundational casebook *Dimensions* and his private Silicon Valley journals *Forbidden Science 5: Pacific Heights*, Vallée brings rigorous analytical clarity to high strangeness.",
+        referenceUrl: 'https://en.wikipedia.org/wiki/Jacques_Vall%C3%A9e',
+        referenceLabel: 'Jacques Vallée Profile',
+        startHereSlug: 'dimensions-jacques-vallee'
     }
 };

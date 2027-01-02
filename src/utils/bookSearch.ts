@@ -293,6 +293,10 @@ const SEARCH_ALIASES: SearchAlias[] = [
         matchBook: e => e.authorNorm.includes('tolkien') || e.titleNorm.includes('hobbit')
     },
     {
+        triggers: ['ufo', 'ufos', 'uap', 'uaps', 'fermi paradox', 'dark forest'],
+        matchBook: e => e.genresNorm.includes('aliens') || e.genresNorm.includes('first contact') || e.titleNorm.includes('dark forest') || e.titleNorm.includes('demon haunted')
+    },
+    {
         triggers: ['preorder', 'pre order', '2027', 'upcoming'],
         matchBook: e => Boolean(e.book.isPreOrder)
     },

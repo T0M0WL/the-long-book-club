@@ -2693,5 +2693,34 @@ export const narratorData: Record<string, NarratorProfile> = {
             'the-viscount-who-loved-me-julia-quinn',
             'when-he-was-wicked-julia-quinn'
         ]
+    },
+    'michael-hacker': {
+        slug: 'michael-hacker',
+        name: 'Michael Hacker',
+        heroBio: 'Poised, analytical audiobook narrator who anchors over thirty-four hours of [Jacques Vallée](/author/jacques-vallee/)’s landmark anomalous-phenomena non-fiction across [Dimensions: A Casebook of Alien Contact](/book/dimensions-jacques-vallee/) and [Forbidden Science 5: Pacific Heights](/book/forbidden-science-5-jacques-vallee/).',
+        styleBadges: ['historical-gravitas', 'fireside-warmth'],
+        audibleUrl: 'https://www.amazon.co.uk/s?k=Michael+Hacker&i=audible&tag=thelongbookclub-21',
+        referenceUrl: 'https://www.audible.co.uk/search?searchNarrator=Michael+Hacker',
+        referenceLabel: 'Narrator Credits',
+        topGenres: ['Non-Fiction', 'History', 'Philosophy', 'Aliens'],
+        vocalHallmarksKeywords: [
+            'Analytical',
+            'Poise,',
+            'Calm',
+            'Authority,',
+            'Crisp',
+            'Clarity'
+        ],
+        vocalHallmarksSummary: 'Hacker brings understated documentary composure, smooth French pronunciations, and dry conversational warmth to dense historical casebooks and decades of scientific journals.',
+        archiveQuote: {
+            quote: 'Michael Hacker brings calm, authoritative documentary composure to twelve hours of dense historical case files and scientific argumentation.',
+            bookTitle: 'Dimensions: A Casebook of Alien Contact',
+            bookSlug: 'dimensions-jacques-vallee'
+        },
+        soundcheckBookSlug: 'dimensions-jacques-vallee',
+        topBookSlugs: [
+            'forbidden-science-5-jacques-vallee',
+            'dimensions-jacques-vallee'
+        ]
     }
 };
