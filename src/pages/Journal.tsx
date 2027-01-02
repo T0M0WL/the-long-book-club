@@ -46,18 +46,8 @@ export const Journal = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Pin featured 2026 flagship guide first, then sort remaining posts by date (newest first)
-    const pinnedSlugs = ['the-best-long-audiobooks-of-2026'];
-    const sortedPosts = [...journalPosts].sort((a, b) => {
-        const aPin = pinnedSlugs.indexOf(a.slug);
-        const bPin = pinnedSlugs.indexOf(b.slug);
-        if (aPin !== -1 || bPin !== -1) {
-            if (aPin === -1) return 1;
-            if (bPin === -1) return -1;
-            return aPin - bPin;
-        }
-        return b.date.localeCompare(a.date);
-    });
+    // Sort posts by date (newest first)
+    const sortedPosts = [...journalPosts].sort((a, b) => b.date.localeCompare(a.date));
 
     const scrollToContent = () => {
         const content = document.getElementById('journal-content');

@@ -99,8 +99,8 @@ export const JournalPost = () => {
                             transition: 'transform 0.2s ease, border-color 0.2s ease, filter 0.2s ease'
                         }}
                     >
-                        {/* Book Cover - Square 1:1 */}
-                        <div style={{ width: '150px', height: '150px', flexShrink: 0 }}>
+                        {/* Book Cover - Full-height square with zero bottom gap */}
+                        <div className="inline-book-card-cover">
                             <img
                                 src={book.coverUrl}
                                 alt={book.title}
@@ -109,7 +109,7 @@ export const JournalPost = () => {
                         </div>
 
                         {/* Book Details */}
-                        <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', flex: 1, textAlign: 'left' }}>
+                        <div className="inline-book-card-details" style={{ padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', flex: 1, textAlign: 'left' }}>
                             {book.isPreOrder && (
                                 <span style={{
                                     display: 'inline-block',
@@ -128,7 +128,7 @@ export const JournalPost = () => {
                                 fontFamily: 'var(--font-serif-accent)',
                                 fontSize: '1.4rem',
                                 color: 'var(--color-brand-forrest)',
-                                margin: '0 0 0.5rem 0',
+                                margin: '0 0 0.4rem 0',
                                 lineHeight: '1.2'
                             }}>
                                 {book.title}
@@ -137,7 +137,7 @@ export const JournalPost = () => {
                                 fontFamily: 'var(--font-serif-accent)',
                                 fontSize: '1rem',
                                 color: '#666',
-                                margin: '0 0 1rem 0'
+                                margin: '0 0 0.85rem 0'
                             }}>
                                 {book.author} • {book.length}
                             </p>
@@ -246,6 +246,21 @@ export const JournalPost = () => {
                     .journal-breadcrumbs .breadcrumbs-nav {
                         padding-top: 8rem !important;
                         padding-bottom: 2rem !important;
+                    }
+                    .inline-book-card-cover {
+                        width: 185px;
+                        min-height: 185px;
+                        align-self: stretch;
+                        flex-shrink: 0;
+                    }
+                    @media (max-width: 540px) {
+                        .inline-book-card-cover {
+                            width: 130px;
+                            min-height: 130px;
+                        }
+                        .inline-book-card-details {
+                            padding: 1rem 1.1rem !important;
+                        }
                     }
                     .inline-book-card:hover {
                         transform: translateY(-2px);
