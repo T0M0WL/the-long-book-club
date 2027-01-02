@@ -14807,6 +14807,26 @@ export const baseBooks: Book[] = [
         audioPreviewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/87/ff/64/87ff6461-3967-b016-8ac9-46efae2d770c/mzaf_9963751669365151391.std.aac.p.m4a',
         affiliateLink: "https://www.amazon.co.uk/dp/B0F3PGMPK3?tag=thelongbookclub-21",
         relatedBookIds: ["777", "528", "542", "543", "544", "7", "773"]
+    },
+    {
+        id: "779",
+        firstPublished: 2027,
+        isPreOrder: true,
+        releaseDate: "January 5, 2027",
+        slug: "beasts-of-the-wild-black-omnibus-rj-barker",
+        title: "Beasts of the Wild Black: Three Deep Space Novellas",
+        author: "R.J. Barker",
+        narrator: "Clare Corbett & Vidish Athavale",
+        coverUrl: "/covers/beasts-of-the-wild-black-omnibus-rj-barker.jpg",
+        length: "13h 44m",
+        lengthHours: 13.73,
+        genre: ["Science Fiction", "Space Opera", "Space Exploration", "Adventure", "Survival"],
+        description: "Collecting all three of R.J. Barker's interconnected deep-space novellas in one Audible edition, this adventure follows Captain Min Law, an 800-pound bear, coordinated rooks, and a fiercely resourceful cat named Bruce across the lethal mysteries of the Wild Black.",
+        cardOverview: "Nearly 14 hours for one credit: all three of R.J. Barker's deep-space novellas starring sapient animal companions.",
+        teaserTitle: "Three Deep-Space Novellas for One Single Credit",
+        teaser: "Why burn three credits on five-hour standalone instalments when this hidden Audible omnibus bundles all thirteen hours and forty-four minutes together? Read our full review and Soundcheck to see our verdict.",
+        affiliateLink: "https://www.amazon.co.uk/dp/B0H8HFHV11?tag=thelongbookclub-21",
+        relatedBookIds: ["213", "209", "662", "762", "60", "206"]
     }
 ];
 

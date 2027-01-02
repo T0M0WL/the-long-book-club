@@ -56,7 +56,11 @@ UK bestseller R.R. Haywood kicks off the year with nearly seventeen hours of hig
 **Listen While You Wait:** Dive into temporal stakes with Stephen King’s [11/22/63](/book/112263-stephen-king/) (30h 44m) or browse our [Time Travel Collection](/collections/time-travel/).
 
 ### *Beasts of the Wild Black: Three Deep Space Novellas* by R.J. Barker (January 5, 2027 · 13h 44m)
-While the standalone first novella slipped out in October 2026 at just over five hours, Podium Audio’s **collected January 5, 2027 omnibus** bundles all three deep-space adventures (*Beasts of the Wild Black*, *Pride of the Wild Black*, and *Lost in the Wild Black*) into one satisfying **13h 44m** single-credit package performed by Clare Corbett and Vidish Athavale. Sci-fi fans can also keep an eye on Forrest Brazeal’s workplace time-travel satire *Paradox, Inc.* dropping the same day.
+**Value-Hunter Alert:** Audible search tends to surface the standalone five-hour opening novella first, which can trick listeners into burning three separate credits on the sequence. Instead, Podium Audio’s **collected January 5, 2027 omnibus** bundles all three interconnected deep-space adventures (*Beasts of the Wild Black*, *Pride of the Wild Black*, and *Lost in the Wild Black*, featuring sapient bears, rooks, and a fiercely stubborn cat named Bruce) into one **13h 44m** single-credit package performed by **Clare Corbett and Vidish Athavale**. Sci-fi fans can also keep an eye on Forrest Brazeal’s workplace time-travel satire *Paradox, Inc.* dropping the same day.
+
+[Book: beasts-of-the-wild-black-omnibus-rj-barker]
+
+**Listen While You Wait:** Love ingenious non-human perspectives in deep space? Queue up Adrian Tchaikovsky’s [Children of Time](/book/children-of-time/) (16h 31m) or browse our [Space Opera Collection](/collections/space-opera/).
 
 
 ---
@@ -158,7 +162,7 @@ If you have a spare credit sitting idle in January, locking in a confirmed 2027 
 
 Wondering why Patrick Rothfuss, Pierce Brown’s *Red God*, George R.R. Martin’s *The Winds of Winter*, Scott Lynch, Donna Tartt, and David Mitchell’s next novel are absent from the confirmed calendar above? Simply put, none of them have a locked 2027 publication date yet (and Brandon Sanderson is taking a rare adult-Cosmere outlining breather in 2027 after [Wind and Truth](/book/wind-and-truth-brandon-sanderson/)). We are dedicating a separate upcoming Journal feature entirely to those famous "long wait" white whales and the best 40-hour audiobooks to keep you immersed until they finally arrive.
 
-In the meantime, catch up on last year’s biggest winners in our [Best Long Audiobooks of 2026 Collection](/collections/best-long-books-2026/), or filter all 763 vetted marathons by length, narrator, and pre-order status in the [Long Book Finder](/long-book-finder/).
+In the meantime, catch up on last year’s biggest winners in our [Best Long Audiobooks of 2026 Collection](/collections/best-long-books-2026/), or filter all 764 vetted marathons by length, narrator, and pre-order status in the [Long Book Finder](/long-book-finder/).
 `
     },
     {
